@@ -47,12 +47,12 @@
     "@radix-ui/react-tabs": "^1.1.1",
     "@radix-ui/react-toast": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.1.4",
-    "@tuya-ui/tokens": "workspace:*",
     "cmdk": "^1.0.4",
     "date-fns": "^3.6.0",
     "react-day-picker": "^8.10.1"
   },
   "devDependencies": {
+    "@tuya-ui/tokens": "workspace:*",
     "@types/node": "^22.7.0",
     "@types/react": "^18.3.0",
     "react": "^18.3.0",

@@ -111,9 +111,6 @@ importers:
       '@radix-ui/react-tooltip':
         specifier: ^1.1.4
         version: 1.2.16(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@tuya-ui/tokens':
-        specifier: workspace:*
-        version: link:../tokens
       cmdk:
         specifier: ^1.0.4
         version: 1.1.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -124,6 +121,9 @@ importers:
         specifier: ^8.10.1
         version: 8.10.2(date-fns@3.6.0)(react@18.3.1)
     devDependencies:
+      '@tuya-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
       '@types/node':
         specifier: ^22.7.0
         version: 22.20.1
