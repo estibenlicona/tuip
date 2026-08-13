@@ -70,16 +70,24 @@ El componente Button SHALL ofrecer variantes de énfasis (acción primaria, secu
 - **WHEN** un botón contiene únicamente un ícono, sin texto visible
 - **THEN** requiere un nombre accesible explícito para que su acción pueda anunciarse
 
-### Requirement: Componentes distribuidos como código fuente
-El sistema SHALL distribuir cada componente como código fuente (TypeScript/TSX) legible y editable, no como una dependencia de runtime compilada obligatoria, de modo que el CLI pueda copiarlo al repositorio consumidor. Un componente SHALL poder declarar dependencias de runtime de terceros más allá de React, siempre que se distribuyan como paquetes de npm que el consumidor instala, y no como código que el CLI genera u oculta.
+### Requirement: Componentes distribuidos como paquete publicado
+El sistema SHALL distribuir el catálogo completo de componentes como parte de `@tuya-ui/components`, un paquete npm compilado y versionado que el proyecto consumidor instala como dependencia de runtime. Un componente SHALL poder declarar dependencias de runtime de terceros más allá de React, siempre que se distribuyan como paquetes de npm que el consumidor instala, y no como código que el paquete genera u oculta.
 
-#### Scenario: Código fuente copiado es editable
-- **WHEN** el CLI agrega el componente Card a un proyecto consumidor
-- **THEN** el archivo fuente del componente queda disponible en el repositorio del consumidor y puede modificarse libremente sin afectar a otros consumidores
+#### Scenario: Instalar el paquete trae el componente listo para usar
+- **WHEN** un consumidor instala `@tuya-ui/components` e importa el componente Card
+- **THEN** obtiene el componente compilado y tipado, sin que su código fuente se copie ni se agregue como archivo al repositorio del consumidor
+
+#### Scenario: Actualizar el paquete actualiza el componente
+- **WHEN** se publica una corrección de un componente y el consumidor actualiza la versión instalada de `@tuya-ui/components`
+- **THEN** el componente actualizado se refleja en la aplicación del consumidor sin que el consumidor tenga que editar ningún archivo propio
 
 #### Scenario: Un componente con dependencia de terceros
-- **WHEN** el CLI agrega un componente cuyo código fuente importa una librería headless de terceros
-- **THEN** el CLI indica qué paquete de npm debe instalar el consumidor para que el componente funcione, igual que ya hace con `react`
+- **WHEN** `@tuya-ui/components` incluye un componente cuyo código importa una librería headless de terceros
+- **THEN** esa librería se declara como dependencia del paquete y se instala automáticamente junto con `@tuya-ui/components`, sin que el consumidor deba instalarla ni conocerla por separado
+
+#### Scenario: El código sigue siendo consultable como referencia
+- **WHEN** un consumidor quiere entender cómo está implementado un componente
+- **THEN** puede consultar su código fuente en el sitio de documentación, aunque ese código ya no se copie a su propio repositorio
 
 ### Requirement: Opciones del componente Badge
 El componente Badge SHALL representar el estado de un elemento con forma cuadrada (no de píldora, para distinguirse de un control clicable como Chip), SHALL mostrar un punto de color junto al texto en toda variante, y SHALL admitir al menos las variantes semánticas `success`, `info`, `warning`, `danger`, `neutral` y `discovery`. Badge no SHALL usar el rol de color `brand` en ninguna de sus variantes.

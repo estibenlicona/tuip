@@ -143,15 +143,15 @@ Cada página de componente SHALL documentar su comportamiento de accesibilidad e
 - **THEN** cada aspecto muestra el valor concreto que el componente aplica (por ejemplo, el atributo ARIA o la razón de contraste medida), no solo una descripción general
 
 ### Requirement: Comando de instalación visible por componente
-Cada página de componente SHALL mostrar en su cabecera el comando del CLI necesario para agregarlo a un proyecto React, presentado como un bloque copiable junto a los metadatos del componente.
+Cada página de componente SHALL mostrar en su cabecera el comando de instalación de `@tuya-ui/components` junto con el import del componente, presentado como un bloque copiable junto a los metadatos del componente.
 
 #### Scenario: Ver comando de instalación
 - **WHEN** un usuario abre la página de detalle de un componente
-- **THEN** el sitio muestra en la cabecera el comando exacto para agregar ese componente a un proyecto
+- **THEN** el sitio muestra en la cabecera el comando de instalación del paquete y la línea de import de ese componente
 
 #### Scenario: Copiar el comando desde la cabecera
-- **WHEN** un usuario usa la acción de copiar del comando de instalación
-- **THEN** el comando se copia al portapapeles sin abandonar la página
+- **WHEN** un usuario usa la acción de copiar del bloque de instalación
+- **THEN** el comando y el import se copian al portapapeles sin abandonar la página
 
 ### Requirement: Encabezado uniforme de página
 Toda página del sitio SHALL abrir con un encabezado compuesto por una ruta de migas que nombra la sección de navegación a la que pertenece y el título de la página, el título de la página, y un párrafo de entrada que resume de qué trata la página antes de su primera sección.
@@ -190,13 +190,6 @@ La navegación y la página de detalle de cada componente SHALL exponer el estad
 - **WHEN** un usuario abre la página de detalle de un componente en `beta`
 - **THEN** la cabecera de la página indica que su estado es `beta`
 
-### Requirement: Peso del componente
-La página de detalle de cada componente SHALL indicar el peso del código que el CLI copiará al proyecto, para que el usuario pueda estimar el costo de adoptarlo.
-
-#### Scenario: Consultar el peso antes de instalar
-- **WHEN** un usuario abre la página de detalle de un componente
-- **THEN** ve, junto al comando de instalación, el peso del componente
-
 ### Requirement: Anatomía del componente
 Cada página de componente SHALL documentar, en su propia sección, la anatomía del componente: sus partes, las medidas que las relacionan expresadas en tokens de espaciado y tamaño, y su apariencia en cada estado de interacción (reposo, hover, foco y deshabilitado).
 
@@ -219,38 +212,16 @@ Las páginas del sitio SHALL poder destacar una regla o advertencia en un bloque
 - **WHEN** un usuario que no distingue colores lee una nota destacada
 - **THEN** el título de la nota enuncia por sí mismo la condición, sin requerir la lectura del color para entenderla
 
-### Requirement: Página de instalación
-El sitio SHALL incluir una página de instalación que documente los requisitos previos del proyecto anfitrión, el comando de inicialización del CLI con su diálogo y sus salidas, el archivo de configuración que genera, y cómo traer el primer componente.
+### Requirement: Página de instalación del paquete
+El sitio SHALL incluir una página de instalación que documente los requisitos previos del proyecto anfitrión, el comando para instalar `@tuya-ui/components`, cómo incorporar sus estilos al proyecto, y cómo importar y usar el primer componente.
 
-#### Scenario: Instalar tuip en un proyecto nuevo
+#### Scenario: Instalar el paquete en un proyecto nuevo
 - **WHEN** un usuario abre la página de instalación
-- **THEN** encuentra los requisitos del proyecto, el comando de inicialización y el resultado esperado de ejecutarlo
+- **THEN** encuentra los requisitos del proyecto, el comando de instalación del paquete y el resultado esperado de ejecutarlo
 
-#### Scenario: Consultar el archivo de configuración
+#### Scenario: Consultar cómo incorporar los estilos
 - **WHEN** un usuario abre la página de instalación
-- **THEN** ve el contenido del archivo de configuración que el CLI genera y qué significa cada una de sus opciones
-
-### Requirement: Página de referencia del CLI
-El sitio SHALL incluir una página que documente cada comando del CLI: qué hace, cómo se invoca y qué salida produce; y que liste las banderas globales con su tipo, su valor por defecto y su efecto.
-
-#### Scenario: Consultar un comando
-- **WHEN** un usuario abre la página del CLI buscando cómo agregar un componente
-- **THEN** encuentra el comando, su forma de invocación y un ejemplo de su salida
-
-#### Scenario: Consultar las banderas globales
-- **WHEN** un usuario abre la página del CLI
-- **THEN** ve una tabla de banderas globales con el tipo, el valor por defecto y el efecto de cada una
-
-### Requirement: Página de anatomía de un proyecto
-El sitio SHALL incluir una página que muestre dónde queda cada archivo en el proyecto anfitrión después de instalar componentes, y que distinga qué archivos puede editar el equipo y cuáles gestiona el sistema y son sobrescritos al actualizar.
-
-#### Scenario: Ubicar el código copiado
-- **WHEN** un usuario abre la página de anatomía de un proyecto
-- **THEN** ve el árbol de carpetas resultante de instalar componentes con el CLI
-
-#### Scenario: Saber qué se puede editar
-- **WHEN** un usuario abre la página de anatomía de un proyecto
-- **THEN** distingue qué archivos puede modificar sin que una actualización los pise y cuáles no
+- **THEN** ve el paso necesario para que los estilos de `@tuya-ui/components` se apliquen en su proyecto
 
 ### Requirement: Páginas de fundamentos
 El sitio SHALL documentar los fundamentos del sistema en páginas separadas por tema —tipografía, color y tokens, y espaciado y layout—, cada una accesible desde la sección de fundamentos de la navegación. Cada página SHALL presentar los valores del tema junto con el nombre del token que los expresa y la orientación de cuándo aplicar cada uno.
@@ -365,11 +336,11 @@ Los tres niveles de la navegación —sección, grupo de categoría e ítem— S
 - **THEN** el header muestra la versión publicada del paquete junto al wordmark
 
 ### Requirement: Entrada al sitio
-La ruta raíz del sitio SHALL mostrar una página de inicio que presente el sistema de diseño e indique cómo instalar y empezar a usar el CLI, con accesos directos a la documentación de los componentes y a los fundamentos del sistema.
+La ruta raíz del sitio SHALL mostrar una página de inicio que presente el sistema de diseño e indique cómo instalar y empezar a usar `@tuya-ui/components`, con accesos directos a la documentación de los componentes y a los fundamentos del sistema.
 
 #### Scenario: Llegar al sitio por primera vez
 - **WHEN** un usuario abre la ruta raíz del sitio de documentación
-- **THEN** ve una introducción al sistema de diseño y el comando de instalación del CLI, en vez del listado de componentes
+- **THEN** ve una introducción al sistema de diseño y el comando de instalación de `@tuya-ui/components`, en vez del listado de componentes
 
 #### Scenario: Acceder a los componentes desde el inicio
 - **WHEN** un usuario usa el acceso a los componentes desde la página de inicio

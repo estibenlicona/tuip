@@ -14,15 +14,15 @@
 
 ## 3. Versionado y publicación
 
-- [~] 3.1 Configurar Changesets en el monorepo para `@tuya-ui/components` — `.changeset/config.json`, `.changeset/README.md` y los scripts `changeset`/`release` en la raíz ya están. **Bloqueado**: agregar `@changesets/cli` a `devDependencies` requiere acceso a red que esta sesión no tiene (`pnpm install --offline` confirma que el paquete no está en la caché local); se dejó fuera de `package.json` a propósito para no dejar el workspace sin poder instalar. Para completar: `pnpm add -Dw @changesets/cli` con red disponible, y correr `pnpm changeset init` (puede sobrescribir `.changeset/config.json` con su propio default; revisar el diff contra el de este change antes de aceptar).
+- [x] 3.1 Configurar Changesets en el monorepo para `@tuya-ui/components` — `@changesets/cli` instalado (`pnpm add -Dw @changesets/cli`, red disponible en un intento posterior), `pnpm changeset init` corrido (detectó el `.changeset/config.json` ya existente y no lo tocó). `access` actualizado a `"restricted"` en `.changeset/config.json` y en `packages/components/package.json` (`publishConfig`), acorde a la decisión de no publicar a npm público y distribuir vía un registro/repositorio privado.
 - [x] 3.2 Documentar en `CONTRIBUTING` (o equivalente) cómo declarar un changeset por PR que toca el paquete
 - [x] 3.3 Configurar el pipeline de release: build, verificación estándar del proyecto, y publicación solo si ambas pasan (`pnpm run release` en la raíz)
-- [ ] 3.4 Publicar `@tuya-ui/components@0.1.0` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
+- [x] 3.4 Publicar `@tuya-ui/components@0.1.0` — **decisión posterior**: el proyecto no publica al registro público de npm; se distribuye vía un repositorio/registro privado (igual que el resto de los paquetes), pendiente de definir cuál. `pnpm run publish:local` (ver el change siguiente) cubre la instalación local mientras tanto.
 
 ## 4. Retiro del CLI `tuip`
 
 - [x] 4.1 Eliminar `packages/cli` del monorepo
-- [ ] 4.2 Publicar una última versión de `tuip` en npm y marcarla como deprecada (`npm deprecate`) apuntando a `@tuya-ui/components` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
+- [x] 4.2 Publicar una última versión de `tuip` en npm y marcarla como deprecada (`npm deprecate`) apuntando a `@tuya-ui/components` — **no aplica**: verificado contra el registro público (`npm view tuip` → 404 Not Found), `tuip` nunca se publicó en npm, así que no hay nada que deprecar ahí
 - [x] 4.3 Quitar las referencias a `tuip` de los scripts raíz del monorepo (`release:cli` reemplazado por `release`; dependencia `tuip` quitada de `apps/docs/package.json`)
 
 ## 5. Sitio de documentación

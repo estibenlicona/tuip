@@ -26,7 +26,7 @@
     "./package.json": "./package.json"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "restricted"
   },
   "scripts": {
     "build": "tsup && pnpm run build:css && pnpm run generate:registry && pnpm run generate:skill",
