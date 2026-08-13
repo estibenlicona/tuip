@@ -12,6 +12,9 @@
   "files": [
     "dist"
   ],
+  "bin": {
+    "install-tuya-ui-skill": "./dist/install-skill.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -26,9 +29,10 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup && pnpm run build:css && pnpm run generate:registry",
+    "build": "tsup && pnpm run build:css && pnpm run generate:registry && pnpm run generate:skill",
     "build:css": "tsx scripts/build-css.ts",
     "generate:registry": "tsx registry/generate.ts",
+    "generate:skill": "tsx scripts/generate-skill.ts",
     "lint": "tsc --noEmit",
     "test": "tsc --noEmit",
     "extract:icons": "tsx scripts/extract-icons.ts",
