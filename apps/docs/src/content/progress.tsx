@@ -1,0 +1,95 @@
+import { Progress, SegmentedBar } from "@tuya-ui/components";
+import type { ComponentContent } from "./types";
+
+export const progressContent: ComponentContent = {
+  usage: {
+    whenToUse: [
+      "Progress: cuando hay un solo valor de avance entre 0 y 100 — capacidad usada, porcentaje completado.",
+      "SegmentedBar: cuando el dato es una distribución entre categorías, no un avance hacia una meta — es el gráfico por defecto del sistema para eso.",
+    ],
+    whenNotToUse: [
+      "Progress para una distribución de varias categorías: eso es SegmentedBar. Progress asume que todo lo que no está \"completado\" es simplemente lo que falta, no otra categoría con su propio significado.",
+      "SegmentedBar para más de cuatro categorías: la paleta son los cuatro roles de estado del sistema, no una escala categórica abierta.",
+    ],
+    pairs: [
+      {
+        do: "Dejar que Progress se sature a danger cuando el valor supera 100.",
+        dont: "Recortar el valor a 100 antes de pasarlo, ocultando que algo está sobreasignado.",
+        why: "La saturación a danger es la señal — recortar el valor antes esconde exactamente el caso que la barra existe para mostrar (una capacidad sobreasignada).",
+      },
+      {
+        do: "Usar el mismo rol de severidad para la misma categoría en todos los SegmentedBar de la app.",
+        dont: "Elegir el rol de cada segmento por lo bien que combina visualmente en esa pantalla en particular.",
+        why: "\"Mismo orden y mismos colores en toda la app\" — el valor de un gráfico por defecto es que se aprende una vez y se reconoce en cualquier pantalla.",
+      },
+    ],
+  },
+
+  anatomy: {
+    renderParts: () => (
+      <div className="flex w-full max-w-sm flex-col gap-4">
+        <Progress value={75} label="Capacidad usada" />
+        <Progress value={110} label="Backend Platform" />
+        <SegmentedBar
+          segments={[
+            { value: 37, role: "info", label: "Backend Platform" },
+            { value: 38, role: "warning", label: "Canales Digitales" },
+            { value: 25, role: "success", label: "Core Bancario" },
+          ]}
+        />
+      </div>
+    ),
+    partsCaption: "Progress normal · Progress sobre 100 · SegmentedBar de tres categorías",
+    partsDescription:
+      "Progress es una pista con un solo relleno proporcional; SegmentedBar es la misma pista dividida en tantos segmentos como categorías reciba, cada uno con su propio rol de color. Ninguno de los dos anima la transición de valor — reflejan el valor recibido, sin más.",
+    parts: [
+      {
+        name: "Alto de la pista",
+        measure: "h-1.5 (Progress) · h-2 (SegmentedBar)",
+        note: "Ambos comparten el mismo radio y el mismo fondo de pista.",
+      },
+      {
+        name: "Color normal",
+        measure: "bg-success-bold",
+        note: "El relleno de Progress bajo 100 usa el mismo tono que la variante success de Badge y Alert.",
+      },
+      {
+        name: "Color de saturación",
+        measure: "bg-danger-bold",
+        note: "Reemplaza al color normal por completo cuando el valor supera 100 — no se mezclan ambos colores en la misma barra.",
+      },
+    ],
+    renderState: (state) => {
+      if (state.name === "Sobre el límite") {
+        return <Progress value={110} label="Backend Platform" />;
+      }
+      return <Progress value={45} label="Capacidad usada" />;
+    },
+    states: [
+      { name: "Normal" },
+      { name: "Sobre el límite", note: "Se satura a danger en vez de desbordar el contenedor." },
+    ],
+    statesCaption: "Progress no tiene más estados que estos dos — el color es una función pura del valor",
+  },
+
+  accessibility: [
+    {
+      aspect: "Elemento",
+      value: 'role="progressbar"',
+      explanation:
+        "Progress se anuncia con el rol estándar de barra de progreso, junto con `aria-valuenow`/`aria-valuemin`/`aria-valuemax`, sin necesidad de un widget hecho a mano.",
+    },
+    {
+      aspect: "Nombre accesible",
+      value: "label",
+      explanation:
+        "Sin `label`, una tecnología de asistencia anuncia \"barra de progreso\" sin decir de qué — pasarlo es lo que hace útil el anuncio.",
+    },
+    {
+      aspect: "SegmentedBar",
+      value: "texto oculto por segmento",
+      explanation:
+        "Cada segmento con `label` lleva un texto visualmente oculto (\"Backend Platform: 37\") para que la distribución no dependa solo de comparar anchos de color a simple vista.",
+    },
+  ],
+};
