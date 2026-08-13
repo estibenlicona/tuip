@@ -1,4 +1,4 @@
-import { Progress } from "@tuya-ui/components";
+import { Progress } from "@tuya-ui/react";
 
 export const meta = {
   title: "Sobre el límite",

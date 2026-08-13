@@ -1,4 +1,4 @@
-import { Button, Icon, Tooltip } from "@tuya-ui/components";
+import { Button, Icon, Tooltip } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const tooltipContent: ComponentContent = {

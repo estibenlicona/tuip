@@ -1,4 +1,4 @@
-import { Select } from "@tuya-ui/components";
+import { Select } from "@tuya-ui/react";
 
 export const meta = {
   title: "Tamaños",

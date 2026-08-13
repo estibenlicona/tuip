@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@tuya-ui/components";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@tuya-ui/react";
 
 export const meta = {
   title: "Básico",

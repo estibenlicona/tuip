@@ -1,4 +1,4 @@
-import { Button, Icon } from "@tuya-ui/components";
+import { Button, Icon } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const modalContent: ComponentContent = {

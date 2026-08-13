@@ -7,7 +7,7 @@ import {
   CommandPaletteInput,
   CommandPaletteItem,
   CommandPaletteList,
-} from "@tuya-ui/components";
+} from "@tuya-ui/react";
 
 export const meta = {
   title: "Básico",

@@ -39,41 +39,6 @@ function apiFor(component: ComponentDefinition): ExtractedComponentApi[] {
   return api;
 }
 
-const byName = new Map(componentDefinitions.map((component) => [component.name, component]));
-
-/**
- * Every entry the CLI writes when this component is added: its own files plus
- * the files of the entries it depends on, transitively. Dependencies are shared
- * (every component pulls in `utils`), so a name is counted once.
- */
-function transitiveFiles(component: ComponentDefinition): string[] {
-  const seen = new Set<string>();
-  const sources: string[] = [];
-
-  function visit(name: string) {
-    if (seen.has(name)) return;
-    seen.add(name);
-    const entry = byName.get(name);
-    if (!entry) return;
-    sources.push(...entry.files.map((file) => file.source));
-    entry.dependencies.forEach(visit);
-  }
-
-  visit(component.name);
-  return sources;
-}
-
-/**
- * Weight of the source the CLI copies, not of a minified bundle: tuip ships
- * readable source, so the source size is the honest figure to show.
- */
-function bytesFor(component: ComponentDefinition): number {
-  return transitiveFiles(component).reduce(
-    (total, source) => total + Buffer.byteLength(readFileSync(join(packageRoot, source), "utf8")),
-    0,
-  );
-}
-
 const registry = componentDefinitions.map((component) => {
   const api = apiFor(component);
   const ownPropCount = api.reduce((total, entry) => total + entry.props.length, 0);
@@ -88,7 +53,6 @@ const registry = componentDefinitions.map((component) => {
     category: component.category,
     status: component.status ?? null,
     description: component.description,
-    bytes: bytesFor(component),
     dependencies: component.dependencies,
     npmDependencies: component.npmDependencies,
     extendsElement: component.extendsElement ?? null,

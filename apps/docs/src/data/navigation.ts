@@ -53,8 +53,6 @@ export function buildNavigation(): NavSection[] {
       items: [
         { label: "Introducción", to: "/" },
         { label: "Instalación", to: "/instalacion" },
-        { label: "CLI tuip", to: "/cli" },
-        { label: "Anatomía de un proyecto", to: "/estructura" },
       ],
       groups: [],
     },

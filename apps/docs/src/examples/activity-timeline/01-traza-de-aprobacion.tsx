@@ -1,4 +1,4 @@
-import { ActivityTimeline, ActivityTimelineItem, Card, CardBody, CardHeader } from "@tuya-ui/components";
+import { ActivityTimeline, ActivityTimelineItem, Card, CardBody, CardHeader } from "@tuya-ui/react";
 
 export const meta = {
   title: "Traza de aprobación",

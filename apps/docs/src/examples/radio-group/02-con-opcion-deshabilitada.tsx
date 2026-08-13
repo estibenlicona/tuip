@@ -1,4 +1,4 @@
-import { RadioGroup } from "@tuya-ui/components";
+import { RadioGroup } from "@tuya-ui/react";
 
 export const meta = {
   title: "Con opción deshabilitada",

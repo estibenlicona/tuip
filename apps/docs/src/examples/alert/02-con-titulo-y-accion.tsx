@@ -1,4 +1,4 @@
-import { Alert, Button } from "@tuya-ui/components";
+import { Alert, Button } from "@tuya-ui/react";
 
 export const meta = {
   title: "Con título y acción",

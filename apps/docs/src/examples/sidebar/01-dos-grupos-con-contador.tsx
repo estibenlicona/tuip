@@ -1,4 +1,4 @@
-import { Icon, Sidebar } from "@tuya-ui/components";
+import { Icon, Sidebar } from "@tuya-ui/react";
 
 export const meta = {
   title: "Dos grupos, con contador",

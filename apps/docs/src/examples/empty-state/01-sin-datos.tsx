@@ -1,4 +1,4 @@
-import { Button, EmptyState, Icon } from "@tuya-ui/components";
+import { Button, EmptyState, Icon } from "@tuya-ui/react";
 
 export const meta = {
   title: "Sin datos aún",

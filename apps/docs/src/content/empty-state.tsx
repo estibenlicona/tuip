@@ -1,4 +1,4 @@
-import { Button, EmptyState, Icon } from "@tuya-ui/components";
+import { Button, EmptyState, Icon } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const emptyStateContent: ComponentContent = {

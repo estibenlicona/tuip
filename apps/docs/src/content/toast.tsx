@@ -1,4 +1,4 @@
-import { Icon } from "@tuya-ui/components";
+import { Icon } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const toastContent: ComponentContent = {

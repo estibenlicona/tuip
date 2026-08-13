@@ -6,7 +6,7 @@ import {
   NotificationMenuHeader,
   NotificationMenuItem,
   NotificationMenuList,
-} from "@tuya-ui/components";
+} from "@tuya-ui/react";
 
 export const meta = {
   title: "Más de las que entran",

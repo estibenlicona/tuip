@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@tuya-ui/components";
+import { Breadcrumb } from "@tuya-ui/react";
 
 export const meta = {
   title: "Ruta corta",

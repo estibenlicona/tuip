@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { usePublishToc } from "../components/TocContext";
 import type { TocSection } from "../components/PageToc";
-import { componentLabel, findComponent, formatWeight, primaryFile } from "../data/registry";
+import { componentLabel, findComponent, primaryFile } from "../data/registry";
 import { getExamples } from "../examples/load";
 import { getContent } from "../content";
 import { PageHeader } from "../components/PageHeader";
@@ -100,7 +100,8 @@ export function ComponentDetail() {
       render: () => (
         <div className="flex flex-col gap-3">
           <p className="text-body-sm text-neutral-subtle">
-            Este es el archivo completo que el CLI copia a tu proyecto.
+            Código fuente de referencia: así está implementado dentro de{" "}
+            <code>@tuya-ui/react</code>. No se copia a tu proyecto al instalar el paquete.
           </p>
           <CodeBlock code={file.content} label={file.target} />
         </div>
@@ -136,8 +137,7 @@ export function ComponentDetail() {
         section="Componentes"
       >
         <ComponentChips
-          command={`tuip add ${component.name}`}
-          weight={formatWeight(component.bytes)}
+          command={`npm install @tuya-ui/react\nimport { ${component.api[0]?.displayName ?? componentLabel(component.name)} } from "@tuya-ui/react";`}
           status={component.status}
         />
       </PageHeader>

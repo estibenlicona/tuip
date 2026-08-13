@@ -1,4 +1,4 @@
-import { Icon, Input, SegmentedControl, TableToolbar } from "@tuya-ui/components";
+import { Icon, Input, SegmentedControl, TableToolbar } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 const densityOptions = [

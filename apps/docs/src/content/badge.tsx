@@ -1,4 +1,4 @@
-import { Badge } from "@tuya-ui/components";
+import { Badge } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const badgeContent: ComponentContent = {

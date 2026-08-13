@@ -1,4 +1,4 @@
-import { Chip } from "@tuya-ui/components";
+import { Chip } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const chipContent: ComponentContent = {

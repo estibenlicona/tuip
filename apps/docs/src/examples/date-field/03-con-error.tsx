@@ -1,4 +1,4 @@
-import { DateField } from "@tuya-ui/components";
+import { DateField } from "@tuya-ui/react";
 
 export const meta = {
   title: "Con error",

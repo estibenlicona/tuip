@@ -1,4 +1,4 @@
-import { Stepper, StepperStep } from "@tuya-ui/components";
+import { Stepper, StepperStep } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const stepperContent: ComponentContent = {

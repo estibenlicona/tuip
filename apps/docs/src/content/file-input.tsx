@@ -1,4 +1,4 @@
-import { FileInput } from "@tuya-ui/components";
+import { FileInput } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 const sampleFile = new File(["contenido de ejemplo"], "informe-anual.pdf", { type: "application/pdf" });

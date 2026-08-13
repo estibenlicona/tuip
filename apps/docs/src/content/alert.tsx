@@ -1,4 +1,4 @@
-import { Alert } from "@tuya-ui/components";
+import { Alert } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const alertContent: ComponentContent = {

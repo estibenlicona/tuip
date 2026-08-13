@@ -1,4 +1,4 @@
-import { Switch } from "@tuya-ui/components";
+import { Switch } from "@tuya-ui/react";
 
 export const meta = {
   title: "Deshabilitado",

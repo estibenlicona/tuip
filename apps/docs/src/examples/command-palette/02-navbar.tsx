@@ -7,7 +7,7 @@ import {
   CommandPaletteItem,
   CommandPaletteList,
   Navbar,
-} from "@tuya-ui/components";
+} from "@tuya-ui/react";
 
 export const meta = {
   title: "Integración con Navbar",

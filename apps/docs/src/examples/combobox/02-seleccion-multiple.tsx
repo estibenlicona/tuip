@@ -1,4 +1,4 @@
-import { Combobox } from "@tuya-ui/components";
+import { Combobox } from "@tuya-ui/react";
 
 export const meta = {
   title: "Selección múltiple",

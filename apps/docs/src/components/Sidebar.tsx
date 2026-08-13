@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, useLocation } from "react-router";
-import { cn } from "@tuya-ui/components";
+import { cn } from "@tuya-ui/react";
 import { buildNavigation, type NavGroup, type NavItem, type NavSection } from "../data/navigation";
 
 /**

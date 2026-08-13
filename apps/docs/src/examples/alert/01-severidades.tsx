@@ -1,4 +1,4 @@
-import { Alert } from "@tuya-ui/components";
+import { Alert } from "@tuya-ui/react";
 
 export const meta = {
   title: "Severidades",

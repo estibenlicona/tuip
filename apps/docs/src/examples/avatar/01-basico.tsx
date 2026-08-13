@@ -1,4 +1,4 @@
-import { Avatar } from "@tuya-ui/components";
+import { Avatar } from "@tuya-ui/react";
 
 export const meta = {
   title: "Básico",

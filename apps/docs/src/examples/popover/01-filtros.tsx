@@ -1,4 +1,4 @@
-import { Button, Checkbox, Icon, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/components";
+import { Button, Checkbox, Icon, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/react";
 
 export const meta = {
   title: "Filtro de columna",

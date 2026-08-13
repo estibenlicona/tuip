@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { cn } from "@tuya-ui/components";
-import cliPackage from "tuip/package.json";
+import { cn } from "@tuya-ui/react";
+import reactPackage from "@tuya-ui/react/package.json";
 import { SearchDialog } from "./SearchDialog";
 import { firstComponentPath } from "../data/navigation";
 
@@ -43,7 +43,7 @@ export function Header() {
           Tuip
         </span>
         <span className="rounded-control border border-neutral-default px-1.5 py-px font-mono text-label text-neutral-subtle">
-          v{cliPackage.version}
+          v{reactPackage.version}
         </span>
       </Link>
 

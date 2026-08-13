@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileInput } from "@tuya-ui/components";
+import { FileInput } from "@tuya-ui/react";
 
 export const meta = {
   title: "Adjuntar documento",

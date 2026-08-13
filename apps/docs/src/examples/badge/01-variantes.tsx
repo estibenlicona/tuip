@@ -1,4 +1,4 @@
-import { Badge } from "@tuya-ui/components";
+import { Badge } from "@tuya-ui/react";
 
 export const meta = {
   title: "Variantes de estado",

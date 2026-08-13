@@ -1,4 +1,4 @@
-import { Pagination } from "@tuya-ui/components";
+import { Pagination } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const paginationContent: ComponentContent = {

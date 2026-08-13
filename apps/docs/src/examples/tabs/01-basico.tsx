@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/components";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/react";
 
 export const meta = {
   title: "Básico",

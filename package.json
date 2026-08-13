@@ -10,7 +10,8 @@
     "generate:registry": "turbo run generate:registry",
     "docs:dev": "pnpm --filter @tuya-ui/docs dev",
     "security:audit": "tsx scripts/security-audit.ts",
-    "release:cli": "pnpm run build && pnpm --filter tuip publish"
+    "changeset": "changeset",
+    "release": "pnpm run build && pnpm run test && pnpm run lint && pnpm run security:audit && changeset publish"
   },
   "devDependencies": {
     "turbo": "^2.1.0",

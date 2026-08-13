@@ -1,12 +1,13 @@
 import type { DocPage } from "./page";
 
 /**
- * Every command, path and message here is taken from `packages/cli/src`.
- * If the CLI changes, this page is the first thing to re-check.
+ * Every command and file path here matches `packages/components/package.json`
+ * (published as `@tuya-ui/react`). If the package's build or exports change,
+ * this page is the first thing to re-check.
  */
 export const instalacionPage: DocPage = {
   title: "Instalación",
-  lede: "Un comando de init escribe los tokens y la configuración; a partir de ahí traes componentes uno por uno. El código queda dentro de tu repositorio, no detrás de una dependencia.",
+  lede: "Un paquete de npm trae el catálogo completo, sus estilos y sus tipos. No hay configuración de Tailwind que replicar ni código que copiar a tu repositorio: instalás la dependencia y la actualizás como a cualquier otra.",
   sections: [
     {
       id: "requisitos",
@@ -14,17 +15,11 @@ export const instalacionPage: DocPage = {
       blocks: [
         {
           kind: "prose",
-          text: "Node 18 o superior, React 18 y Tailwind CSS en el proyecto anfitrión. Los componentes se distribuyen como código fuente TSX que usa clases de Tailwind respaldadas por los tokens de Tuya CA, así que sin Tailwind el código copiado se renderiza sin estilos.",
-        },
-        {
-          kind: "callout",
-          tone: "warning",
-          title: "El alias @/* es obligatorio",
-          text: "Los componentes importan sus dependencias internas como `@/lib/cn`. Tu tsconfig o jsconfig debe mapear `@/*` a `./src/*`, o el proyecto no compilará después de agregar el primer componente.",
+          text: "Node 18 o superior y React 18 en el proyecto anfitrión. No hace falta tener Tailwind CSS instalado ni configurado: los estilos de los componentes vienen ya compilados dentro del paquete.",
         },
         {
           kind: "prose",
-          text: "La interfaz usa IBM Plex Sans, y IBM Plex Mono para cadenas literales. Los tokens declaran las familias, pero servirlas es responsabilidad del proyecto anfitrión: el CLI no copia archivos de fuente, porque pesarían más que todo el código que copia. La vía más corta es instalar los paquetes de Fontsource e importar los pesos que uses.",
+          text: "La interfaz usa IBM Plex Sans, y IBM Plex Mono para cadenas literales. Los tokens declaran las familias, pero servirlas es responsabilidad del proyecto anfitrión: el paquete no incluye archivos de fuente, porque pesarían más que el resto del código junto. La vía más corta es instalar los paquetes de Fontsource e importar los pesos que uses.",
         },
         {
           kind: "code",
@@ -48,103 +43,38 @@ import "@fontsource/ibm-plex-mono/400.css";`,
       ],
     },
     {
-      id: "instalar-cli",
-      label: "Instalar el CLI",
+      id: "instalar-el-paquete",
+      label: "Instalar el paquete",
       blocks: [
         {
           kind: "prose",
-          text: "Se instala una vez, globalmente. A partir de ahí `tuip` queda disponible en cualquier proyecto, sin volver a escribirlo cada vez.",
+          text: "Se instala una vez, como cualquier dependencia de npm. Las dependencias de terceros que usan los componentes internamente (Radix, date-fns, entre otras) se instalan solas junto con el paquete: no hay que declararlas a mano.",
         },
         {
           kind: "code",
           label: "terminal",
-          code: `npm install -g tuip`,
-        },
-        {
-          kind: "callout",
-          tone: "info",
-          title: "Sin instalar, con npx",
-          text: "`npx tuip <comando>` funciona sin instalación previa: npm resuelve el paquete al vuelo en cada ejecución. Es más lento por ejecución y no queda `tuip` en el PATH, así que conviene solo para probar una vez.",
+          code: `npm install @tuya-ui/react`,
         },
       ],
     },
     {
-      id: "inicializar",
-      label: "Inicializar",
+      id: "estilos",
+      label: "Estilos",
       blocks: [
         {
           kind: "prose",
-          text: "El comando de inicialización no hace preguntas: escribe la hoja de tokens, crea la configuración de Tailwind si no existe, y deja el archivo de configuración del proyecto.",
+          text: "El paquete incluye una hoja de estilos autocontenida, con los tokens de marca y las clases que usan los componentes ya compiladas. Se importa una sola vez, en el punto de entrada de la app.",
         },
         {
           kind: "code",
-          label: "terminal",
-          code: `$ tuip init
-
-Created src/styles/tuip-tokens.css
-Created tailwind.config.js
-
-tuip initialized. Import the tokens stylesheet in your app entry point:
-  import "./styles/tuip-tokens.css";
-
-Make sure your tsconfig/jsconfig defines the "@/*" -> "./src/*" path alias,
-used by components added via \`tuip add\`.`,
+          label: "src/main.tsx",
+          code: `import "@tuya-ui/react/styles.css";`,
         },
         {
           kind: "callout",
           tone: "info",
-          title: "Si ya tienes tailwind.config.js",
-          text: "El CLI no lo modifica. Imprime en pantalla el bloque que debes fusionar dentro de tu theme.extend, y sigue adelante con el resto de la inicialización.",
-        },
-        {
-          kind: "prose",
-          text: "Volver a ejecutarlo sobre un proyecto ya inicializado no hace nada: detecta el archivo de configuración y sale sin tocar nada. Para rehacer la inicialización desde cero hay que borrar ese archivo primero.",
-        },
-      ],
-    },
-    {
-      id: "configuracion",
-      label: "tuip.json",
-      blocks: [
-        {
-          kind: "prose",
-          text: "El archivo de configuración vive en la raíz del proyecto y define dónde escribe el CLI. Se genera con estos valores por defecto y se puede editar a mano.",
-        },
-        {
-          kind: "code",
-          label: "tuip.json",
-          code: `{
-  "componentsRoot": "src",
-  "tailwindConfigPath": "tailwind.config.js",
-  "tokensCssPath": "src/styles/tuip-tokens.css"
-}`,
-        },
-        {
-          kind: "table",
-          columns: [
-            { key: "field", header: "Campo", mono: true, width: 1.2 },
-            { key: "value", header: "Por defecto", mono: true, width: 1.4 },
-            { key: "effect", header: "Efecto", width: 2.4 },
-          ],
-          rows: [
-            {
-              field: "componentsRoot",
-              value: '"src"',
-              effect:
-                "Raíz sobre la que se resuelven las rutas destino de cada componente. Con el valor por defecto, Button queda en src/components/ui/button.tsx.",
-            },
-            {
-              field: "tailwindConfigPath",
-              value: '"tailwind.config.js"',
-              effect: "Dónde escribe el CLI la configuración de Tailwind cuando no encuentra una.",
-            },
-            {
-              field: "tokensCssPath",
-              value: '"src/styles/tuip-tokens.css"',
-              effect:
-                "Dónde escribe la hoja de variables CSS de los tokens. Es el archivo que hay que importar en el punto de entrada de la app.",
-            },
-          ],
+          title: "No hace falta extender ningún preset de Tailwind",
+          text: "Aunque los componentes están construidos con Tailwind CSS, esa configuración vive dentro del paquete y se resuelve en su propio build. El proyecto que instala @tuya-ui/react no necesita tener Tailwind instalado.",
         },
       ],
     },
@@ -154,21 +84,20 @@ used by components added via \`tuip add\`.`,
       blocks: [
         {
           kind: "prose",
-          text: "Agregar un componente copia su archivo y los de sus dependencias internas, y recuerda qué paquetes de npm espera encontrar instalados.",
+          text: "Con el paquete instalado y sus estilos importados, cualquier componente del catálogo se usa como una dependencia más: se importa por nombre.",
         },
         {
           kind: "code",
-          label: "terminal",
-          code: `$ tuip add button
+          label: "src/App.tsx",
+          code: `import { Button } from "@tuya-ui/react";
 
-Added lib/cn.ts
-Added components/ui/button.tsx
-
-Make sure these npm dependencies are installed: react`,
+export function App() {
+  return <Button variant="primary">Guardar</Button>;
+}`,
         },
         {
           kind: "prose",
-          text: "A partir de aquí el archivo es tuyo. Puedes editarlo, renombrar sus props o meterle reglas de negocio: el CLI no vuelve a tocarlo salvo que se lo pidas explícitamente y confirmes la sobrescritura.",
+          text: "Actualizar a una versión nueva de @tuya-ui/react (npm update @tuya-ui/react) trae las correcciones y los componentes nuevos del catálogo sin tocar tu código. Un cambio que rompe la API pública de un componente sube la versión mayor del paquete y viene con su propia guía de migración en el changelog.",
         },
       ],
     },

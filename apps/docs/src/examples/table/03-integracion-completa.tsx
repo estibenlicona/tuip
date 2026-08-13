@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
   TableToolbar,
-} from "@tuya-ui/components";
+} from "@tuya-ui/react";
 
 export const meta = {
   title: "Integración completa",

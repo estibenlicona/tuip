@@ -1,4 +1,4 @@
-import { DateField } from "@tuya-ui/components";
+import { DateField } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const dateFieldContent: ComponentContent = {

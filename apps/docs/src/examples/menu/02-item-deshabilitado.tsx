@@ -1,4 +1,4 @@
-import { Button, Icon, Menu, MenuItem, MenuSeparator } from "@tuya-ui/components";
+import { Button, Icon, Menu, MenuItem, MenuSeparator } from "@tuya-ui/react";
 
 export const meta = {
   title: "Ítem deshabilitado",

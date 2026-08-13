@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/components";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const tabsContent: ComponentContent = {

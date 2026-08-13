@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FileUploader, type FileUploaderItem } from "@tuya-ui/components";
+import { FileUploader, type FileUploaderItem } from "@tuya-ui/react";
 
 export const meta = {
   title: "Simulación de subida",

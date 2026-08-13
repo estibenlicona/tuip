@@ -12,7 +12,7 @@
  * positional: a drawing whose name cannot be read is reported rather than
  * matched to whatever came next.
  *
- * Run with: pnpm --filter @tuya-ui/components extract:icons
+ * Run with: pnpm --filter @tuya-ui/react extract:icons
  */
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";

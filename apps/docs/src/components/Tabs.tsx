@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import { cn } from "@tuya-ui/components";
+import { cn } from "@tuya-ui/react";
 
 export interface TabDefinition {
   id: string;

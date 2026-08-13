@@ -1,4 +1,4 @@
-import { Avatar, Icon } from "@tuya-ui/components";
+import { Avatar, Icon } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const navbarContent: ComponentContent = {

@@ -1,4 +1,4 @@
-import { DateRangeField } from "@tuya-ui/components";
+import { DateRangeField } from "@tuya-ui/react";
 
 export const meta = {
   title: "Uso simple",

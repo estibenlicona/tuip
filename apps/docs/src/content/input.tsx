@@ -1,4 +1,4 @@
-import { Input } from "@tuya-ui/components";
+import { Input } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const inputContent: ComponentContent = {

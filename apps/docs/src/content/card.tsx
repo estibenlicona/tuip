@@ -1,4 +1,4 @@
-import { Card, CardBody, CardFooter, CardHeader } from "@tuya-ui/components";
+import { Card, CardBody, CardFooter, CardHeader } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const cardContent: ComponentContent = {

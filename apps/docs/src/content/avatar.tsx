@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from "@tuya-ui/components";
+import { Avatar, AvatarGroup } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const avatarContent: ComponentContent = {

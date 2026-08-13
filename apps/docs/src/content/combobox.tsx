@@ -1,4 +1,4 @@
-import { Combobox } from "@tuya-ui/components";
+import { Combobox } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 const SAMPLE_OPTIONS = [

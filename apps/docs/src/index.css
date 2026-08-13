@@ -8,7 +8,7 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-@import "@tuya-ui/tokens/css";
+@import "@tuya-ui/react/styles.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

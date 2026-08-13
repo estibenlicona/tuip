@@ -1,15 +1,15 @@
 import { Link } from "react-router";
-import { Card, CardBody, CardHeader } from "@tuya-ui/components";
+import { Card, CardBody, CardHeader } from "@tuya-ui/react";
 import { CodeBlock } from "../components/CodeBlock";
 import { PageHeader } from "../components/PageHeader";
 import { usePublishToc } from "../components/TocContext";
 import { displayableComponents } from "../data/registry";
 import { firstComponentPath } from "../data/navigation";
 
-const INSTALL = `npm install -g tuip
+const INSTALL = `npm install @tuya-ui/react
 
-tuip init
-tuip add button`;
+import "@tuya-ui/react/styles.css";
+import { Button } from "@tuya-ui/react";`;
 
 const SECTIONS = [
   { id: "empezar", label: "Empezar" },
@@ -23,7 +23,7 @@ export function Home() {
     <div>
       <PageHeader
         title="Introducción"
-        lede="Design tokens, componentes React accesibles y un CLI que copia el código fuente directamente a tu proyecto. Sos dueño del código: podés leerlo, modificarlo y adaptarlo sin pelearte con una dependencia cerrada."
+        lede="Design tokens y componentes React accesibles, distribuidos como un único paquete de npm versionado. Instalás la librería, importás sus estilos una vez, y actualizás como a cualquier otra dependencia."
       >
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -36,7 +36,7 @@ export function Home() {
             to="/instalacion"
             className="rounded-control border border-neutral-default px-4 py-2 text-body-sm font-medium text-neutral-default hover:bg-neutral-subtle-hover"
           >
-            Instalar tuip
+            Instalar @tuya-ui/react
           </Link>
         </div>
       </PageHeader>
@@ -46,8 +46,8 @@ export function Home() {
           Empezar
         </h2>
         <p className="max-w-2xl text-body-sm text-neutral-subtle">
-          Instalá el CLI, inicializá los tokens en tu app de React y agregá los componentes que
-          necesites, uno por uno.
+          Instalá el paquete, importá su hoja de estilos una vez, y usá los componentes que
+          necesites.
         </p>
         <div className="mt-4 max-w-2xl">
           <CodeBlock code={INSTALL} label="Terminal" />
@@ -85,12 +85,12 @@ export function Home() {
           </Card>
           <Card>
             <CardHeader>
-              <span className="text-heading-md text-neutral-default">CLI</span>
+              <span className="text-heading-md text-neutral-default">Un solo paquete</span>
             </CardHeader>
             <CardBody>
               <p className="text-body-sm text-neutral-subtle">
-                Copia el código fuente del componente a tu repo y resuelve sus dependencias
-                internas automáticamente.
+                Versionado semánticamente, con changelog y guía de migración en cada versión que
+                rompe la API.
               </p>
             </CardBody>
           </Card>

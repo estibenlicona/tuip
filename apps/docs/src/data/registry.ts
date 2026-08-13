@@ -1,4 +1,4 @@
-import registryData from "@tuya-ui/components/dist/registry.json";
+import registryData from "@tuya-ui/react/registry.json";
 
 export interface RegistryFile {
   target: string;
@@ -27,8 +27,6 @@ export interface RegistryComponent {
   /** Null for utility entries, which are never shown. */
   status: ComponentStatus | null;
   description: string;
-  /** Size of the source the CLI copies, dependencies included. */
-  bytes: number;
   dependencies: string[];
   npmDependencies: string[];
   /** Native HTML element whose attributes the component also accepts, if any. */
@@ -50,19 +48,14 @@ export function findComponent(name: string): RegistryComponent | undefined {
  * (`button`, `radio-group`). This turns it into the label people read. It is
  * the only place the site changes the case of anything: every other label is
  * shown as it was written, because a blanket CSS `capitalize` cannot tell a
- * proper noun from a preposition and turns `CLI tuip` into `CLI Tuip`.
+ * proper noun from a preposition and would mangle names that are not meant
+ * to be title-cased.
  */
 export function componentLabel(name: string): string {
   return name
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
-}
-
-/** Reads as a weight a person can judge at a glance, not as an exact byte count. */
-export function formatWeight(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  return `${(bytes / 1024).toFixed(1)} kB`;
 }
 
 /** The file that holds the component's own implementation (as opposed to a shared dependency file). */

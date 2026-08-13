@@ -1,4 +1,4 @@
-import { ActivityTimeline, ActivityTimelineItem } from "@tuya-ui/components";
+import { ActivityTimeline, ActivityTimelineItem } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 export const activityTimelineContent: ComponentContent = {

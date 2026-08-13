@@ -1,4 +1,4 @@
-import { Select } from "@tuya-ui/components";
+import { Select } from "@tuya-ui/react";
 import type { ComponentContent } from "./types";
 
 const SAMPLE_OPTIONS = [

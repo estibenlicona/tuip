@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Icon, SegmentedControl } from "@tuya-ui/components";
+import { Icon, SegmentedControl } from "@tuya-ui/react";
 
 export const meta = {
   title: "Densidad",

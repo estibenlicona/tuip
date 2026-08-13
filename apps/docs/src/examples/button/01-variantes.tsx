@@ -1,4 +1,4 @@
-import { Button } from "@tuya-ui/components";
+import { Button } from "@tuya-ui/react";
 
 export const meta = {
   title: "Variantes",

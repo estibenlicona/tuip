@@ -1,4 +1,4 @@
-import { Navbar } from "@tuya-ui/components";
+import { Navbar } from "@tuya-ui/react";
 
 export const meta = {
   title: "Variante compacta",

@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@tuya-ui/components";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@tuya-ui/react";
 
 export const meta = {
   title: "Single",

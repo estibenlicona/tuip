@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "@tuya-ui/components";
+import { Pagination } from "@tuya-ui/react";
 
 export const meta = {
   title: "Básico",

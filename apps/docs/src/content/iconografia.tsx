@@ -1,5 +1,4 @@
-import { Icon, iconFamily, iconPaths, type IconName } from "@tuya-ui/components";
-import { findComponent, formatWeight } from "../data/registry";
+import { Icon, iconFamily, iconPaths, type IconName } from "@tuya-ui/react";
 import type { DocPage } from "./page";
 
 /** The families the library declares, with the label each is read under. */
@@ -41,8 +40,6 @@ const SIZE_USE: Array<{ size: 16 | 20 | 24 | 32; use: string }> = [
   { size: 32, use: "Solo en la ilustración de un estado vacío" },
 ];
 
-const iconEntry = findComponent("icon");
-
 export const iconografiaPage: DocPage = {
   title: "Iconografía",
   lede: `${Object.keys(iconPaths).length} iconos construidos sobre la misma retícula y las mismas reglas de trazo, más el método para dibujar el siguiente sin que se note la costura.`,
@@ -53,13 +50,12 @@ export const iconografiaPage: DocPage = {
       blocks: [
         {
           kind: "prose",
-          text: "Los iconos y el componente que los renderiza se copian a tu proyecto como cualquier otro código del sistema. El SVG nunca se pega suelto en una pantalla: se pide por nombre.",
+          text: "Los iconos y el componente que los renderiza vienen incluidos en @tuya-ui/react. El SVG nunca se pega suelto en una pantalla: se pide por nombre.",
         },
-        { kind: "code", label: "terminal", code: "tuip add icon" },
         {
           kind: "code",
           label: "uso",
-          code: `import { Icon } from "@/components/ui/icon";
+          code: `import { Icon } from "@tuya-ui/react";
 
 // Decorativo: acompaña al texto, y queda oculto para lectores de pantalla.
 <button><Icon name="plus" /> Crear iniciativa</button>
@@ -67,14 +63,6 @@ export const iconografiaPage: DocPage = {
 // Única etiqueta del control: necesita nombre accesible.
 <button><Icon name="more" label="Más acciones" /></button>`,
         },
-        ...(iconEntry
-          ? [
-              {
-                kind: "prose" as const,
-                text: `La librería completa pesa ${formatWeight(iconEntry.bytes)} de código fuente, repartida entre el mapa de trazos y el componente.`,
-              },
-            ]
-          : []),
       ],
     },
     {
