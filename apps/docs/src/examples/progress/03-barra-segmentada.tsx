@@ -1,4 +1,4 @@
-import { SegmentedBar } from "@tuya-ui/react";
+import { SegmentedBar } from "@tuya-ui/components";
 
 export const meta = {
   title: "Barra segmentada",

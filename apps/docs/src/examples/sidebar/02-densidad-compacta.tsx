@@ -1,4 +1,4 @@
-import { Icon, Sidebar } from "@tuya-ui/react";
+import { Icon, Sidebar } from "@tuya-ui/components";
 
 export const meta = {
   title: "Densidad compacta",

@@ -101,7 +101,7 @@ export function ComponentDetail() {
         <div className="flex flex-col gap-3">
           <p className="text-body-sm text-neutral-subtle">
             Código fuente de referencia: así está implementado dentro de{" "}
-            <code>@tuya-ui/react</code>. No se copia a tu proyecto al instalar el paquete.
+            <code>@tuya-ui/components</code>. No se copia a tu proyecto al instalar el paquete.
           </p>
           <CodeBlock code={file.content} label={file.target} />
         </div>
@@ -137,7 +137,7 @@ export function ComponentDetail() {
         section="Componentes"
       >
         <ComponentChips
-          command={`npm install @tuya-ui/react\nimport { ${component.api[0]?.displayName ?? componentLabel(component.name)} } from "@tuya-ui/react";`}
+          command={`npm install @tuya-ui/components\nimport { ${component.api[0]?.displayName ?? componentLabel(component.name)} } from "@tuya-ui/components";`}
           status={component.status}
         />
       </PageHeader>

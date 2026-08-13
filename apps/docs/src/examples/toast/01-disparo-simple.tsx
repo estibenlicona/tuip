@@ -1,4 +1,4 @@
-import { Button, Icon, ToastProvider, useToast } from "@tuya-ui/react";
+import { Button, Icon, ToastProvider, useToast } from "@tuya-ui/components";
 
 export const meta = {
   title: "Disparo simple",

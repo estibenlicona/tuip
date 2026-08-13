@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Drawer, DrawerBody, DrawerFooter, DrawerHeader } from "@tuya-ui/react";
+import { Button, Drawer, DrawerBody, DrawerFooter, DrawerHeader } from "@tuya-ui/components";
 
 export const meta = {
   title: "Detalle de fila",

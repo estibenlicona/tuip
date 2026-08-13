@@ -11,7 +11,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@tuya-ui/react": "workspace:*",
+    "@tuya-ui/components": "workspace:*",
     "@tuya-ui/tokens": "workspace:*",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",

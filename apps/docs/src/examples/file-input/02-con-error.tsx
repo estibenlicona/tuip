@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileInput } from "@tuya-ui/react";
+import { FileInput } from "@tuya-ui/components";
 
 export const meta = {
   title: "Con error",

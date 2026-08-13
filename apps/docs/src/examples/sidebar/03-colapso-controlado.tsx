@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Icon, Sidebar } from "@tuya-ui/react";
+import { Button, Icon, Sidebar } from "@tuya-ui/components";
 
 export const meta = {
   title: "Colapso controlado",

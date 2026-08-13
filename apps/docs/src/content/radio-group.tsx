@@ -1,4 +1,4 @@
-import { RadioGroup } from "@tuya-ui/react";
+import { RadioGroup } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 const SAMPLE_OPTIONS = [

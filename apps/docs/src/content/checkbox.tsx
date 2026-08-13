@@ -1,4 +1,4 @@
-import { Checkbox } from "@tuya-ui/react";
+import { Checkbox } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const checkboxContent: ComponentContent = {

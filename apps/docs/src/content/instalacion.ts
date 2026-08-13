@@ -2,7 +2,7 @@ import type { DocPage } from "./page";
 
 /**
  * Every command and file path here matches `packages/components/package.json`
- * (published as `@tuya-ui/react`). If the package's build or exports change,
+ * (published as `@tuya-ui/components`). If the package's build or exports change,
  * this page is the first thing to re-check.
  */
 export const instalacionPage: DocPage = {
@@ -53,7 +53,7 @@ import "@fontsource/ibm-plex-mono/400.css";`,
         {
           kind: "code",
           label: "terminal",
-          code: `npm install @tuya-ui/react`,
+          code: `npm install @tuya-ui/components`,
         },
       ],
     },
@@ -68,13 +68,13 @@ import "@fontsource/ibm-plex-mono/400.css";`,
         {
           kind: "code",
           label: "src/main.tsx",
-          code: `import "@tuya-ui/react/styles.css";`,
+          code: `import "@tuya-ui/components/styles.css";`,
         },
         {
           kind: "callout",
           tone: "info",
           title: "No hace falta extender ningún preset de Tailwind",
-          text: "Aunque los componentes están construidos con Tailwind CSS, esa configuración vive dentro del paquete y se resuelve en su propio build. El proyecto que instala @tuya-ui/react no necesita tener Tailwind instalado.",
+          text: "Aunque los componentes están construidos con Tailwind CSS, esa configuración vive dentro del paquete y se resuelve en su propio build. El proyecto que instala @tuya-ui/components no necesita tener Tailwind instalado.",
         },
       ],
     },
@@ -89,7 +89,7 @@ import "@fontsource/ibm-plex-mono/400.css";`,
         {
           kind: "code",
           label: "src/App.tsx",
-          code: `import { Button } from "@tuya-ui/react";
+          code: `import { Button } from "@tuya-ui/components";
 
 export function App() {
   return <Button variant="primary">Guardar</Button>;
@@ -97,7 +97,7 @@ export function App() {
         },
         {
           kind: "prose",
-          text: "Actualizar a una versión nueva de @tuya-ui/react (npm update @tuya-ui/react) trae las correcciones y los componentes nuevos del catálogo sin tocar tu código. Un cambio que rompe la API pública de un componente sube la versión mayor del paquete y viene con su propia guía de migración en el changelog.",
+          text: "Actualizar a una versión nueva de @tuya-ui/components (npm update @tuya-ui/components) trae las correcciones y los componentes nuevos del catálogo sin tocar tu código. Un cambio que rompe la API pública de un componente sube la versión mayor del paquete y viene con su propia guía de migración en el changelog.",
         },
       ],
     },

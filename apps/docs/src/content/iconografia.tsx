@@ -1,4 +1,4 @@
-import { Icon, iconFamily, iconPaths, type IconName } from "@tuya-ui/react";
+import { Icon, iconFamily, iconPaths, type IconName } from "@tuya-ui/components";
 import type { DocPage } from "./page";
 
 /** The families the library declares, with the label each is read under. */
@@ -50,12 +50,12 @@ export const iconografiaPage: DocPage = {
       blocks: [
         {
           kind: "prose",
-          text: "Los iconos y el componente que los renderiza vienen incluidos en @tuya-ui/react. El SVG nunca se pega suelto en una pantalla: se pide por nombre.",
+          text: "Los iconos y el componente que los renderiza vienen incluidos en @tuya-ui/components. El SVG nunca se pega suelto en una pantalla: se pide por nombre.",
         },
         {
           kind: "code",
           label: "uso",
-          code: `import { Icon } from "@tuya-ui/react";
+          code: `import { Icon } from "@tuya-ui/components";
 
 // Decorativo: acompaña al texto, y queda oculto para lectores de pantalla.
 <button><Icon name="plus" /> Crear iniciativa</button>

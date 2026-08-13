@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Comando de instalación visible por componente
-Cada página de componente SHALL mostrar en su cabecera el comando de instalación de `@tuya-ui/react` junto con el import del componente, presentado como un bloque copiable junto a los metadatos del componente.
+Cada página de componente SHALL mostrar en su cabecera el comando de instalación de `@tuya-ui/components` junto con el import del componente, presentado como un bloque copiable junto a los metadatos del componente.
 
 #### Scenario: Ver comando de instalación
 - **WHEN** un usuario abre la página de detalle de un componente
@@ -12,11 +12,11 @@ Cada página de componente SHALL mostrar en su cabecera el comando de instalaci�
 - **THEN** el comando y el import se copian al portapapeles sin abandonar la página
 
 ### Requirement: Entrada al sitio
-La ruta raíz del sitio SHALL mostrar una página de inicio que presente el sistema de diseño e indique cómo instalar y empezar a usar `@tuya-ui/react`, con accesos directos a la documentación de los componentes y a los fundamentos del sistema.
+La ruta raíz del sitio SHALL mostrar una página de inicio que presente el sistema de diseño e indique cómo instalar y empezar a usar `@tuya-ui/components`, con accesos directos a la documentación de los componentes y a los fundamentos del sistema.
 
 #### Scenario: Llegar al sitio por primera vez
 - **WHEN** un usuario abre la ruta raíz del sitio de documentación
-- **THEN** ve una introducción al sistema de diseño y el comando de instalación de `@tuya-ui/react`, en vez del listado de componentes
+- **THEN** ve una introducción al sistema de diseño y el comando de instalación de `@tuya-ui/components`, en vez del listado de componentes
 
 #### Scenario: Acceder a los componentes desde el inicio
 - **WHEN** un usuario usa el acceso a los componentes desde la página de inicio
@@ -25,7 +25,7 @@ La ruta raíz del sitio SHALL mostrar una página de inicio que presente el sist
 ## ADDED Requirements
 
 ### Requirement: Página de instalación del paquete
-El sitio SHALL incluir una página de instalación que documente los requisitos previos del proyecto anfitrión, el comando para instalar `@tuya-ui/react`, cómo incorporar sus estilos al proyecto, y cómo importar y usar el primer componente.
+El sitio SHALL incluir una página de instalación que documente los requisitos previos del proyecto anfitrión, el comando para instalar `@tuya-ui/components`, cómo incorporar sus estilos al proyecto, y cómo importar y usar el primer componente.
 
 #### Scenario: Instalar el paquete en un proyecto nuevo
 - **WHEN** un usuario abre la página de instalación
@@ -33,12 +33,12 @@ El sitio SHALL incluir una página de instalación que documente los requisitos 
 
 #### Scenario: Consultar cómo incorporar los estilos
 - **WHEN** un usuario abre la página de instalación
-- **THEN** ve el paso necesario para que los estilos de `@tuya-ui/react` se apliquen en su proyecto
+- **THEN** ve el paso necesario para que los estilos de `@tuya-ui/components` se apliquen en su proyecto
 
 ## REMOVED Requirements
 
 ### Requirement: Página de instalación
-**Reason**: Documentaba el comando de inicialización del CLI, su diálogo y el archivo de configuración que generaba, propios del modelo copy-paste. Ver el nuevo requisito "Página de instalación" en esta misma capability, reescrito para `@tuya-ui/react`.
+**Reason**: Documentaba el comando de inicialización del CLI, su diálogo y el archivo de configuración que generaba, propios del modelo copy-paste. Ver el nuevo requisito "Página de instalación" en esta misma capability, reescrito para `@tuya-ui/components`.
 **Migration**: Ninguna acción del consumidor; la página se reemplaza por su nueva versión en el mismo sitio.
 
 ### Requirement: Peso del componente

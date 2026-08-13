@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Icon, Input, SegmentedControl, TableToolbar } from "@tuya-ui/react";
+import { Icon, Input, SegmentedControl, TableToolbar } from "@tuya-ui/components";
 
 export const meta = {
   title: "Búsqueda y densidad",

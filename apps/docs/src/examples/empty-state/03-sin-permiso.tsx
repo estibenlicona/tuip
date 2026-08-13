@@ -1,4 +1,4 @@
-import { EmptyState, Icon } from "@tuya-ui/react";
+import { EmptyState, Icon } from "@tuya-ui/components";
 
 export const meta = {
   title: "Sin permiso",

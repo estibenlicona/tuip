@@ -1,4 +1,4 @@
-import { Button, Checkbox, Icon, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/react";
+import { Button, Checkbox, Icon, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const popoverContent: ComponentContent = {

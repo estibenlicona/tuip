@@ -1,9 +1,9 @@
-## 1. Empaquetado de `@tuya-ui/react`
+## 1. Empaquetado de `@tuya-ui/components`
 
-- [x] 1.1 Crear el paquete `packages/react` (o renombrar `packages/components`) con `package.json` de `@tuya-ui/react`: entrypoint ESM+CJS, `types`, `sideEffects: ["*.css"]`, `peerDependencies` de React con el rango soportado
+- [x] 1.1 Crear el paquete `packages/react` (o renombrar `packages/components`) con `package.json` de `@tuya-ui/components`: entrypoint ESM+CJS, `types`, `sideEffects: ["*.css"]`, `peerDependencies` de React con el rango soportado
 - [x] 1.2 Configurar `tsup` para compilar todos los componentes existentes con exports nombrados desde un único entrypoint
 - [x] 1.3 Configurar el build de CSS: correr Tailwind sobre el código fuente de los componentes + `@tuya-ui/tokens` para generar `dist/styles.css` autocontenido
-- [x] 1.4 Verificar en un proyecto de prueba que `npm install` + `import '@tuya-ui/react/styles.css'` + `import { Button } from '@tuya-ui/react'` renderiza sin configuración adicional de Tailwind (verificado vía `apps/docs`, que ahora consume el paquete compilado sin escanear el código fuente de los componentes en su propio Tailwind; confirmación final en 6.3)
+- [x] 1.4 Verificar en un proyecto de prueba que `npm install` + `import '@tuya-ui/components/styles.css'` + `import { Button } from '@tuya-ui/components'` renderiza sin configuración adicional de Tailwind (verificado vía `apps/docs`, que ahora consume el paquete compilado sin escanear el código fuente de los componentes en su propio Tailwind; confirmación final en 6.3)
 - [x] 1.5 Verificar tree-shaking: un bundle que solo importa un componente no incluye el código de los demás (confirmado con esbuild: ~48kb importando solo Button vs ~69kb importando el catálogo completo, con Radix/cmdk/date-fns/react-day-picker externalizados)
 
 ## 2. Migración del catálogo de componentes
@@ -14,24 +14,24 @@
 
 ## 3. Versionado y publicación
 
-- [~] 3.1 Configurar Changesets en el monorepo para `@tuya-ui/react` — `.changeset/config.json`, `.changeset/README.md` y los scripts `changeset`/`release` en la raíz ya están. **Bloqueado**: agregar `@changesets/cli` a `devDependencies` requiere acceso a red que esta sesión no tiene (`pnpm install --offline` confirma que el paquete no está en la caché local); se dejó fuera de `package.json` a propósito para no dejar el workspace sin poder instalar. Para completar: `pnpm add -Dw @changesets/cli` con red disponible, y correr `pnpm changeset init` (puede sobrescribir `.changeset/config.json` con su propio default; revisar el diff contra el de este change antes de aceptar).
+- [~] 3.1 Configurar Changesets en el monorepo para `@tuya-ui/components` — `.changeset/config.json`, `.changeset/README.md` y los scripts `changeset`/`release` en la raíz ya están. **Bloqueado**: agregar `@changesets/cli` a `devDependencies` requiere acceso a red que esta sesión no tiene (`pnpm install --offline` confirma que el paquete no está en la caché local); se dejó fuera de `package.json` a propósito para no dejar el workspace sin poder instalar. Para completar: `pnpm add -Dw @changesets/cli` con red disponible, y correr `pnpm changeset init` (puede sobrescribir `.changeset/config.json` con su propio default; revisar el diff contra el de este change antes de aceptar).
 - [x] 3.2 Documentar en `CONTRIBUTING` (o equivalente) cómo declarar un changeset por PR que toca el paquete
 - [x] 3.3 Configurar el pipeline de release: build, verificación estándar del proyecto, y publicación solo si ambas pasan (`pnpm run release` en la raíz)
-- [ ] 3.4 Publicar `@tuya-ui/react@0.1.0` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
+- [ ] 3.4 Publicar `@tuya-ui/components@0.1.0` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
 
 ## 4. Retiro del CLI `tuip`
 
 - [x] 4.1 Eliminar `packages/cli` del monorepo
-- [ ] 4.2 Publicar una última versión de `tuip` en npm y marcarla como deprecada (`npm deprecate`) apuntando a `@tuya-ui/react` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
+- [ ] 4.2 Publicar una última versión de `tuip` en npm y marcarla como deprecada (`npm deprecate`) apuntando a `@tuya-ui/components` — **bloqueado**: requiere credenciales de npm y acceso de red que esta sesión no tiene; no se debe intentar sin autorización explícita
 - [x] 4.3 Quitar las referencias a `tuip` de los scripts raíz del monorepo (`release:cli` reemplazado por `release`; dependencia `tuip` quitada de `apps/docs/package.json`)
 
 ## 5. Sitio de documentación
 
 - [x] 5.1 Reemplazar el bloque de instalación en la cabecera de cada página de componente por el comando de instalación del paquete y el import correspondiente
-- [x] 5.2 Reescribir la página de instalación para documentar `npm install @tuya-ui/react` y el import de estilos
+- [x] 5.2 Reescribir la página de instalación para documentar `npm install @tuya-ui/components` y el import de estilos
 - [x] 5.3 Eliminar la página de referencia del CLI y la página de anatomía de proyecto (con redirect a `/instalacion` para no romper enlaces existentes)
 - [x] 5.4 Eliminar la sección de "peso del componente" de la cabecera de cada página de componente
-- [x] 5.5 Actualizar la página de inicio para indicar cómo instalar y empezar a usar `@tuya-ui/react`
+- [x] 5.5 Actualizar la página de inicio para indicar cómo instalar y empezar a usar `@tuya-ui/components`
 - [x] 5.6 Verificar que la pestaña de código fuente de cada componente sigue funcionando como referencia de solo lectura (verificación final de build/render en 6.3)
 
 ## 6. Verificación final

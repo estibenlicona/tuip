@@ -1,4 +1,4 @@
-import { Select } from "@tuya-ui/react";
+import { Select } from "@tuya-ui/components";
 
 export const meta = {
   title: "Deshabilitado",

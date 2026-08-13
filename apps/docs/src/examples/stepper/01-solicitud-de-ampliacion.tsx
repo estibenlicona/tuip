@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, CardBody, CardFooter, DateField, Input, Stepper, StepperStep } from "@tuya-ui/react";
+import { Button, Card, CardBody, CardFooter, DateField, Input, Stepper, StepperStep } from "@tuya-ui/components";
 
 export const meta = {
   title: "Solicitud de ampliación",

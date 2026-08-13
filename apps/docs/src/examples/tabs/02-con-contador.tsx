@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tuya-ui/components";
 
 export const meta = {
   title: "Con contador",

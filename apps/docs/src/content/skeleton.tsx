@@ -1,4 +1,4 @@
-import { Skeleton } from "@tuya-ui/react";
+import { Skeleton } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const skeletonContent: ComponentContent = {

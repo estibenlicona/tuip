@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pagination } from "@tuya-ui/react";
+import { Pagination } from "@tuya-ui/components";
 
 export const meta = {
   title: "Rango largo",

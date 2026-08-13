@@ -1,4 +1,4 @@
-import registryData from "@tuya-ui/react/registry.json";
+import registryData from "@tuya-ui/components/registry.json";
 
 export interface RegistryFile {
   target: string;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cn } from "@tuya-ui/react";
+import { cn } from "@tuya-ui/components";
 
 export interface TocSection {
   id: string;

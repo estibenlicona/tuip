@@ -1,4 +1,4 @@
-import { RadioGroup } from "@tuya-ui/react";
+import { RadioGroup } from "@tuya-ui/components";
 
 export const meta = {
   title: "Grupo básico",

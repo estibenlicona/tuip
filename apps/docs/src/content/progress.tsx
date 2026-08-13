@@ -1,4 +1,4 @@
-import { Progress, SegmentedBar } from "@tuya-ui/react";
+import { Progress, SegmentedBar } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const progressContent: ComponentContent = {

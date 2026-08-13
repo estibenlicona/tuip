@@ -1,4 +1,4 @@
-import { Button, ToastProvider, useToast } from "@tuya-ui/react";
+import { Button, ToastProvider, useToast } from "@tuya-ui/components";
 
 export const meta = {
   title: "Uno a la vez",

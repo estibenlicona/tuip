@@ -1,4 +1,4 @@
-import { Progress } from "@tuya-ui/react";
+import { Progress } from "@tuya-ui/components";
 
 export const meta = {
   title: "Básico",

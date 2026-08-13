@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { cn } from "@tuya-ui/react";
+import { cn } from "@tuya-ui/components";
 import { findComponent } from "../data/registry";
 import { navigationOrder } from "../data/navigation";
 

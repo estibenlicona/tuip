@@ -1,4 +1,4 @@
-import { Icon, Sidebar } from "@tuya-ui/react";
+import { Icon, Sidebar } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const sidebarContent: ComponentContent = {

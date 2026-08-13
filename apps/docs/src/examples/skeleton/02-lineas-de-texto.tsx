@@ -1,4 +1,4 @@
-import { Skeleton } from "@tuya-ui/react";
+import { Skeleton } from "@tuya-ui/components";
 
 export const meta = {
   title: "Líneas de texto",

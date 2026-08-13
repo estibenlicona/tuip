@@ -1,4 +1,4 @@
-import { Card, CardBody } from "@tuya-ui/react";
+import { Card, CardBody } from "@tuya-ui/components";
 
 export const meta = {
   title: "Solo cuerpo",

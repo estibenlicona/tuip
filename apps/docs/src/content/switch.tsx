@@ -1,4 +1,4 @@
-import { Switch } from "@tuya-ui/react";
+import { Switch } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const switchContent: ComponentContent = {

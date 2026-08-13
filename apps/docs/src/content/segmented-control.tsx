@@ -1,4 +1,4 @@
-import { Icon, SegmentedControl } from "@tuya-ui/react";
+import { Icon, SegmentedControl } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 const densityOptions = [

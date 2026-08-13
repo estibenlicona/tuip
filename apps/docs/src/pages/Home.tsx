@@ -1,15 +1,15 @@
 import { Link } from "react-router";
-import { Card, CardBody, CardHeader } from "@tuya-ui/react";
+import { Card, CardBody, CardHeader } from "@tuya-ui/components";
 import { CodeBlock } from "../components/CodeBlock";
 import { PageHeader } from "../components/PageHeader";
 import { usePublishToc } from "../components/TocContext";
 import { displayableComponents } from "../data/registry";
 import { firstComponentPath } from "../data/navigation";
 
-const INSTALL = `npm install @tuya-ui/react
+const INSTALL = `npm install @tuya-ui/components
 
-import "@tuya-ui/react/styles.css";
-import { Button } from "@tuya-ui/react";`;
+import "@tuya-ui/components/styles.css";
+import { Button } from "@tuya-ui/components";`;
 
 const SECTIONS = [
   { id: "empezar", label: "Empezar" },
@@ -36,7 +36,7 @@ export function Home() {
             to="/instalacion"
             className="rounded-control border border-neutral-default px-4 py-2 text-body-sm font-medium text-neutral-default hover:bg-neutral-subtle-hover"
           >
-            Instalar @tuya-ui/react
+            Instalar @tuya-ui/components
           </Link>
         </div>
       </PageHeader>

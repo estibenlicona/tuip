@@ -1,4 +1,4 @@
-import { Button, Card, CardBody, CardFooter, CardHeader } from "@tuya-ui/react";
+import { Button, Card, CardBody, CardFooter, CardHeader } from "@tuya-ui/components";
 
 export const meta = {
   title: "Composición completa",

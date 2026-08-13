@@ -1,4 +1,4 @@
-import { Input } from "@tuya-ui/react";
+import { Input } from "@tuya-ui/components";
 
 export const meta = {
   title: "Estado de error",

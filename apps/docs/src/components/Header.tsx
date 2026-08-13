@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { cn } from "@tuya-ui/react";
-import reactPackage from "@tuya-ui/react/package.json";
+import { cn } from "@tuya-ui/components";
+import reactPackage from "@tuya-ui/components/package.json";
 import { SearchDialog } from "./SearchDialog";
 import { firstComponentPath } from "../data/navigation";
 

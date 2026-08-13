@@ -1,4 +1,4 @@
-import { Button, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/react";
+import { Button, Popover, PopoverContent, PopoverTrigger } from "@tuya-ui/components";
 
 export const meta = {
   title: "Ancho personalizado",

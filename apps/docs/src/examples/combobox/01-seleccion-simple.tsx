@@ -1,4 +1,4 @@
-import { Combobox } from "@tuya-ui/react";
+import { Combobox } from "@tuya-ui/components";
 
 export const meta = {
   title: "Selección simple",

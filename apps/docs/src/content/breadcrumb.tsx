@@ -1,4 +1,4 @@
-import { Breadcrumb } from "@tuya-ui/react";
+import { Breadcrumb } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const breadcrumbContent: ComponentContent = {

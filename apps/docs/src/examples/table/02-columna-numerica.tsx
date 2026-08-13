@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@tuya-ui/react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@tuya-ui/components";
 
 export const meta = {
   title: "Columna numérica",

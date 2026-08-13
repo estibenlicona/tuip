@@ -1,4 +1,4 @@
-import { Button, Tooltip } from "@tuya-ui/react";
+import { Button, Tooltip } from "@tuya-ui/components";
 
 export const meta = {
   title: "Distintos lados",

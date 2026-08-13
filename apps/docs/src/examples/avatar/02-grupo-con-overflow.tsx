@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from "@tuya-ui/react";
+import { Avatar, AvatarGroup } from "@tuya-ui/components";
 
 export const meta = {
   title: "Grupo con overflow",

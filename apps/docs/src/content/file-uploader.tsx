@@ -1,4 +1,4 @@
-import { FileUploader, type FileUploaderItem } from "@tuya-ui/react";
+import { FileUploader, type FileUploaderItem } from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 const sampleFiles: FileUploaderItem[] = [

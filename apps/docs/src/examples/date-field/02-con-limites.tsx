@@ -1,4 +1,4 @@
-import { DateField } from "@tuya-ui/react";
+import { DateField } from "@tuya-ui/components";
 
 export const meta = {
   title: "Con límites",

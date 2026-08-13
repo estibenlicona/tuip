@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Chip } from "@tuya-ui/react";
+import { Chip } from "@tuya-ui/components";
 
 export const meta = {
   title: "Filtros activos",

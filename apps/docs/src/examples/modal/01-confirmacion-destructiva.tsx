@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from "@tuya-ui/react";
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from "@tuya-ui/components";
 
 export const meta = {
   title: "Confirmación destructiva",

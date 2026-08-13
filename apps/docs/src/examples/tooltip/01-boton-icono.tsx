@@ -1,4 +1,4 @@
-import { Button, Icon, Tooltip } from "@tuya-ui/react";
+import { Button, Icon, Tooltip } from "@tuya-ui/components";
 
 export const meta = {
   title: "Botón de solo ícono",

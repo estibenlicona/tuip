@@ -1,4 +1,4 @@
-import { Checkbox } from "@tuya-ui/react";
+import { Checkbox } from "@tuya-ui/components";
 
 export const meta = {
   title: "Deshabilitado",

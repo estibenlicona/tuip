@@ -7,7 +7,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@tuya-ui/react";
+} from "@tuya-ui/components";
 import type { ComponentContent } from "./types";
 
 export const tableContent: ComponentContent = {
