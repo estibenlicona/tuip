@@ -5,6 +5,10 @@ import {
   primitives,
   semanticColorsLight,
   semanticColorsDark,
+  identityColorsLight,
+  identityColorsDark,
+  accentColors,
+  componentSize,
   typography,
   spacing,
   radius,
@@ -22,6 +26,7 @@ import {
   shell,
   layer,
   breakpoint,
+  gradient,
 } from "../src/tokens";
 import { flattenTokens } from "../src/css-var-name";
 
@@ -47,6 +52,18 @@ const modeIndependentLines = [
   ...toDeclarations(flattenTokens(["width"], maxWidth)),
   ...toDeclarations(flattenTokens(["width-overlay"], overlayWidth)),
   ...toDeclarations(flattenTokens(["size-shell"], shell)),
+  // Bajo `accent`, por el mismo motivo que identidad tiene el suyo: el prefijo
+  // es lo que impide confundir "este es el tercer paso de una escala" con
+  // "este es un estado".
+  //
+  // Va acá y no en los bloques por tema porque no depende del tema: un mismo
+  // valor por matiz supera el mínimo de contraste sobre las cuatro superficies
+  // donde la pieza puede caer, en claro y en oscuro. Ver accent-colors.ts.
+  ...toDeclarations(flattenTokens(["color", "accent"], accentColors)),
+  // La capa de token de componente, bajo el mismo prefijo `size` que el resto
+  // de las medidas: lo que la distingue no es el prefijo sino el segmento del
+  // componente que la reclama (`--size-seniority-card-width`).
+  ...toDeclarations(flattenTokens(["size"], componentSize)),
   ...toDeclarations(flattenTokens(["layer"], layer)),
   ...toDeclarations(flattenTokens(["breakpoint"], breakpoint)),
   ...toDeclarations(flattenTokens(["focus-ring"], focusRing)),
@@ -60,15 +77,20 @@ const modeIndependentLines = [
   `  --font-sans: ${typography.fontFamily.sans};`,
   `  --font-mono: ${typography.fontFamily.mono};`,
   `  --numeric-tabular: ${typography.numeric.fontVariantNumeric};`,
+  ...toDeclarations(flattenTokens(["gradient"], gradient)),
 ];
 
 const lightLines = [
   ...toDeclarations(flattenTokens(["color"], semanticColorsLight)),
+  // Bajo su propio segmento `identity`, para que no se confundan con las
+  // familias semánticas que viven en `--color-bg-*` / `--color-text-*`.
+  ...toDeclarations(flattenTokens(["color", "identity"], identityColorsLight)),
   ...toDeclarations(flattenTokens(["elevation"], elevationLight)),
 ];
 
 const darkLines = [
   ...toDeclarations(flattenTokens(["color"], semanticColorsDark)),
+  ...toDeclarations(flattenTokens(["color", "identity"], identityColorsDark)),
   ...toDeclarations(flattenTokens(["elevation"], elevationDark)),
 ];
 

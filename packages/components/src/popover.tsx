@@ -32,7 +32,7 @@ export function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-menu w-popover-min rounded-control border border-neutral-default bg-neutral-default p-4 shadow-md",
+          "z-menu w-popover-min rounded-control border-default border-neutral-default bg-neutral-default p-4 shadow-md",
           className,
         )}
         {...props}

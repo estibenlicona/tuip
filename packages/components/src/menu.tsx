@@ -39,7 +39,7 @@ export function Menu({ trigger, children, side = "bottom", align = "start", clas
           align={align}
           sideOffset={4}
           className={cn(
-            "z-menu w-[220px] overflow-hidden rounded-control border border-neutral-default bg-neutral-default p-1 shadow-md",
+            "z-menu w-[220px] overflow-hidden rounded-control border-default border-neutral-default bg-neutral-default p-1 shadow-md",
             className,
           )}
         >
@@ -94,7 +94,7 @@ export function MenuItem({ icon, children, destructive, disabled, onSelect }: Me
 MenuItem.displayName = "MenuItem";
 
 export function MenuSeparator() {
-  return <DropdownMenu.Separator className="my-1 border-t border-neutral-default" />;
+  return <DropdownMenu.Separator className="my-1 border-t-default border-neutral-default" />;
 }
 
 MenuSeparator.displayName = "MenuSeparator";

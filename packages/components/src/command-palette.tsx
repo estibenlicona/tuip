@@ -37,7 +37,7 @@ export function CommandPalette({
       onOpenChange={onOpenChange}
       overlayClassName={cn("fixed inset-0 z-overlay bg-neutral-bold/40", overlayClassName)}
       contentClassName={cn(
-        "fixed left-1/2 top-[20vh] z-overlay w-modal-md -translate-x-1/2 overflow-hidden rounded-surface border border-neutral-default bg-neutral-default shadow-lg",
+        "fixed left-1/2 top-[20vh] z-overlay w-modal-md -translate-x-1/2 overflow-hidden rounded-surface border-default border-neutral-default bg-neutral-default shadow-lg",
         contentClassName,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function CommandPaletteInput({
   return (
     <Command.Input
       className={cn(
-        "w-full border-b border-neutral-default px-4 py-3 text-body-sm text-neutral-default outline-none placeholder:text-neutral-subtle",
+        "w-full border-b-default border-neutral-default px-4 py-3 text-body-sm text-neutral-default outline-none placeholder:text-neutral-subtle",
         className,
       )}
       {...props}

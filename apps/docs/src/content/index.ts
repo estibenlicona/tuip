@@ -1,8 +1,10 @@
 import type { ComponentContent } from "./types";
 import { buttonContent } from "./button";
 import { inputContent } from "./input";
+import { searchFieldContent } from "./search-field";
 import { cardContent } from "./card";
 import { badgeContent } from "./badge";
+import { tagContent } from "./tag";
 import { selectContent } from "./select";
 import { comboboxContent } from "./combobox";
 import { checkboxContent } from "./checkbox";
@@ -10,17 +12,22 @@ import { radioGroupContent } from "./radio-group";
 import { switchContent } from "./switch";
 import { tableContent } from "./table";
 import { paginationContent } from "./pagination";
+import { paginationBarContent } from "./pagination-bar";
 import { chipContent } from "./chip";
 import { segmentedControlContent } from "./segmented-control";
-import { tableToolbarContent } from "./table-toolbar";
+import { sliderContent } from "./slider";
 import { tabsContent } from "./tabs";
 import { accordionContent } from "./accordion";
 import { popoverContent } from "./popover";
+import { filterButtonContent } from "./filter-button";
 import { commandPaletteContent } from "./command-palette";
 import { alertContent } from "./alert";
 import { avatarContent } from "./avatar";
 import { progressContent } from "./progress";
+import { levelMeterContent } from "./level-meter";
+import { seniorityCardContent } from "./seniority-card";
 import { breadcrumbContent } from "./breadcrumb";
+import { linkContent } from "./link";
 import { dateFieldContent } from "./date-field";
 import { dateRangeFieldContent } from "./date-range-field";
 import { emptyStateContent } from "./empty-state";
@@ -51,8 +58,10 @@ export type {
 const contentByComponent: Record<string, ComponentContent> = {
   button: buttonContent,
   input: inputContent,
+  "search-field": searchFieldContent,
   card: cardContent,
   badge: badgeContent,
+  tag: tagContent,
   select: selectContent,
   combobox: comboboxContent,
   checkbox: checkboxContent,
@@ -60,17 +69,22 @@ const contentByComponent: Record<string, ComponentContent> = {
   switch: switchContent,
   table: tableContent,
   pagination: paginationContent,
+  "pagination-bar": paginationBarContent,
   chip: chipContent,
   "segmented-control": segmentedControlContent,
-  "table-toolbar": tableToolbarContent,
+  slider: sliderContent,
   tabs: tabsContent,
   accordion: accordionContent,
   popover: popoverContent,
+  "filter-button": filterButtonContent,
   "command-palette": commandPaletteContent,
   alert: alertContent,
   avatar: avatarContent,
   progress: progressContent,
+  "level-meter": levelMeterContent,
+  "seniority-card": seniorityCardContent,
   breadcrumb: breadcrumbContent,
+  link: linkContent,
   "date-field": dateFieldContent,
   "date-range-field": dateRangeFieldContent,
   "empty-state": emptyStateContent,

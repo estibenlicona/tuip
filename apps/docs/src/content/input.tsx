@@ -22,16 +22,38 @@ export const inputContent: ComponentContent = {
         dont: "Mensajes que solo declaran el fallo: “Valor inválido”.",
         why: "El mensaje de error es el único lugar donde se explica qué se espera; sin esa información, corregir es prueba y error.",
       },
+      {
+        do: "Poner en `hint` lo que el campo necesita de entrada: formato, unidad, de dónde sale el valor.",
+        dont: "Poner esa misma guía en el `placeholder`, o dejarla como un `<p>` suelto debajo del campo.",
+        why: "El placeholder desaparece justo cuando se empieza a escribir, que es cuando la guía hace falta. Un párrafo suelto no queda asociado al campo: `hint` lo enlaza con `aria-describedby`, así que se anuncia junto al nombre del campo.",
+      },
+      {
+        do: "Dejar que el error desplace al `hint` cuando el campo está mal.",
+        dont: "Apilar el mensaje de error debajo del texto de ayuda.",
+        why: "Con el campo en error, lo que hay que leer es qué corregir, no de dónde sale el valor. Apilar ambos aleja el error del campo y alarga el formulario. El componente ya resuelve esta precedencia: no hace falta ocultar el `hint` a mano.",
+      },
+      {
+        do: "Marcar los campos obligatorios con `required` y validar en el `onSubmit` del formulario.",
+        dont: "Esperar que `required` bloquee el envío por sí solo, como haría el atributo nativo.",
+        why: "`required` aporta la marca visual y `aria-required`, pero a propósito no setea el atributo nativo: ése le entrega la validación al navegador, que corta el envío con su propio globo antes de que el formulario pueda validar y presentar los errores a su manera.",
+      },
     ],
   },
 
   anatomy: {
     renderParts: () => (
-      <div className="w-64">
-        <Input label="Correo corporativo" placeholder="nombre@tuya.com.co" />
+      <div className="flex w-64 flex-col gap-4">
+        <Input
+          label="Correo corporativo"
+          required
+          placeholder="nombre@tuya.com.co"
+          hint="Se usa para iniciar sesión."
+        />
+        <Input type="number" label="FTE disponible" suffix="FTE" defaultValue="1.0" />
       </div>
     ),
-    partsCaption: "label · campo · mensaje — apilados con gap-1, el campo con px-3 py-2",
+    partsCaption:
+      "label (con asterisco si es obligatorio) · campo (con celda de adorno opcional) · mensaje o ayuda",
     partsDescription:
       "Las tres partes se apilan en una columna con una separación única, de modo que la etiqueta se lee como perteneciente al campo y no como texto anterior. El mensaje de error ocupa el lugar del texto de ayuda: no se suman, se reemplazan.",
     parts: [
@@ -44,6 +66,21 @@ export const inputContent: ComponentContent = {
         name: "Padding del campo",
         measure: "px-3 py-2",
         note: "Fija el alto del control, que crece con el tamaño de texto en vez de recortarlo.",
+      },
+      {
+        name: "Marca de obligatorio",
+        measure: "text-danger-default, aria-hidden",
+        note: "El asterisco es decorativo: lo obligatorio viaja en `aria-required` del campo, así que un lector de pantalla anuncia “requerido” y no “asterisco”.",
+      },
+      {
+        name: "Celda de adorno",
+        measure: "bg-neutral-subtle + border-l / border-r",
+        note: "`prefix` y `suffix` se leen como parte del control, no como algo que el usuario escribió: fondo escalonado y un filete que los separa del valor editable.",
+      },
+      {
+        name: "Texto de ayuda",
+        measure: "text-body-sm text-neutral-subtle",
+        note: "Ocupa el mismo lugar que el mensaje de error, un escalón por debajo suyo en color — cuando hay error, el error lo desplaza.",
       },
       {
         name: "Borde",
@@ -68,6 +105,9 @@ export const inputContent: ComponentContent = {
           defaultValue="ana@tuya.com.co"
           className={state.className}
           disabled={state.disabled}
+          required={state.name === "Obligatorio"}
+          suffix={state.name === "Con adorno" ? "@tuya" : undefined}
+          hint={state.name === "Con ayuda" ? "Se usa para iniciar sesión." : undefined}
           error={state.name === "Error" ? "El correo debe incluir un @" : undefined}
         />
       </div>
@@ -75,7 +115,16 @@ export const inputContent: ComponentContent = {
     states: [
       { name: "Reposo" },
       { name: "Foco", className: "ring-2 ring-border-brand-focus" },
-      { name: "Error" },
+      { name: "Obligatorio" },
+      { name: "Con ayuda" },
+      {
+        name: "Con adorno",
+        note: "El adorno es una celda del control con su propio fondo y filete, no texto dentro del campo.",
+      },
+      {
+        name: "Error",
+        note: "Con `hint` presente, el error lo reemplaza en vez de apilarse debajo.",
+      },
       { name: "Deshabilitado", disabled: true },
     ],
     statesCaption:
@@ -101,10 +150,16 @@ export const inputContent: ComponentContent = {
       explanation: "Se activa en cuanto `error` tiene contenido, sin que haya que pasarlo aparte.",
     },
     {
-      aspect: "Mensaje de error",
+      aspect: "Mensaje de error o ayuda",
       value: "aria-describedby",
       explanation:
-        "Apunta al id del mensaje, de modo que se anuncia junto al campo en vez de quedar como texto suelto en la página.",
+        "Apunta al id del mensaje de error, o al del texto de ayuda cuando no hay error, de modo que se anuncia junto al campo en vez de quedar como texto suelto en la página. Nunca a los dos: en pantalla tampoco conviven.",
+    },
+    {
+      aspect: "Obligatorio",
+      value: "aria-required",
+      explanation:
+        "`required` lo activa y además dibuja el asterisco, que va con `aria-hidden` para que no se anuncie dos veces. A propósito no se aplica el atributo nativo `required`: ése le da la validación al navegador, que bloquea el envío con su propio globo antes de que el formulario pueda validar y mostrar los errores a su manera.",
     },
     {
       aspect: "Teclado",

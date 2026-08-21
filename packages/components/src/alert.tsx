@@ -43,7 +43,7 @@ export function Alert({
     <div
       role="alert"
       className={cn(
-        "flex gap-3.5 rounded-r-control border-l-2 py-4 pl-4 pr-4",
+        "flex gap-3.5 rounded-r-control border-l-bold py-4 pl-4 pr-4",
         variantClasses[variant],
         className,
       )}

@@ -56,7 +56,10 @@ export function Drawer({ open, defaultOpen, onOpenChange, size = "sm", children,
             }
           }}
           className={cn(
-            "fixed inset-y-0 right-0 z-overlay flex h-full flex-col bg-neutral-default shadow-lg",
+            // Mismo criterio que Modal: panel claro, así que se delimita con el
+            // trazo estándar en vez de depender de la sombra. Sólo el lado
+            // expuesto — los otros tres caen fuera de la pantalla.
+            "fixed inset-y-0 right-0 z-overlay flex h-full flex-col border-l-default border-neutral-default bg-neutral-default shadow-lg",
             "transition-transform duration-200 ease-out data-[state=closed]:translate-x-full data-[state=open]:translate-x-0",
             SIZE_WIDTH[size],
             className,
@@ -82,7 +85,7 @@ export interface DrawerHeaderProps {
 
 export function DrawerHeader({ title, eyebrow, children }: DrawerHeaderProps) {
   return (
-    <div className="flex shrink-0 items-start justify-between gap-4 border-b border-neutral-default px-6 py-5">
+    <div className="flex shrink-0 items-start justify-between gap-4 border-b-default border-neutral-default px-6 py-5">
       <div className="flex-1">
         {eyebrow && (
           <div className="mb-1.5 text-body-sm font-semibold uppercase tracking-wide text-neutral-subtle">
@@ -112,7 +115,7 @@ DrawerBody.displayName = "DrawerBody";
 
 export function DrawerFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("flex shrink-0 gap-3 border-t border-neutral-default px-6 py-4", className)} {...props} />
+    <div className={cn("flex shrink-0 gap-3 border-t-default border-neutral-default px-6 py-4", className)} {...props} />
   );
 }
 

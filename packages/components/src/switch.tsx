@@ -30,9 +30,9 @@ export const Switch = forwardRef<ElementRef<typeof RadixSwitch.Root>, SwitchProp
           id={switchId}
           disabled={disabled}
           className={cn(
-            "relative h-5 w-9 shrink-0 rounded-pill border border-neutral-bold bg-neutral-strong transition-colors",
+            "relative h-5 w-9 shrink-0 rounded-pill border-default border-neutral-bold bg-neutral-strong transition-colors",
             "data-[state=checked]:border-brand-default data-[state=checked]:bg-brand-bold",
-            "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus",
+            "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-neutral-focus-ring",
             "disabled:cursor-not-allowed disabled:border-neutral-disabled disabled:bg-neutral-disabled",
             // Same specificity as the data-state selector above, so a plain
             // `disabled:` rule loses the tie whenever Tailwind happens to

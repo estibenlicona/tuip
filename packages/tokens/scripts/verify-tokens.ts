@@ -1,9 +1,20 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { semanticColorsLight, semanticColorsDark, type SemanticColorPalette } from "../src/tokens";
+import {
+  semanticColorsLight,
+  semanticColorsDark,
+  identityColorsLight,
+  identityColorsDark,
+  identityColorNames,
+  accentColors,
+  accentColorNames,
+  type SemanticColorPalette,
+  type IdentityColorPalette,
+  type AccentColorPalette,
+} from "../src/tokens";
 import { flattenTokens } from "../src/css-var-name";
-import { contrastRatio } from "./wcag-contrast";
+import { contrastRatio } from "../src/wcag-contrast";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const cssPath = join(__dirname, "..", "dist", "tokens.css");
@@ -23,6 +34,7 @@ function checkCssInSync(label: string, pairs: Array<[string, string]>) {
 
 checkCssInSync("color/light", flattenTokens(["color"], semanticColorsLight));
 checkCssInSync("color/dark", flattenTokens(["color"], semanticColorsDark));
+checkCssInSync("accent", flattenTokens(["color", "accent"], accentColors));
 
 interface ContrastCheck {
   label: string;
@@ -181,6 +193,12 @@ function buildContrastChecks(mode: "light" | "dark", colors: SemanticColorPalett
       background: colors.background.neutral.default,
       minRatio: 3,
     },
+    {
+      label: `${mode}: header text on subtlest background`,
+      text: colors.text.neutral.default,
+      background: colors.background.neutral.subtlest,
+      minRatio: 4.5,
+    },
 
     /** Switch: the white thumb has to read against its track in both states. */
     {
@@ -198,9 +216,98 @@ function buildContrastChecks(mode: "light" | "dark", colors: SemanticColorPalett
   ];
 }
 
+/**
+ * Las iniciales del avatar son texto pequeño (12px), así que el par de cada
+ * color de identidad debe llegar al mínimo de texto normal, no al de texto
+ * grande.
+ *
+ * Los dos modos dan números distintos: el claro usa el tono vivo diluido al 7%
+ * como fondo y el oscuro lo usa entero, así que no alcanza con verificar uno
+ * solo. Es también el chequeo que atrapa un `LIGHT_FILL_STRENGTH` subido de
+ * más, que junta el fondo con el texto hasta volverlo ilegible.
+ */
+function buildIdentityContrastChecks(
+  mode: "light" | "dark",
+  colors: IdentityColorPalette,
+): ContrastCheck[] {
+  return identityColorNames.map((name) => ({
+    label: `${mode}: avatar initials on ${name} fill`,
+    text: colors.text[name],
+    background: colors.background[name],
+    minRatio: 4.5,
+  }));
+}
+
+/**
+ * Un matiz de acento no trae superficie propia: tiñe segmentos que se apoyan en
+ * lo que sea que haya debajo. Así que no alcanza con medirlo contra una
+ * superficie elegida como representativa — se lo mide contra **todas** las que
+ * el sistema puede poner debajo de la pieza, y un matiz que sólo pasara sobre
+ * el fondo más favorable no estaría verificado.
+ *
+ * Las cuatro son las que un listado produce: la superficie de la fila, el
+ * lienzo de la página, la fila seleccionada (que en tema claro lleva el tinte
+ * de marca, el fondo más oscuro de los tres claros) y la fila en tema oscuro.
+ * El piso es 3:1, el de un componente de interfaz: los segmentos son gráficos,
+ * no texto.
+ *
+ * El aro del segmento vacío entra al mismo barrido. Su color es el borde neutro
+ * fuerte, que ya cambia solo entre temas, pero el par contra cada superficie
+ * sigue siendo lo que hay que medir.
+ */
+interface AccentSurface {
+  label: string;
+  value: string;
+  /** El aro del segmento vacío toma el borde neutro del tema de esa superficie. */
+  ring: string;
+}
+
+const ACCENT_SURFACES: AccentSurface[] = [
+  {
+    label: "row surface (light)",
+    value: semanticColorsLight.background.neutral.default,
+    ring: semanticColorsLight.border.neutral.bold,
+  },
+  {
+    label: "page canvas (light)",
+    value: semanticColorsLight.background.neutral.subtlest,
+    ring: semanticColorsLight.border.neutral.bold,
+  },
+  {
+    label: "selected row (light)",
+    value: semanticColorsLight.background.neutral.selected,
+    ring: semanticColorsLight.border.neutral.bold,
+  },
+  {
+    label: "row surface (dark)",
+    value: semanticColorsDark.background.neutral.default,
+    ring: semanticColorsDark.border.neutral.bold,
+  },
+];
+
+function buildAccentContrastChecks(colors: AccentColorPalette): ContrastCheck[] {
+  return ACCENT_SURFACES.flatMap((surface) => [
+    ...accentColorNames.map((name) => ({
+      label: `accent ${name} filled segment on ${surface.label}`,
+      text: colors[name].fill,
+      background: surface.value,
+      minRatio: 3,
+    })),
+    {
+      label: `empty segment ring on ${surface.label}`,
+      text: surface.ring,
+      background: surface.value,
+      minRatio: 3,
+    },
+  ]);
+}
+
 for (const check of [
   ...buildContrastChecks("light", semanticColorsLight),
   ...buildContrastChecks("dark", semanticColorsDark),
+  ...buildIdentityContrastChecks("light", identityColorsLight),
+  ...buildIdentityContrastChecks("dark", identityColorsDark),
+  ...buildAccentContrastChecks(accentColors),
 ]) {
   const ratio = contrastRatio(check.text, check.background);
   if (ratio < check.minRatio) {

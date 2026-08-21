@@ -21,7 +21,7 @@ export function TabsList({
 }: Omit<ComponentPropsWithoutRef<typeof RadixTabs.List>, "asChild">) {
   return (
     <RadixTabs.List
-      className={cn("flex gap-7 border-b border-neutral-default", className)}
+      className={cn("flex gap-7 border-b-default border-neutral-default", className)}
       {...props}
     />
   );
@@ -37,10 +37,10 @@ export function TabsTrigger({ className, count, children, ...props }: TabsTrigge
   return (
     <RadixTabs.Trigger
       className={cn(
-        "-mb-px inline-flex items-center gap-1.5 border-b-2 border-transparent pb-3.5 text-body-sm text-neutral-subtle",
+        "-mb-px inline-flex items-center gap-1.5 border-b-bold border-transparent pb-3.5 text-body-sm text-neutral-subtle",
         "hover:text-neutral-default",
         "data-[state=active]:border-brand-default data-[state=active]:font-semibold data-[state=active]:text-neutral-default",
-        "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+        "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
         "disabled:cursor-not-allowed disabled:text-neutral-disabled",
         className,
       )}
@@ -61,7 +61,7 @@ export function TabsContent({
   return (
     <RadixTabs.Content
       className={cn(
-        "pt-4 focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+        "pt-4 focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
         className,
       )}
       {...props}

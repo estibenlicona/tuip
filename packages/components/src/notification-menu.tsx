@@ -54,7 +54,7 @@ export function NotificationMenu({
           align={align}
           sideOffset={4}
           className={cn(
-            "z-menu flex w-[380px] flex-col overflow-hidden rounded-control border border-neutral-default bg-neutral-default shadow-md",
+            "z-menu flex w-[380px] flex-col overflow-hidden rounded-control border-default border-neutral-default bg-neutral-default shadow-md",
             className,
           )}
         >
@@ -98,7 +98,7 @@ export interface NotificationMenuHeaderProps {
 
 export function NotificationMenuHeader({ title, action, onActionSelect }: NotificationMenuHeaderProps) {
   return (
-    <div className="flex items-center border-b border-neutral-default px-[18px] py-3.5">
+    <div className="flex items-center border-b-default border-neutral-default px-[18px] py-3.5">
       <span className="text-body-sm font-semibold text-neutral-default">{title}</span>
       {action && (
         <DropdownMenu.Item
@@ -161,7 +161,7 @@ export function NotificationMenuItem({
     <DropdownMenu.Item
       onSelect={() => onSelect?.()}
       className={cn(
-        "grid cursor-pointer grid-cols-[8px_1fr] gap-3 border-b border-neutral-default px-[18px] py-3.5 outline-none",
+        "grid cursor-pointer grid-cols-[8px_1fr] gap-3 border-b-default border-neutral-default px-[18px] py-3.5 outline-none",
         "data-[highlighted]:bg-neutral-subtlest",
         unread ? "bg-neutral-default" : "bg-neutral-subtlest",
       )}

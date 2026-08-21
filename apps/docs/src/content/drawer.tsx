@@ -30,7 +30,7 @@ export const drawerContent: ComponentContent = {
     // réplica de las mismas clases de superficie en vez del componente real,
     // que taparía la página de documentación por completo al forzarlo abierto.
     renderParts: () => (
-      <div className="flex h-[320px] w-drawer-sm flex-col bg-neutral-default shadow-lg">
+      <div className="flex h-[320px] w-drawer-sm flex-col border-l border-neutral-default bg-neutral-default shadow-lg">
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-neutral-default px-6 py-5">
           <div className="flex-1">
             <div className="mb-1.5 text-body-sm font-semibold uppercase tracking-wide text-neutral-subtle">
@@ -85,7 +85,7 @@ export const drawerContent: ComponentContent = {
       },
     ],
     renderState: (state) => (
-      <div className="flex h-[180px] w-drawer-sm flex-col bg-neutral-default shadow-lg">
+      <div className="flex h-[180px] w-drawer-sm flex-col border-l border-neutral-default bg-neutral-default shadow-lg">
         <div className="shrink-0 border-b border-neutral-default px-6 py-5 text-lg font-semibold text-neutral-default">
           Detalle
         </div>

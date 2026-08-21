@@ -94,7 +94,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       // Escape triggers the dialog's own close event; keep React state in sync.
       onClose={onClose}
       aria-label="Buscar en la documentación"
-      className="w-full max-w-lg rounded-surface border border-neutral-default bg-neutral-default p-0 text-neutral-default backdrop:bg-black/40"
+      // El mismo overlay que ya usan Modal, Drawer y CommandPalette.
+      className="w-full max-w-lg rounded-surface border border-neutral-default bg-neutral-default p-0 text-neutral-default backdrop:bg-neutral-bold/40"
     >
       <div className="border-b border-neutral-default p-3">
         <input

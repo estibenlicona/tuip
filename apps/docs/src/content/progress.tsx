@@ -6,10 +6,16 @@ export const progressContent: ComponentContent = {
     whenToUse: [
       "Progress: cuando hay un solo valor de avance entre 0 y 100 — capacidad usada, porcentaje completado.",
       "SegmentedBar: cuando el dato es una distribución entre categorías, no un avance hacia una meta — es el gráfico por defecto del sistema para eso.",
+      "SegmentedBar con color categórico (`color`, no `role`): cuando las categorías no tienen ningún estado real ni orden entre sí (ej. tipo de contrato, célula) — evita forzarlas a un rol de estado (info/warning/success/danger) que no significa nada para ellas.",
+      "SegmentedBar con tono de acento (`tone`): cuando los segmentos son los pasos de una escala ordinal (ej. seniority) — el mismo vocabulario de cuatro matices que usa LevelMeter, para que el mismo paso vista el mismo color en la barra y en el medidor que lo muestra en cualquier otra pantalla.",
+      "SegmentedBar con `separated`: cuando los segmentos son categorías independientes que solo comparten un total. Leídos de borde a borde sugieren un continuo que el dato no tiene.",
+      "Progress con `brandFill`: cuando la barra está para mirarse y no para advertir — un tablero decorativo donde el color no tiene que significar nada.",
     ],
     whenNotToUse: [
       "Progress para una distribución de varias categorías: eso es SegmentedBar. Progress asume que todo lo que no está \"completado\" es simplemente lo que falta, no otra categoría con su propio significado.",
-      "SegmentedBar para más de cuatro categorías: la paleta son los cuatro roles de estado del sistema, no una escala categórica abierta.",
+      "SegmentedBar con más de cuatro categorías usando `role`: la paleta de roles de estado tiene cuatro colores. Para más categorías, o cuando ninguna es realmente un estado, usar `color` (seis tonos categóricos, el mismo vocabulario de Avatar y Tag) en vez de `role`.",
+      "`brandFill` donde el lector tenga que notar que algo se pasó de su límite: con el relleno de marca la barra deja de saturar a danger, así que la señal desaparece justo en el caso que importa.",
+      "`separated` cuando los segmentos sí son partes de un mismo todo: separarlos rompe la lectura de proporción sobre el total, que es lo que la barra continua comunica.",
     ],
     pairs: [
       {

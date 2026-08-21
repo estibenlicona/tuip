@@ -14,6 +14,8 @@
 @tailwind utilities;
 
 body {
-  @apply bg-neutral-default text-neutral-default;
+  /* Canvas de página, un paso más oscuro que la superficie de Card
+     (bg-neutral-default) — ver la nota en Card sobre este emparejamiento. */
+  @apply bg-neutral-subtlest text-neutral-default;
   font-family: var(--font-sans);
 }

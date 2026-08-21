@@ -77,10 +77,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         )}
         <div
           className={cn(
-            "flex items-center rounded-control border border-neutral-default bg-neutral-default pr-1.5 text-neutral-default",
-            "focus-within:ring-focus focus-within:ring-border-brand-focus",
+            "flex items-center rounded-control border-default bg-neutral-default pr-1.5 text-neutral-default",
+            "focus-within:ring-focus",
             disabled && "bg-neutral-disabled text-neutral-disabled",
-            error && "border-danger-default focus-within:ring-border-danger-default",
+            // Excluyentes, no acumulativas: `cn` sólo concatena, así que dos clases
+            // que fijan el mismo color conviven y gana la que la hoja emita después.
+            !error && "border-neutral-default focus-within:ring-neutral-focus-ring",
+            error && "border-danger-default focus-within:ring-danger-focus-ring",
             className,
           )}
         >
@@ -110,7 +113,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
                 className={cn(
                   "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control text-neutral-subtle",
                   "hover:bg-neutral-selected hover:text-neutral-default",
-                  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+                  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-neutral-focus-ring",
                   "disabled:cursor-not-allowed disabled:text-neutral-disabled",
                 )}
               >
@@ -119,20 +122,14 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
             </Popover.Trigger>
             <Popover.Portal>
               <Popover.Content align="start" sideOffset={4} className={calendarPanelClassName}>
-                <DayPicker
-                  mode="single"
-                  locale={es}
+                <DateFieldCalendar
                   selected={selectedDate}
-                  defaultMonth={selectedDate ?? minDate}
-                  fromDate={minDate}
-                  toDate={maxDate}
+                  minDate={minDate}
+                  maxDate={maxDate}
                   onSelect={(date) => {
-                    if (!date) return;
                     commit(toIsoDate(date));
                     setOpen(false);
                   }}
-                  classNames={calendarClassNames}
-                  components={calendarComponents}
                 />
               </Popover.Content>
             </Popover.Portal>
@@ -149,3 +146,35 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
 );
 
 DateField.displayName = "DateField";
+
+export interface DateFieldCalendarProps {
+  /** Currently selected date, or `undefined` when nothing is selected yet. */
+  selected?: Date;
+  /** Called with the picked date when the user selects a day. */
+  onSelect: (date: Date) => void;
+  /** Earliest selectable date. Earlier days stay visible, disabled instead of hidden. */
+  minDate?: Date;
+  /** Latest selectable date. Later days stay visible, disabled instead of hidden. */
+  maxDate?: Date;
+}
+
+export function DateFieldCalendar({ selected, onSelect, minDate, maxDate }: DateFieldCalendarProps) {
+  return (
+    <DayPicker
+      mode="single"
+      locale={es}
+      selected={selected}
+      defaultMonth={selected ?? minDate}
+      fromDate={minDate}
+      toDate={maxDate}
+      onSelect={(date) => {
+        if (!date) return;
+        onSelect(date);
+      }}
+      classNames={calendarClassNames}
+      components={calendarComponents}
+    />
+  );
+}
+
+DateFieldCalendar.displayName = "DateFieldCalendar";

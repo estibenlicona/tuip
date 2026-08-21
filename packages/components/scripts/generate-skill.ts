@@ -194,8 +194,27 @@ function renderExamples(examples: Example[]): string {
     .join("\n\n");
 }
 
+/** "date-range-field" -> "DateRangeField" */
+function kebabToPascalCase(kebab: string): string {
+  return kebab.replace(/(^|-)([a-z])/g, (_match, _sep, letter: string) => letter.toUpperCase());
+}
+
+/**
+ * `component.api` order does not reliably put the file's main component
+ * first: react-docgen-typescript groups `forwardRef`-wrapped exports
+ * separately from plain-function exports and concatenates the two groups,
+ * regardless of their order in the source file (e.g. a file whose main
+ * component uses `forwardRef` alongside a plain-function atomic part lists
+ * the plain part first). `component.name` (the registry's own kebab-case
+ * identity, e.g. "date-range-field") is unaffected by that and is the
+ * reliable source for which export is "the" component.
+ */
 function renderComponent(component: RegistryComponent): string {
-  const importName = component.api[0]?.displayName ?? component.name;
+  const primaryName = kebabToPascalCase(component.name);
+  const importName =
+    component.api.find((entry) => entry.displayName === primaryName)?.displayName ??
+    component.api[0]?.displayName ??
+    component.name;
   const usage = loadUsage(component.name);
   const examples = loadExamples(component.name);
   const sections = [

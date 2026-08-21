@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import {
   Checkbox,
   Icon,
-  Input,
-  Pagination,
+  PaginationBar,
+  SearchField,
   SegmentedControl,
   Table,
   TableBody,
@@ -11,13 +11,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-  TableToolbar,
 } from "@tuya-ui/components";
 
 export const meta = {
   title: "Integración completa",
   description:
-    "TableToolbar (búsqueda + densidad) + TableHead ordenable + selección con Checkbox + Pagination, todo controlado por el consumidor.",
+    "SearchField + densidad sueltos sobre la página (ya no dentro de TableToolbar) + TableHead ordenable + selección con Checkbox + PaginationBar, todo controlado por el consumidor.",
   caption: "Table sigue sin conocer la forma de los datos: orden, filtro, selección y paginación viven acá",
 };
 
@@ -34,7 +33,7 @@ const DENSITY_OPTIONS = [
   { value: "compact", label: "Compacta", icon: <Icon name="density-compact" size={16} /> },
 ];
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE_OPTIONS = [3, 5, 10];
 
 export default function Example() {
   const [search, setSearch] = useState("");
@@ -42,6 +41,7 @@ export default function Example() {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const [selected, setSelected] = useState<string[]>([]);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
 
   const filtered = useMemo(
     () => ROWS.filter((row) => row.nombre.toLowerCase().includes(search.toLowerCase())),
@@ -56,9 +56,9 @@ export default function Example() {
     return copy;
   }, [filtered, sortDirection]);
 
-  const pageCount = Math.max(Math.ceil(sorted.length / PAGE_SIZE), 1);
+  const pageCount = Math.max(Math.ceil(sorted.length / pageSize), 1);
   const currentPage = Math.min(page, pageCount);
-  const pageRows = sorted.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const pageRows = sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   const allOnPageSelected = pageRows.length > 0 && pageRows.every((row) => selected.includes(row.id));
   const someOnPageSelected = pageRows.some((row) => selected.includes(row.id)) && !allOnPageSelected;
@@ -66,8 +66,9 @@ export default function Example() {
 
   return (
     <div className="w-full">
-      <TableToolbar>
-        <Input
+      {/* Sueltos sobre el fondo de la página, ya no dentro de un TableToolbar con caja. */}
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <SearchField
           placeholder="Buscar capacidad…"
           className="min-w-[200px]"
           value={search}
@@ -76,6 +77,9 @@ export default function Example() {
             setPage(1);
           }}
         />
+        <span className="text-body-sm text-neutral-subtle">
+          {selectedInView.length} seleccionada{selectedInView.length === 1 ? "" : "s"}
+        </span>
         <div className="ml-auto flex items-center gap-2">
           <span className="text-body-sm text-neutral-subtle">Densidad</span>
           <SegmentedControl
@@ -85,7 +89,7 @@ export default function Example() {
             onValueChange={(value) => setDensity(value as "comfortable" | "compact")}
           />
         </div>
-      </TableToolbar>
+      </div>
 
       <Table density={density}>
         <TableHeader>
@@ -112,7 +116,7 @@ export default function Example() {
               Capacidad
             </TableHead>
             <TableHead>Célula</TableHead>
-            <TableHead className="text-right">FTE</TableHead>
+            <TableHead align="right">FTE</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -133,18 +137,25 @@ export default function Example() {
               </TableCell>
               <TableCell>{row.nombre}</TableCell>
               <TableCell>{row.celula}</TableCell>
-              <TableCell className="text-right tabular-nums">{row.fte.toFixed(1)}</TableCell>
+              <TableCell align="right">{row.fte.toFixed(1)}</TableCell>
             </TableRow>
           ))}
         </TableBody>
       </Table>
 
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-body-sm text-neutral-subtle">
-          {selectedInView.length} seleccionada{selectedInView.length === 1 ? "" : "s"} de {sorted.length}
-        </span>
-        <Pagination page={currentPage} pageCount={pageCount} onPageChange={setPage} />
-      </div>
+      <PaginationBar
+        className="mt-3"
+        page={currentPage}
+        pageCount={pageCount}
+        onPageChange={setPage}
+        total={sorted.length}
+        pageSize={pageSize}
+        pageSizeOptions={PAGE_SIZE_OPTIONS}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+      />
     </div>
   );
 }

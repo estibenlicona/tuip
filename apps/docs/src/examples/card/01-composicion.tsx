@@ -2,7 +2,8 @@ import { Button, Card, CardBody, CardFooter, CardHeader } from "@tuya-ui/compone
 
 export const meta = {
   title: "Composición completa",
-  description: "Card no impone contenido: se compone con header, body y footer según lo que necesites.",
+  description:
+    "Card no impone contenido: se compone con header, body y footer según lo que necesites. El contorno de la tarjeta es más marcado que las líneas que separan sus partes — así se distingue dónde termina la tarjeta de dónde termina una de sus secciones.",
   caption: "CardHeader · CardBody · CardFooter, con el mismo padding en las tres",
 };
 

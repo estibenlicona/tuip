@@ -26,6 +26,8 @@ export type SemanticScale = Record<100 | 400 | 600 | 800 | 900, string>;
 
 export interface PrimitivePalette {
   neutral: NeutralScale;
+  /** See `neutralCanvas`'s own comment below — not part of the ramp. */
+  neutralCanvas: string;
   brand: BrandScale;
   danger: SemanticScale;
   warning: SemanticScale;
@@ -42,7 +44,7 @@ export const primitives: PrimitivePalette = {
    */
   neutral: {
     0: "#FFFFFF",
-    25: "#FAFAFA",
+    25: "#FAFAFB",
     50: "#F4F4F5",
     100: "#EFEFF0",
     200: "#E3E3E6",
@@ -55,6 +57,16 @@ export const primitives: PrimitivePalette = {
     900: "#17171B",
     1000: "#0E0E11",
   },
+
+  /**
+   * A one-off, slightly cooler off-white outside the documented ramp above —
+   * not a step nobody else needs, added for the page canvas and the
+   * breadcrumb bar specifically. Sits between 25 and 50 but is deliberately
+   * not fit into that numbering: unlike the ramp, this value has exactly two
+   * consumers, both of which want this exact tone rather than the nearest
+   * documented step.
+   */
+  neutralCanvas: "#F6F6F7",
 
   /** Tuya Red. 500 is the primary action — one per view. */
   brand: {

@@ -44,9 +44,9 @@ function getPageItems(page: number, pageCount: number): PageItem[] {
 }
 
 const navButtonClasses = cn(
-  "flex h-8 w-8 shrink-0 items-center justify-center rounded-control border border-neutral-default text-neutral-subtle",
+  "flex h-8 w-8 shrink-0 items-center justify-center rounded-control border-default border-neutral-default text-neutral-subtle",
   "hover:bg-neutral-subtle-hover",
-  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent",
 );
 
@@ -61,55 +61,91 @@ export function Pagination({
 
   return (
     <nav aria-label={ariaLabel} className={cn("flex items-center gap-1.5", className)}>
-      <button
-        type="button"
-        aria-label="Página anterior"
-        disabled={page <= 1}
-        onClick={() => onPageChange(page - 1)}
-        className={navButtonClasses}
-      >
-        <Icon name="chevron-right" size={16} className="rotate-180" />
-      </button>
+      <PaginationPrevious page={page} onPageChange={onPageChange} />
 
       {items.map((item, index) =>
         item === "ellipsis" ? (
           // Position in the sequence, not the item value, is what makes this key
           // stable: there are at most two ellipses and neither is ever a page number.
-          <span
-            key={`ellipsis-${index}`}
-            aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center text-neutral-subtle"
-          >
-            …
-          </span>
+          <PaginationEllipsis key={`ellipsis-${index}`} />
         ) : (
-          <button
-            key={item}
-            type="button"
-            aria-current={item === page ? "page" : undefined}
-            onClick={() => onPageChange(item)}
-            className={cn(
-              "flex h-8 min-w-8 shrink-0 items-center justify-center rounded-control px-2 text-body-sm font-medium",
-              "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
-              item === page
-                ? "bg-neutral-bold text-neutral-inverse"
-                : "text-neutral-default hover:bg-neutral-subtle-hover",
-            )}
-          >
-            {item}
-          </button>
+          <PaginationItem key={item} page={item} active={item === page} onSelect={onPageChange} />
         ),
       )}
 
-      <button
-        type="button"
-        aria-label="Página siguiente"
-        disabled={page >= pageCount}
-        onClick={() => onPageChange(page + 1)}
-        className={navButtonClasses}
-      >
-        <Icon name="chevron-right" size={16} />
-      </button>
+      <PaginationNext page={page} pageCount={pageCount} onPageChange={onPageChange} />
     </nav>
+  );
+}
+
+export interface PaginationPreviousProps {
+  page: number;
+  onPageChange: (page: number) => void;
+}
+
+export function PaginationPrevious({ page, onPageChange }: PaginationPreviousProps) {
+  return (
+    <button
+      type="button"
+      aria-label="Página anterior"
+      disabled={page <= 1}
+      onClick={() => onPageChange(page - 1)}
+      className={navButtonClasses}
+    >
+      <Icon name="chevron-right" size={16} className="rotate-180" />
+    </button>
+  );
+}
+
+export interface PaginationNextProps {
+  page: number;
+  pageCount: number;
+  onPageChange: (page: number) => void;
+}
+
+export function PaginationNext({ page, pageCount, onPageChange }: PaginationNextProps) {
+  return (
+    <button
+      type="button"
+      aria-label="Página siguiente"
+      disabled={page >= pageCount}
+      onClick={() => onPageChange(page + 1)}
+      className={navButtonClasses}
+    >
+      <Icon name="chevron-right" size={16} />
+    </button>
+  );
+}
+
+export interface PaginationItemProps {
+  page: number;
+  active?: boolean;
+  onSelect: (page: number) => void;
+}
+
+export function PaginationItem({ page, active, onSelect }: PaginationItemProps) {
+  return (
+    <button
+      type="button"
+      aria-current={active ? "page" : undefined}
+      onClick={() => onSelect(page)}
+      className={cn(
+        "flex h-8 min-w-8 shrink-0 items-center justify-center rounded-control px-2 text-body-sm font-medium",
+        "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
+        active ? "bg-neutral-bold text-neutral-inverse" : "text-neutral-default hover:bg-neutral-subtle-hover",
+      )}
+    >
+      {page}
+    </button>
+  );
+}
+
+export interface PaginationEllipsisProps {}
+
+export function PaginationEllipsis({}: PaginationEllipsisProps = {}) {
+  return (
+    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center text-neutral-subtle">
+      …
+    </span>
   );
 }

@@ -32,14 +32,33 @@ export const selectContent: ComponentContent = {
         dont: "Angostar el Select al ancho del texto de la opción más corta.",
         why: "El ancho del campo es una señal del tipo de dato; achicarlo por estética rompe esa lectura para quien recorre el formulario.",
       },
+      {
+        do: "Usar `hint` para explicar qué implica la elección, y dejar que el error lo desplace cuando el campo está mal.",
+        dont: "Apilar la ayuda y el error, o meter la explicación dentro del `placeholder`.",
+        why: "Mismas razones que en Input, y el mismo comportamiento: la ayuda y el error comparten lugar, el error tiene prioridad. Los dos controles de formulario se documentan y se comportan igual a propósito.",
+      },
+      {
+        do: "Marcar con `required` y validar en el `onSubmit` del formulario.",
+        dont: "Contar con que `required` frene el envío por su cuenta.",
+        why: "El trigger de Select es un `<button>`, no un campo de formulario nativo: no existe validación del navegador que se pueda heredar. `required` aporta el asterisco y `aria-required`; frenar el envío es responsabilidad del formulario.",
+      },
     ],
   },
 
   anatomy: {
     renderParts: () => (
-      <Select label="Célula" placeholder="Seleccionar…" options={SAMPLE_OPTIONS} className="w-64" />
+      <div className="w-64">
+        <Select
+          label="Célula"
+          required
+          placeholder="Seleccionar…"
+          options={SAMPLE_OPTIONS}
+          hint="Determina a qué tribu se imputa la capacidad."
+        />
+      </div>
     ),
-    partsCaption: "trigger cerrado con label asociada y flecha de estado",
+    partsCaption:
+      "trigger cerrado con label asociada (asterisco si es obligatorio), flecha de estado y texto de ayuda",
     partsDescription:
       "El trigger es un campo más: misma altura y radio que Input, con la flecha como única señal de que abre un desplegable en vez de aceptar texto. El desplegable se posiciona con Radix Popper, así que se abre para el lado con espacio disponible.",
     parts: [
@@ -62,6 +81,16 @@ export const selectContent: ComponentContent = {
         name: "Anillo de foco",
         measure: "focusRing",
         note: "El mismo token que todo control del sistema — no lo resuelve Select por su cuenta.",
+      },
+      {
+        name: "Marca de obligatorio",
+        measure: "text-danger-default, aria-hidden",
+        note: "La misma pieza que en Input, compartida en un módulo interno: el asterisco es decorativo y lo obligatorio viaja en `aria-required` del trigger.",
+      },
+      {
+        name: "Texto de ayuda",
+        measure: "text-body-sm text-neutral-subtle",
+        note: "Comparte lugar con el mensaje de error, que tiene prioridad cuando existe — igual que en Input.",
       },
     ],
     renderState: (state) => (
@@ -114,6 +143,18 @@ export const selectContent: ComponentContent = {
       value: 'texto "Cargando…" dentro del listbox',
       explanation:
         "Se anuncia como parte del contenido del listbox, así que un lector de pantalla lo lee igual que leería una opción — no es un estado silencioso.",
+    },
+    {
+      aspect: "Mensaje de error o ayuda",
+      value: "aria-describedby",
+      explanation:
+        "Apunta al mensaje de error, o al texto de ayuda cuando no hay error — nunca a los dos, igual que en Input.",
+    },
+    {
+      aspect: "Obligatorio",
+      value: "aria-required",
+      explanation:
+        "Se aplica sobre el trigger. Como el trigger es un `<button>` y no un campo nativo, no hay validación del navegador que heredar: frenar el envío queda del lado del formulario.",
     },
   ],
 };

@@ -22,6 +22,11 @@ export const segmentedControlContent: ComponentContent = {
         dont: "Tratarlo como un grupo de botones independientes sin estado compartido.",
         why: "Exactamente una opción está seleccionada en todo momento — sin un `value` externo no hay forma de garantizar eso.",
       },
+      {
+        do: "Dejar `joined` (el default) para un conmutador compacto embebido en una barra de herramientas, y elegir `separated` cuando el control es un campo más dentro de un formulario.",
+        dont: "Alternar entre variantes dentro de la misma pantalla según el gusto de cada formulario.",
+        why: "La variante es forma, no jerarquía: `joined` se lee como un conmutador de una pieza y `separated` como opciones tocables alineadas con los demás campos. Mezclarlas en un mismo contexto hace pensar que la diferencia significa algo que no significa.",
+      },
     ],
   },
 
@@ -44,9 +49,14 @@ export const segmentedControlContent: ComponentContent = {
         note: "Mismo tratamiento visual que la página actual de Pagination — un fondo sólido para el estado activo en toda esta familia de controles.",
       },
       {
-        name: "Separador entre segmentos",
+        name: "Separador entre segmentos (variant joined)",
         measure: "border-l",
-        note: "Solo entre opciones, nunca en el primer segmento.",
+        note: "Solo entre opciones, nunca en el primer segmento. En `joined` la caja la dibuja el contenedor y cada segmento la divide desde adentro.",
+      },
+      {
+        name: "Segmento suelto (variant separated)",
+        measure: "rounded-control + border-default por segmento, gap-1.5 entre ellos",
+        note: "En `separated` la caja baja del contenedor a cada segmento, que pasa a tener borde y radio propios. Cambia la forma, no la semántica: sigue siendo un solo `<fieldset>` con un `name` compartido, así que el grupo y el recorrido por teclado son idénticos.",
       },
       {
         name: "Opción con icono",
@@ -58,12 +68,22 @@ export const segmentedControlContent: ComponentContent = {
       <SegmentedControl
         label="Densidad"
         options={densityOptions}
-        value={state.name === "Compacta seleccionada" ? "compact" : "comfortable"}
+        variant={state.name.startsWith("Separada") ? "separated" : "joined"}
+        value={state.name.endsWith("compacta") ? "compact" : "comfortable"}
         onValueChange={() => {}}
       />
     ),
-    states: [{ name: "Cómoda seleccionada" }, { name: "Compacta seleccionada" }],
-    statesCaption: "Exactamente una opción marcada en todo momento — nunca ninguna, nunca ambas",
+    states: [
+      { name: "Unida, cómoda" },
+      { name: "Unida, compacta" },
+      {
+        name: "Separada, cómoda",
+        note: "Misma semántica que `joined`: un `<fieldset>`, un `name`, exclusión mutua nativa.",
+      },
+      { name: "Separada, compacta" },
+    ],
+    statesCaption:
+      "Las dos variantes, cada una con una opción marcada — exactamente una en todo momento, nunca ninguna, nunca ambas",
   },
 
   accessibility: [

@@ -32,7 +32,7 @@ export const modalContent: ComponentContent = {
     // shadow-lg, w-modal-sm) without the fixed positioning, the same
     // trade-off Toast's anatomy figure already makes for the same reason.
     renderParts: () => (
-      <div className="flex max-h-[85vh] w-modal-sm flex-col rounded-surface bg-neutral-default shadow-lg">
+      <div className="flex max-h-[85vh] w-modal-sm flex-col rounded-surface border border-neutral-default bg-neutral-default shadow-lg">
         <div className="flex items-start justify-between gap-4 px-6 pt-6">
           <div className="flex-1 text-lg font-semibold text-neutral-default">¿Eliminar la iniciativa?</div>
           <Icon name="close" size={20} className="shrink-0 text-neutral-subtle" />
@@ -58,8 +58,8 @@ export const modalContent: ComponentContent = {
       },
       {
         name: "Superficie",
-        measure: "rounded-surface + bg-neutral-default + shadow-lg",
-        note: "El mismo par que ya nombra `elevation.overlay` en los tokens — reservado para superficies que flotan por completo sobre la página.",
+        measure: "rounded-surface + border-neutral-default + bg-neutral-default + shadow-lg",
+        note: "El par de elevación que ya nombra `elevation.overlay` en los tokens, más el trazo estándar: la sombra eleva pero se proyecta hacia abajo, así que el borde superior lo define el contorno. Tooltip y Toast no lo llevan porque su superficie oscura ya los recorta.",
       },
       {
         name: "Fondo",

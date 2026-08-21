@@ -46,7 +46,7 @@ export function StepperStep({ status, step, label, description }: StepperStepPro
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-pill text-body-sm font-semibold",
             status === "completed" && "bg-success-bold text-success-on-bold",
             status === "current" && "bg-brand-bold text-brand-on-bold",
-            status === "pending" && "border border-neutral-default text-neutral-subtle",
+            status === "pending" && "border-default border-neutral-default text-neutral-subtle",
           )}
         >
           {status === "completed" ? <Icon name="check" size={16} /> : step}

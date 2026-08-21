@@ -8,12 +8,16 @@ export default defineConfig({
     alias: [
       // Components under packages/components import their internal
       // dependencies as if they were already copied into a consumer app's own
-      // src — "@/lib/cn", "@/icons/paths". Point those at the real sources so
-      // the docs site can render the components unbuilt.
+      // src — "@/lib/cn", "@/lib/categorical-color", "@/icons/paths". Point
+      // those at the real sources so the docs site can render the components
+      // unbuilt. The lib rule is a prefix rather than one entry per file, so a
+      // new shared module resolves here without a config change; it has to
+      // stay ahead of the bare "@" rule below, which would otherwise swallow
+      // it and send it to the docs' own src.
       {
-        find: "@/lib/cn",
+        find: /^@\/lib\//,
         replacement: fileURLToPath(
-          new URL("../../packages/components/src/lib/cn.ts", import.meta.url),
+          new URL("../../packages/components/src/lib/", import.meta.url),
         ),
       },
       {

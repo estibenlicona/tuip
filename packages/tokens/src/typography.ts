@@ -12,11 +12,17 @@ export const fontFamily = {
   mono: '"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace',
 } as const;
 
-/** Three weights in use: body, interface emphasis, and titles. */
+/**
+ * Four weights in use: body, interface emphasis, titles, and the figure that
+ * headlines an indicator. Every weight here answers to a role — a weight kept
+ * around without one is what opens the door to arbitrary pairings, not the
+ * size of the set.
+ */
 export const fontWeight = {
   regular: "400",
   medium: "500",
   semibold: "600",
+  bold: "700",
 } as const;
 
 export interface TextStyle {
@@ -30,6 +36,14 @@ export interface TextStyle {
  * The system's type scale: seven styles, and no eighth. A screen that seems to
  * need a size this scale does not have almost always has a hierarchy problem
  * rather than a missing step — the fix is to change level, not to invent a size.
+ *
+ * `metric` was the most recent addition, and it is worth being precise about
+ * why it is not a counter-example to that rule. This scale is named by role,
+ * not by size, and the role it fills — the figure that headlines an indicator —
+ * was one the system already claimed to cover while nothing actually defined
+ * it: consumers were borrowing `display`, whose role is the screen title.
+ * Adding a step because a screen wants a size between two others is still what
+ * this rule forbids.
  *
  * Each style bundles size, leading and weight, so they cannot be combined into
  * a pairing nobody approved.
@@ -54,6 +68,23 @@ export const textStyle = {
     lineHeight: "16px",
     fontWeight: fontWeight.semibold,
     letterSpacing: "0.09em",
+  },
+  /**
+   * The figure that headlines an indicator: the value a summary card exists to
+   * show, not a number inside a table — that one is `body` with `numeric`.
+   * Sits outside the title-to-label hierarchy on purpose; it is a different
+   * axis, which is why it closes the list instead of opening it by size.
+   *
+   * Leading is set to the size itself: a headline figure is one line, and any
+   * extra leading only pushes it off the optical centre of its card. The
+   * negative tracking keeps the digits from drifting apart at this size. Pair
+   * it with `numeric` so a column of these still compares vertically.
+   */
+  metric: {
+    fontSize: "40px",
+    lineHeight: "40px",
+    fontWeight: fontWeight.bold,
+    letterSpacing: "-0.04em",
   },
 } as const satisfies Record<string, TextStyle>;
 

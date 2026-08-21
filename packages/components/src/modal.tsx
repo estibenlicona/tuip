@@ -59,7 +59,13 @@ export function Modal({ open, defaultOpen, onOpenChange, size = "sm", children, 
             }
           }}
           className={cn(
-            "fixed left-1/2 top-1/2 z-overlay flex max-h-[85vh] -translate-x-1/2 -translate-y-1/2 flex-col rounded-surface bg-neutral-default shadow-lg",
+            // El panel lleva borde y las burbujas oscuras no: lo que decide es
+            // la superficie, no el hecho de ser una superposición. Este panel es
+            // claro, así que sobre una página clara necesita trazo propio —
+            // `shadow-lg` se proyecta hacia abajo y deja el borde superior sin
+            // definir, que es justo donde el diálogo se fundía con la pantalla.
+            // Tooltip y Toast usan `bg-neutral-bold` y se recortan solos.
+            "fixed left-1/2 top-1/2 z-overlay flex max-h-[85vh] -translate-x-1/2 -translate-y-1/2 flex-col rounded-surface border-default border-neutral-default bg-neutral-default shadow-lg",
             SIZE_WIDTH[size],
             className,
           )}
@@ -115,7 +121,7 @@ export function ModalFooter({ className, ...props }: HTMLAttributes<HTMLDivEleme
   return (
     <div
       className={cn(
-        "flex shrink-0 justify-end gap-3 rounded-b-surface border-t border-neutral-default bg-neutral-subtle px-6 py-4",
+        "flex shrink-0 justify-end gap-3 rounded-b-surface border-t-default border-neutral-default bg-neutral-subtle px-6 py-4",
         className,
       )}
       {...props}

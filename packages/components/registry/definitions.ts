@@ -42,6 +42,20 @@ export const componentDefinitions: ComponentDefinition[] = [
     files: [{ source: "src/lib/cn.ts", target: "lib/cn.ts" }],
   },
   {
+    name: "categorical-color",
+    category: "utility",
+    description:
+      "Shared vocabulary of hue names for telling members of a set apart, with no status meaning.",
+    dependencies: [],
+    npmDependencies: [],
+    files: [
+      {
+        source: "src/lib/categorical-color.ts",
+        target: "lib/categorical-color.ts",
+      },
+    ],
+  },
+  {
     name: "icon",
     category: "utility",
     description: "Icon library and the component that renders it.",
@@ -74,6 +88,16 @@ export const componentDefinitions: ComponentDefinition[] = [
     extendsElement: "input",
   },
   {
+    name: "search-field",
+    category: "forms",
+    status: "stable",
+    description: "Text input with a leading search icon, scoped to one screen's content — not the global NavbarSearch.",
+    dependencies: ["utils", "icon"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/search-field.tsx", target: "components/ui/search-field.tsx" }],
+    extendsElement: "input",
+  },
+  {
     name: "card",
     category: "layout",
     status: "stable",
@@ -91,6 +115,17 @@ export const componentDefinitions: ComponentDefinition[] = [
     dependencies: ["utils"],
     npmDependencies: ["react"],
     files: [{ source: "src/badge.tsx", target: "components/ui/badge.tsx" }],
+    extendsElement: "span",
+  },
+  {
+    name: "tag",
+    category: "feedback",
+    status: "stable",
+    description:
+      "Categorical label whose color tells members of a set apart without implying a status.",
+    dependencies: ["utils", "categorical-color"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/tag.tsx", target: "components/ui/tag.tsx" }],
     extendsElement: "span",
   },
   {
@@ -158,6 +193,15 @@ export const componentDefinitions: ComponentDefinition[] = [
     files: [{ source: "src/pagination.tsx", target: "components/ui/pagination.tsx" }],
   },
   {
+    name: "pagination-bar",
+    category: "actions",
+    status: "stable",
+    description: "Result-range summary and a page-size selector alongside Pagination, composed without modifying it.",
+    dependencies: ["utils", "icon", "pagination", "select"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/pagination-bar.tsx", target: "components/ui/pagination-bar.tsx" }],
+  },
+  {
     name: "chip",
     category: "feedback",
     status: "stable",
@@ -178,16 +222,6 @@ export const componentDefinitions: ComponentDefinition[] = [
     ],
   },
   {
-    name: "table-toolbar",
-    category: "layout",
-    status: "stable",
-    description: "Layout container for search, filter and density controls above a Table.",
-    dependencies: ["utils"],
-    npmDependencies: ["react"],
-    files: [{ source: "src/table-toolbar.tsx", target: "components/ui/table-toolbar.tsx" }],
-    extendsElement: "div",
-  },
-  {
     name: "tabs",
     category: "layout",
     status: "stable",
@@ -195,6 +229,16 @@ export const componentDefinitions: ComponentDefinition[] = [
     dependencies: ["utils"],
     npmDependencies: ["react", "@radix-ui/react-tabs"],
     files: [{ source: "src/tabs.tsx", target: "components/ui/tabs.tsx" }],
+  },
+  {
+    name: "slider",
+    category: "forms",
+    status: "stable",
+    description:
+      "Set one or more values along a range; several thumbs partition it into labelled spans.",
+    dependencies: ["utils", "categorical-color"],
+    npmDependencies: ["react", "@radix-ui/react-slider"],
+    files: [{ source: "src/slider.tsx", target: "components/ui/slider.tsx" }],
   },
   {
     name: "accordion",
@@ -219,8 +263,9 @@ export const componentDefinitions: ComponentDefinition[] = [
     name: "avatar",
     category: "feedback",
     status: "stable",
-    description: "Initials on a fixed neutral fill, with an overlapping group and overflow count.",
-    dependencies: ["utils"],
+    description:
+      "Initials on a neutral fill or an assigned categorical color, with an overlapping group and overflow count.",
+    dependencies: ["utils", "categorical-color"],
     npmDependencies: ["react"],
     files: [{ source: "src/avatar.tsx", target: "components/ui/avatar.tsx" }],
   },
@@ -234,6 +279,37 @@ export const componentDefinitions: ComponentDefinition[] = [
     files: [{ source: "src/progress.tsx", target: "components/ui/progress.tsx" }],
   },
   {
+    name: "accent-tone",
+    category: "utility",
+    description:
+      "Shared vocabulary of ordered hue names for the steps of an ordinal scale, with no status meaning.",
+    dependencies: [],
+    npmDependencies: [],
+    files: [{ source: "src/lib/accent-tone.ts", target: "lib/accent-tone.ts" }],
+  },
+  {
+    name: "level-meter",
+    category: "feedback",
+    status: "beta",
+    description:
+      "Equal-width segments filled up to a position, for a closed ordinal scale — not a proportional bar.",
+    dependencies: ["utils", "accent-tone"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/level-meter.tsx", target: "components/ui/level-meter.tsx" }],
+    extendsElement: "div",
+  },
+  {
+    name: "seniority-card",
+    category: "feedback",
+    status: "beta",
+    description:
+      "A person's seniority level as a fixed-size block with its label and a four-step tinted meter. Draws no surface of its own.",
+    dependencies: ["utils", "accent-tone", "level-meter"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/seniority-card.tsx", target: "components/ui/seniority-card.tsx" }],
+    extendsElement: "div",
+  },
+  {
     name: "breadcrumb",
     category: "layout",
     status: "stable",
@@ -241,6 +317,19 @@ export const componentDefinitions: ComponentDefinition[] = [
     dependencies: ["utils"],
     npmDependencies: ["react"],
     files: [{ source: "src/breadcrumb.tsx", target: "components/ui/breadcrumb.tsx" }],
+  },
+  {
+    name: "link",
+    // Misma categoría que breadcrumb: el catálogo no tiene una familia propia
+    // de navegación, y abrir una para un solo componente dejaría a breadcrumb,
+    // navbar y sidebar del otro lado.
+    category: "layout",
+    status: "beta",
+    description: "Text hyperlink with a parameterizable tone, brand or neutral.",
+    dependencies: ["utils"],
+    npmDependencies: ["react", "@radix-ui/react-slot"],
+    files: [{ source: "src/link.tsx", target: "components/ui/link.tsx" }],
+    extendsElement: "a",
   },
   {
     name: "date-calendar",
@@ -314,6 +403,15 @@ export const componentDefinitions: ComponentDefinition[] = [
     dependencies: ["utils"],
     npmDependencies: ["react", "@radix-ui/react-popover"],
     files: [{ source: "src/popover.tsx", target: "components/ui/popover.tsx" }],
+  },
+  {
+    name: "filter-button",
+    category: "forms",
+    status: "stable",
+    description: "Button that opens a checklist of options, e.g. \"Seniority\" above a Table, showing an active count when any are checked.",
+    dependencies: ["utils", "icon", "checkbox", "popover"],
+    npmDependencies: ["react"],
+    files: [{ source: "src/filter-button.tsx", target: "components/ui/filter-button.tsx" }],
   },
   {
     name: "command-palette",

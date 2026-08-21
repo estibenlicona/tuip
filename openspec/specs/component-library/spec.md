@@ -1,22 +1,30 @@
 ## Purpose
 
 Provee el catálogo de componentes React de UI de Tuya UI (Button, Input, Card, Badge, Select, Combobox), construidos sobre los design tokens de marca, listos para ser copiados a proyectos consumidores mediante el CLI.
-
 ## Requirements
-
 ### Requirement: Catálogo inicial de componentes
-El sistema SHALL proveer al menos los siguientes componentes React: Button, Input, Card, Badge, Select, Combobox, Checkbox, RadioGroup, Switch, Table, Pagination, Chip, SegmentedControl, TableToolbar, Tabs, Alert, Avatar, AvatarGroup, Progress, SegmentedBar, Breadcrumb, DateField, DateRangeField, EmptyState, Skeleton, Toast, Tooltip, Menu, Modal, Drawer, ActivityTimeline, Stepper, NotificationMenu, FileInput, FileUploader, Navbar, Sidebar, Accordion y Popover.
+El sistema SHALL proveer al menos los siguientes componentes React: Button, Input, Card, Badge, Tag, Select, Combobox, Checkbox, RadioGroup, Switch, Table, Pagination, Chip, SegmentedControl, TableToolbar, Tabs, Alert, Avatar, AvatarGroup, Progress, SegmentedBar, Slider, Breadcrumb, DateField, DateRangeField, EmptyState, Skeleton, Toast, Tooltip, Menu, Modal, Drawer, ActivityTimeline, Stepper, NotificationMenu, FileInput, FileUploader, Navbar, Sidebar, Accordion, Popover, CommandPalette y Link.
 
 #### Scenario: Componente disponible en el catálogo
 - **WHEN** se consulta la lista de componentes disponibles en el sistema de diseño
-- **THEN** Button, Input, Card, Badge, Select, Combobox, Checkbox, RadioGroup, Switch, Table, Pagination, Chip, SegmentedControl, TableToolbar, Tabs, Alert, Avatar, AvatarGroup, Progress, SegmentedBar, Breadcrumb, DateField, DateRangeField, EmptyState, Skeleton, Toast, Tooltip, Menu, Modal, Drawer, ActivityTimeline, Stepper, NotificationMenu, FileInput, FileUploader, Navbar, Sidebar, Accordion y Popover aparecen como componentes instalables
+- **THEN** Button, Input, Card, Badge, Tag, Select, Combobox, Checkbox, RadioGroup, Switch, Table, Pagination, Chip, SegmentedControl, TableToolbar, Tabs, Alert, Avatar, AvatarGroup, Progress, SegmentedBar, Slider, Breadcrumb, DateField, DateRangeField, EmptyState, Skeleton, Toast, Tooltip, Menu, Modal, Drawer, ActivityTimeline, Stepper, NotificationMenu, FileInput, FileUploader, Navbar, Sidebar, Accordion, Popover, CommandPalette y Link aparecen como componentes instalables
 
 ### Requirement: Componentes basados en design tokens
 Cada componente SHALL usar exclusivamente los design tokens de Tuya CA (vía clases de Tailwind o CSS Variables) para color, tipografía, espaciado, radio y sombra — sin valores de estilo embebidos que no provengan de un token.
 
+El cumplimiento SHALL verificarse de forma automática y NO SHALL quedar librado a la revisión manual: la verificación SHALL fallar el build cuando el código de un componente contenga un valor de color literal en vez del token equivalente. La verificación SHALL alcanzar al código y no a los comentarios, de modo que una explicación pueda seguir citando el valor concreto de un token sin que eso se confunda con usarlo.
+
 #### Scenario: Cambio de token de marca se refleja en el componente
 - **WHEN** un token de color usado por Button cambia de valor
 - **THEN** el Button renderizado refleja el nuevo color sin modificar el código del componente
+
+#### Scenario: Un color literal falla el build
+- **WHEN** el código de un componente introduce un valor de color literal donde existe un token equivalente
+- **THEN** la verificación automática falla y reporta el archivo y la línea donde aparece
+
+#### Scenario: Un comentario puede citar el valor de un token
+- **WHEN** un comentario del código de un componente menciona el valor concreto de un token para explicar una decisión
+- **THEN** la verificación automática pasa, porque ese valor no participa del estilo renderizado
 
 ### Requirement: Variantes y estados de componente
 Cada componente SHALL soportar al menos una variante visual (ej. primario/secundario) y SHALL usar los tokens semánticos de estado de interacción (`hover`, `pressed`, `disabled`, `focus`) del sistema de diseño para sus estados, en vez de valores de color definidos de forma independiente por componente.
@@ -48,7 +56,7 @@ Cada componente SHALL declarar sus props públicas mediante tipos explícitos, y
 - **THEN** sus props públicas quedan declaradas con tipos explícitos y descritas, igual que las de los componentes ya existentes
 
 ### Requirement: Opciones del componente Button
-El componente Button SHALL ofrecer variantes de énfasis (acción primaria, secundaria, sutil, destructiva y de tipo enlace), al menos tres tamaños, la posibilidad de acompañar la etiqueta con un ícono antes o después, y un estado de carga que impida activar la acción mientras está en curso.
+El componente Button SHALL ofrecer variantes de énfasis (acción primaria, secundaria, sutil, destructiva y de tipo enlace), al menos tres tamaños, la posibilidad de acompañar la etiqueta con un ícono antes o después, y un estado de carga que impida activar la acción mientras está en curso. Las variantes de relleno sólido SHALL declarar su zona activa por su fondo. La variante secundaria SHALL llevar un trazo que insinúe su límite en reposo. Las variantes sutil y de tipo enlace SHALL permanecer sin borde: su ausencia de caja es lo que las distingue de la secundaria. Todas las variantes SHALL ocupar la misma caja a igual tamaño, de modo que se alineen al combinarse. El anillo de foco SHALL dibujarse contra el borde del control, sin separación intermedia, y en un tono derivado del color base de la variante que lo muestra.
 
 #### Scenario: Variante destructiva
 - **WHEN** se usa la variante destructiva de Button
@@ -69,6 +77,67 @@ El componente Button SHALL ofrecer variantes de énfasis (acción primaria, secu
 #### Scenario: Botón sin etiqueta visible
 - **WHEN** un botón contiene únicamente un ícono, sin texto visible
 - **THEN** requiere un nombre accesible explícito para que su acción pueda anunciarse
+
+#### Scenario: Variante secundaria en reposo
+- **WHEN** se renderiza la variante secundaria de Button, sin hover ni foco
+- **THEN** un trazo acompaña su contorno, insinuando dónde termina su zona activa
+
+#### Scenario: Variantes sutil y de enlace sin borde
+- **WHEN** se renderiza la variante sutil o la de tipo enlace
+- **THEN** no lleva borde visible, porque su baja jerarquía es su propósito y una caja la equipararía con la secundaria
+
+#### Scenario: Variante sólida sin contorno agregado
+- **WHEN** se renderiza una variante de relleno sólido de Button
+- **THEN** su límite queda declarado por el propio relleno, sin sumarle un contorno que lo rodee
+
+#### Scenario: Las variantes se alinean entre sí
+- **WHEN** se combinan variantes con y sin trazo visible en una misma fila, a igual tamaño
+- **THEN** todas presentan la misma altura, sin que el trazo de una la desplace respecto de las demás
+
+#### Scenario: El anillo de foco toma el tono de su variante
+- **WHEN** una variante de Button recibe el foco por teclado
+- **THEN** su anillo se dibuja en un tono derivado del color base de esa variante, no en un color ajeno al que la pinta
+
+#### Scenario: El anillo de foco se apoya en el borde
+- **WHEN** una variante de Button muestra su anillo de foco
+- **THEN** el anillo arranca en el borde del control, sin una franja intermedia que lo separe, y el estado enfocado sigue siendo distinguible del estado en reposo
+
+### Requirement: El foco de un control de formulario no se confunde con un error
+Los controles destinados a capturar un valor —campos de texto, selectores, combos, campos de fecha, cargadores de archivo, casillas, opciones excluyentes, interruptores, deslizadores y controles segmentados— SHALL mostrar su anillo de foco en el tono neutro, y NO en el tono de marca. En este sistema el color de marca es un rojo de la misma familia que el color de error, así que un anillo de marca sobre un campo lo hace parecer un campo con problema: dos estados con significados opuestos quedarían dichos con el mismo color. El tono de error SHALL quedar reservado al control que efectivamente está en estado de error, de modo que el color siga distinguiendo un estado del otro.
+
+#### Scenario: Campo enfocado sin error
+- **WHEN** un control de formulario recibe el foco y no está en estado de error
+- **THEN** su anillo se muestra en el tono neutro, sin sugerir que algo esté mal
+
+#### Scenario: Campo enfocado con error
+- **WHEN** un control de formulario en estado de error recibe el foco
+- **THEN** su anillo se muestra en el tono de error, distinguible del anillo de un campo sin problema
+
+### Requirement: Límite y elevación de la superficie Card
+El componente Card SHALL delimitarse contra el lienzo por un trazo propio en su contorno, y SHALL comunicar su elevación con una sombra. Ambos cumplen funciones distintas y no se sustituyen entre sí: el trazo dice dónde termina la tarjeta, la sombra dice que está por encima del lienzo. La sombra SHALL leerse como proyectada desde arriba —claramente más presente por debajo de la tarjeta que por sus costados, y ausente por encima— y NO como un halo repartido alrededor del contorno. Las divisiones internas de Card —las que separan su encabezado y su pie del cuerpo— SHALL usar un trazo consistente con el del contorno, de modo que la tarjeta se lea como una sola pieza y no como una grilla de líneas de distinto peso.
+
+#### Scenario: Card sobre el lienzo de la página
+- **WHEN** se renderiza una Card sobre el lienzo de la página
+- **THEN** su contorno la delimita y su sombra la eleva, cada uno cumpliendo su propia función
+
+#### Scenario: La sombra se proyecta, no rodea
+- **WHEN** se comparan la extensión de la sombra por debajo de la tarjeta y por sus costados
+- **THEN** la de abajo es notoriamente mayor, y por encima del borde superior no asoma sombra alguna
+
+#### Scenario: Divisiones internas consistentes con el contorno
+- **WHEN** una Card tiene encabezado o pie
+- **THEN** el trazo que los separa del cuerpo es consistente con el del contorno, sin introducir un salto de peso dentro de la misma pieza
+
+### Requirement: La superficie del Sidebar se distingue del lienzo
+El Sidebar SHALL presentarse sobre una superficie propia, distinta de la del lienzo de la página que sostiene el contenido, de modo que la navegación y el área de trabajo se lean como dos planos y no como uno partido por un filete. Esa superficie SHALL ser la misma que usa la barra superior en su variante clara, para que el shell se lea como una sola pieza en vez de como dos zonas con criterios distintos.
+
+#### Scenario: Sidebar y contenido son dos planos
+- **WHEN** se renderiza el Sidebar junto al área de contenido
+- **THEN** cada uno se apoya en una superficie distinta, sin depender únicamente del filete que los separa para diferenciarse
+
+#### Scenario: El shell comparte una superficie
+- **WHEN** se comparan la barra superior en su variante clara y el Sidebar
+- **THEN** ambos usan la misma superficie, de modo que la navegación se lea como una sola pieza
 
 ### Requirement: Componentes distribuidos como paquete publicado
 El sistema SHALL distribuir el catálogo completo de componentes como parte de `@tuya-ui/components`, un paquete npm compilado y versionado que el proyecto consumidor instala como dependencia de runtime. Un componente SHALL poder declarar dependencias de runtime de terceros más allá de React, siempre que se distribuyan como paquetes de npm que el consumidor instala, y no como código que el paquete genera u oculta.
@@ -109,7 +178,7 @@ El componente Badge SHALL representar el estado de un elemento con forma cuadrad
 - **THEN** puede identificar el estado por el texto, no solo por el color del punto o del fondo
 
 ### Requirement: Estructura del componente Table
-El componente Table SHALL presentar datos tabulares mediante elementos HTML nativos de tabla (`table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`), expuestos como el conjunto compuesto `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead` y `TableCell`.
+El componente Table SHALL presentar datos tabulares mediante elementos HTML nativos de tabla (`table`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`), expuestos como el conjunto compuesto `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead` y `TableCell`. Table SHALL aceptar un modo opcional que omite su propio borde y esquinas redondeadas, para cuando ya está dentro de un contenedor con borde propio; por defecto Table dibuja ese borde. La última fila del cuerpo no SHALL dibujar una línea inferior.
 
 #### Scenario: Semántica de tabla accesible a tecnologías de asistencia
 - **WHEN** una tecnología de asistencia recorre una tabla construida con estos componentes
@@ -119,12 +188,32 @@ El componente Table SHALL presentar datos tabulares mediante elementos HTML nati
 - **WHEN** se arma una tabla con `TableHeader`, `TableBody` y, opcionalmente, `TableFooter` dentro de `Table`
 - **THEN** cada parte se renderiza con el elemento HTML de tabla que le corresponde, preservando el orden de cabecera, cuerpo y pie
 
+#### Scenario: Tabla dentro de un contenedor con borde
+- **WHEN** una Table se coloca dentro de un contenedor que ya tiene borde propio, como una Card, y se activa el modo sin borde
+- **THEN** la tabla se integra a ras del contenedor, sin dibujar un segundo borde ni esquinas redondeadas dentro del borde del contenedor
+
+#### Scenario: Tabla suelta en la página
+- **WHEN** una Table se usa sin activar el modo sin borde
+- **THEN** dibuja su propio borde y esquinas redondeadas, igual que antes de este requisito
+
+#### Scenario: Última fila sin línea inferior
+- **WHEN** se renderiza la última fila del cuerpo de una tabla
+- **THEN** no dibuja una línea inferior, de modo que no se duplica contra el borde del contenedor que la rodea
+
 ### Requirement: Convención de alineación y datos ausentes en Table
-La documentación de Table SHALL indicar que el texto se alinea a la izquierda, las columnas numéricas se alinean a la derecha con cifras tabulares, y un dato ausente se representa con el carácter "—" en vez de dejar la celda vacía.
+Table SHALL ofrecer una alineación por columna, `left` o `right`, aplicable tanto a la cabecera como a las celdas, donde `right` alinea el contenido a la derecha y lo renderiza con cifras tabulares, con `left` como valor por defecto. La documentación de Table SHALL indicar que el texto se alinea a la izquierda, las columnas numéricas se alinean a la derecha con cifras tabulares, y un dato ausente se representa con el carácter "—" en vez de dejar la celda vacía.
 
 #### Scenario: Consultar la convención de alineación
 - **WHEN** alguien arma una tabla con una columna de valores numéricos
 - **THEN** la documentación de Table indica que esa columna debe alinearse a la derecha con cifras tabulares, a diferencia de las columnas de texto
+
+#### Scenario: Alinear una columna numérica a la derecha
+- **WHEN** la cabecera y las celdas de una columna reciben la alineación `right`
+- **THEN** su contenido se alinea a la derecha y sus dígitos se renderizan con cifras tabulares, de modo que las cifras de filas distintas quedan en columna
+
+#### Scenario: Alineación por defecto
+- **WHEN** una cabecera o una celda no recibe una alineación explícita
+- **THEN** su contenido se alinea a la izquierda, igual que antes de este requisito
 
 ### Requirement: Densidad de Table
 Table SHALL aceptar una densidad opcional, `comfortable` o `compact`, que ajusta el alto de fila y el padding de celda de forma uniforme en toda la tabla, con `comfortable` como valor por defecto.
@@ -138,7 +227,7 @@ Table SHALL aceptar una densidad opcional, `comfortable` o `compact`, que ajusta
 - **THEN** se comporta exactamente igual que antes de este requisito, con el espaciado `comfortable` que ya tenía
 
 ### Requirement: Cabeceras ordenables de Table
-TableHead SHALL soportar un indicador de dirección de orden y SHALL volverse interactiva y anunciar su estado de orden a tecnologías de asistencia cuando el consumidor le pasa un manejador de orden, delegando en el consumidor el ordenamiento real de los datos.
+TableHead SHALL presentar sus etiquetas de columna con el estilo tipográfico que el sistema define para rótulos de columna, SHALL soportar un indicador de dirección de orden y SHALL volverse interactiva y anunciar su estado de orden a tecnologías de asistencia cuando el consumidor le pasa un manejador de orden, delegando en el consumidor el ordenamiento real de los datos.
 
 #### Scenario: Activar el orden desde la cabecera
 - **WHEN** una TableHead recibe un manejador de orden y un usuario la activa con mouse o teclado
@@ -147,6 +236,10 @@ TableHead SHALL soportar un indicador de dirección de orden y SHALL volverse in
 #### Scenario: Anunciar la dirección de orden
 - **WHEN** una TableHead tiene una dirección de orden activa
 - **THEN** expone esa dirección mediante el atributo de tabla estándar para orden, de modo que una tecnología de asistencia la anuncie
+
+#### Scenario: Estilo del rótulo de columna
+- **WHEN** se renderiza una TableHead, sea ordenable o no
+- **THEN** su etiqueta usa el estilo tipográfico de rótulo del sistema, distinto del estilo del contenido de las celdas, de modo que la cabecera se distingue del cuerpo por tipografía y no solo por color de fondo
 
 ### Requirement: Opciones del componente Select
 El componente Select SHALL presentar una lista cerrada de opciones en un desplegable con semántica de listbox, navegable por teclado, y SHALL mostrar un estado de carga dentro del propio desplegable cuando sus opciones provienen de una fuente asíncrona, en vez de presentarse vacío mientras se resuelven.
@@ -334,7 +427,7 @@ El componente AvatarGroup SHALL superponer un conjunto de Avatar con un borde qu
 - **THEN** muestra ese máximo de avatares superpuestos y un indicador final con la cantidad de miembros restantes
 
 ### Requirement: Opciones del componente Progress
-El componente Progress SHALL representar un valor de avance entre 0 y 100 como una barra horizontal, y SHALL saturar su color a la severidad `danger` en vez de desbordar visualmente la barra cuando el valor supera 100.
+El componente Progress SHALL representar un valor de avance entre 0 y 100 como una barra horizontal, SHALL saturar su color a la severidad `danger` en vez de desbordar visualmente la barra cuando el valor supera 100, y SHALL aceptar una opción de relleno de marca que reemplaza el color de severidad por el degradado de marca del sistema. Esa opción SHALL ser explícita: por defecto el componente conserva el relleno por severidad.
 
 #### Scenario: Valor dentro de rango
 - **WHEN** Progress recibe un valor entre 0 y 100
@@ -344,15 +437,49 @@ El componente Progress SHALL representar un valor de avance entre 0 y 100 como u
 - **WHEN** Progress recibe un valor mayor a 100
 - **THEN** la barra se muestra completamente llena con el color de severidad `danger`, sin desbordar su contenedor
 
+#### Scenario: Relleno de marca
+- **WHEN** Progress recibe la opción de relleno de marca
+- **THEN** la porción rellena usa el degradado de marca en vez del color de severidad
+
+#### Scenario: El relleno por severidad es el comportamiento por defecto
+- **WHEN** Progress se usa sin especificar la opción de relleno de marca
+- **THEN** conserva el relleno por severidad, sin que el consumidor tenga que pedirlo
+
 ### Requirement: Opciones del componente SegmentedBar
-El componente SegmentedBar SHALL representar una distribución como una barra dividida en segmentos proporcionales a su valor, cada uno con un color propio y consistente en toda la aplicación.
+El componente SegmentedBar SHALL representar una distribución como una barra dividida en segmentos proporcionales a su valor, y cada segmento SHALL colorearse por uno de tres vocabularios excluyentes entre sí: un rol de estado (`info`/`warning`/`success`/`danger`, consistente en toda la aplicación), un color categórico (el mismo vocabulario de seis tonos sin significado de estado que ya usan Avatar y Tag), o un tono de acento (el mismo vocabulario ordinal de cuatro matices que usa el medidor de nivel), nunca más de uno a la vez en el mismo segmento. El componente SHALL aceptar además una opción para separar visualmente los segmentos entre sí, redondeando cada uno por separado; por defecto los pinta como una barra continua.
+
+La documentación del componente SHALL distinguir cuándo corresponde cada vocabulario: el rol de estado cuando el color afirma algo (salud, riesgo), el categórico cuando sólo distingue miembros de un conjunto sin orden, y el de acento cuando los segmentos representan los pasos de una escala ordinal — de modo que una distribución por nivel use los mismos matices con que el sistema pinta ese nivel en cualquier otra pieza.
 
 #### Scenario: Suma de segmentos
 - **WHEN** SegmentedBar recibe una lista de segmentos con sus valores
 - **THEN** el ancho de cada segmento es proporcional a su valor respecto a la suma total de los segmentos
 
+#### Scenario: Color por rol de estado
+- **WHEN** un segmento especifica un rol de estado (`info`/`warning`/`success`/`danger`)
+- **THEN** el segmento se colorea con el color de ese rol, igual que en el resto del sistema
+
+#### Scenario: Color categórico
+- **WHEN** un segmento especifica un color categórico (`gray`/`green`/`blue`/`amber`/`red`/`purple`) en vez de un rol de estado
+- **THEN** el segmento se colorea con ese tono, sin implicar ningún significado de estado
+
+#### Scenario: Tono de acento
+- **WHEN** un segmento especifica un tono de acento (`slate`/`blue`/`teal`/`purple`) en vez de un rol de estado o un color categórico
+- **THEN** el segmento se tiñe con el mismo paso de relleno de ese matiz que usa el medidor de nivel, de modo que el mismo dato viste el mismo color en la barra y en el medidor
+
+#### Scenario: Los vocabularios no se mezclan en un segmento
+- **WHEN** un segmento intenta especificar más de un vocabulario de color a la vez
+- **THEN** el contrato del componente lo impide: cada segmento declara rol, color categórico o tono de acento, sólo uno
+
+#### Scenario: Segmentos separados
+- **WHEN** SegmentedBar recibe la opción de separar sus segmentos
+- **THEN** cada segmento se dibuja como una pieza propia, con espacio entre él y el siguiente y con sus esquinas redondeadas, conservando la proporción de su valor
+
+#### Scenario: La barra continua es el comportamiento por defecto
+- **WHEN** SegmentedBar se usa sin especificar la opción de separación
+- **THEN** los segmentos se pintan pegados entre sí dentro de un único contenedor redondeado, como hasta ahora
+
 ### Requirement: Opciones del componente Breadcrumb
-El componente Breadcrumb SHALL mostrar la ruta de navegación de la página actual, SHALL colapsar los niveles intermedios en un indicador no interactivo cuando la ruta supera tres niveles, conservando siempre visibles el primero y el último, y el último nivel no SHALL ser un enlace.
+El componente Breadcrumb SHALL mostrar la ruta de navegación de la página actual, SHALL colapsar los niveles intermedios en un indicador no interactivo cuando la ruta supera tres niveles, conservando siempre visibles el primero y el último, el último nivel no SHALL ser un enlace, y SHALL aceptar una variante `"light" | "dark"` que adapta el color de sus enlaces, nivel actual y separadores a un fondo claro u oscuro, respectivamente. Por defecto usa `"light"`.
 
 #### Scenario: Ruta corta
 - **WHEN** Breadcrumb recibe tres niveles o menos
@@ -365,6 +492,14 @@ El componente Breadcrumb SHALL mostrar la ruta de navegación de la página actu
 #### Scenario: Último nivel no es un enlace
 - **WHEN** se renderiza el último nivel de un Breadcrumb
 - **THEN** se muestra como texto, no como un enlace, porque representa la página actual
+
+#### Scenario: Variante clara (por defecto)
+- **WHEN** Breadcrumb se usa sin especificar `variant`, o con `variant="light"`
+- **THEN** sus enlaces, nivel actual y separadores usan los tokens de color pensados para un fondo claro
+
+#### Scenario: Variante oscura
+- **WHEN** Breadcrumb se usa con `variant="dark"`
+- **THEN** sus enlaces, nivel actual y separadores usan tokens de color legibles sobre un fondo oscuro
 
 ### Requirement: Opciones del componente DateField
 El componente DateField SHALL capturar una fecha única como texto en formato ISO (`YYYY-MM-DD`) sin ambigüedad entre día y mes, SHALL ofrecer un calendario desplegable como ayuda opcional para elegir la fecha, y SHALL permitir escribir la fecha a mano en todo momento sin depender de abrir el calendario.
@@ -480,7 +615,7 @@ El componente Menu SHALL presentar una lista de ítems accionables anclada a su 
 - **THEN** ese ítem se distingue de los demás por su color, no solo por estar en una posición particular de la lista
 
 ### Requirement: Comportamiento compartido de Modal y Drawer
-Modal y Drawer SHALL atrapar el foco de teclado dentro de su propio contenido mientras están abiertos, SHALL cerrarse con la tecla Escape, y SHALL devolver el foco al elemento que los abrió al cerrarse. Un Modal no SHALL abrir otro Modal.
+Modal y Drawer SHALL atrapar el foco de teclado dentro de su propio contenido mientras están abiertos, SHALL cerrarse con la tecla Escape, y SHALL devolver el foco al elemento que los abrió al cerrarse. Un Modal no SHALL abrir otro Modal. El panel de ambos SHALL delimitarse contra lo que tiene detrás por un trazo propio en su contorno, y NO SHALL depender únicamente de su sombra: una sombra proyectada deja el borde superior sin definir, así que por sí sola no delimita. Ese trazo SHALL ser el mismo que usan las demás superposiciones de panel claro del catálogo, de modo que la familia se lea con un solo criterio.
 
 #### Scenario: Foco atrapado
 - **WHEN** un Modal o un Drawer está abierto y el usuario navega con Tab
@@ -497,6 +632,18 @@ Modal y Drawer SHALL atrapar el foco de teclado dentro de su propio contenido mi
 #### Scenario: Sin anidamiento de modales
 - **WHEN** se diseña un flujo que abre un Modal
 - **THEN** ese Modal no SHALL abrir otro Modal encima — una confirmación adicional se resuelve dentro del mismo Modal, no apilando uno nuevo
+
+#### Scenario: El borde superior del panel queda definido
+- **WHEN** se abre un Modal o un Drawer sobre un fondo claro
+- **THEN** su contorno lo delimita por los cuatro lados, incluido el superior, donde la sombra no llega
+
+#### Scenario: La familia de panel claro comparte trazo
+- **WHEN** se comparan los paneles de Modal y Drawer con los de las demás superposiciones de panel claro
+- **THEN** todos se delimitan con el mismo trazo, sin que unas lo lleven y otras no
+
+#### Scenario: Las superposiciones de superficie oscura no lo requieren
+- **WHEN** una superposición se apoya en una superficie oscura que ya la separa de la página, como una burbuja de ayuda o un aviso
+- **THEN** no necesita trazo propio: su superficie cumple esa función
 
 ### Requirement: Opciones del componente Modal
 El componente Modal SHALL centrarse sobre la página con un fondo que oscurece el contenido detrás, SHALL usarse para decisiones que bloquean el flujo hasta que el usuario responde, y SHALL requerir un título accesible.
@@ -715,7 +862,7 @@ El campo de madurez de un componente SHALL expresarse en inglés con los valores
 - **THEN** reconoce el valor (`stable` o `beta`) sin necesitar traducirlo primero
 
 ### Requirement: Ítem activo del Sidebar
-El ítem activo de Sidebar SHALL distinguirse de los demás por al menos tres señales simultáneas — un riel de color a su izquierda, un fondo distinto y un peso de texto mayor — y ninguna de esas señales SHALL depender únicamente del color.
+El ítem activo de Sidebar SHALL distinguirse de los demás por al menos tres señales simultáneas — un riel de color a su izquierda, un fondo distinto y un peso de texto mayor — y ninguna de esas señales SHALL depender únicamente del color. Su fondo SHALL distinguirse además del de la propia barra que lo contiene, y NO SHALL coincidir con ella: un fondo que iguala a su superficie deja de ser una señal, aunque el requisito de llevar fondo se cumpla en el papel. El fondo del ítem activo SHALL distinguirse también del que muestran los ítems inactivos al pasar el puntero, de modo que activo, hover y reposo se lean como tres estados y no como dos.
 
 #### Scenario: Tres señales a la vez
 - **WHEN** se renderiza un ítem activo junto a ítems inactivos
@@ -724,6 +871,14 @@ El ítem activo de Sidebar SHALL distinguirse de los demás por al menos tres se
 #### Scenario: El estado no depende del color
 - **WHEN** una persona que no distingue el color del riel navega el Sidebar
 - **THEN** puede identificar el ítem activo por su fondo y su peso de texto, sin depender del riel
+
+#### Scenario: El fondo del ítem activo no iguala al de la barra
+- **WHEN** se renderiza un ítem activo sobre la superficie del Sidebar
+- **THEN** su fondo se distingue del de la barra, de modo que la señal siga existiendo
+
+#### Scenario: Activo, hover y reposo son tres estados distinguibles
+- **WHEN** se comparan un ítem activo, uno inactivo con el puntero encima y uno inactivo en reposo
+- **THEN** los tres se distinguen entre sí, sin que el activo se confunda con el que está en hover
 
 ### Requirement: Contador de trabajo pendiente en Sidebar
 Un ítem de Sidebar SHALL mostrar un contador solo cuando representa trabajo pendiente de esa persona, nunca un total ni una cifra informativa, y SHALL omitirse por completo — no mostrar cero — cuando no hay nada pendiente. Un contador mayor a 99 SHALL mostrarse como "99+".
@@ -833,3 +988,384 @@ El componente Popover SHALL anclar una superficie de contenido arbitrario a su d
 #### Scenario: Contenido arbitrario
 - **WHEN** un consumidor coloca un formulario de filtros dentro de un Popover
 - **THEN** el Popover lo renderiza sin imponer una estructura de datos propia, igual que Modal y Drawer con su contenido
+
+### Requirement: Opciones del componente Tag
+El componente Tag SHALL presentar una etiqueta breve sobre un relleno de color que identifica a un elemento como miembro de un conjunto, y SHALL aceptar un color elegido por el consumidor entre un conjunto de colores nombrados por su tono —no por un rol de estado— de modo que elegir un color no afirme nada sobre el elemento. Tag SHALL NOT exponer el rol `brand`, reservado para la acción principal de una vista. El contenido de Tag SHALL ser siempre su propia etiqueta de texto, de manera que el color nunca sea el único portador del significado. Varios Tag de etiquetas cortas SHALL renderizarse con un mismo ancho mínimo, de modo que un conjunto se lea como valores de una misma cosa y no como elementos de distinta naturaleza.
+
+#### Scenario: Distinguir miembros de un conjunto por color
+- **WHEN** se renderizan varios Tag con colores distintos para los miembros de un mismo conjunto
+- **THEN** cada uno se muestra con su color de relleno sólido y su etiqueta de texto, sin que el color implique un estado, una severidad ni un juicio sobre el elemento
+
+#### Scenario: El texto no depende del color
+- **WHEN** un usuario no puede percibir la diferencia de color entre dos Tag
+- **THEN** la etiqueta de texto de cada uno sigue identificándolo por completo, porque el color solo acompaña al texto en vez de reemplazarlo
+
+#### Scenario: Color por defecto
+- **WHEN** un Tag se renderiza sin especificar un color
+- **THEN** usa un color neutro, sin que la ausencia de elección se interprete como una categoría particular
+
+#### Scenario: Contraste del relleno
+- **WHEN** se renderiza un Tag en cualquiera de sus colores
+- **THEN** su texto usa el color que el sistema define como legible sobre ese relleno, en vez de un color fijo que solo contraste con algunos de ellos, y la combinación cumple el contraste mínimo que el sistema de tokens ya exige y verifica
+
+#### Scenario: Tamaño uniforme en un conjunto
+- **WHEN** se renderizan varios Tag de etiquetas cortas, como las tallas de un conjunto
+- **THEN** todos ocupan el mismo ancho mínimo, y una etiqueta más larga que ese mínimo crece en vez de recortarse
+
+#### Scenario: Tag no se anuncia como un estado
+- **WHEN** una tecnología de asistencia recorre un Tag
+- **THEN** lo encuentra como el texto de su etiqueta, sin anunciarlo como una región de estado ni como un cambio en vivo, a diferencia de Badge
+
+### Requirement: Distinción entre Tag y Badge
+La documentación SHALL indicar que Badge comunica el estado de un elemento mediante los roles de estado del sistema, mientras que Tag identifica a un elemento dentro de un conjunto mediante un color sin significado propio, de modo que quien elige entre ambos sepa cuál corresponde. Tag SHALL distinguirse visualmente de Badge también por su forma, de modo que la diferencia no dependa únicamente del color de relleno.
+
+#### Scenario: Elegir entre Tag y Badge
+- **WHEN** alguien necesita etiquetar un elemento y consulta la documentación
+- **THEN** encuentra que Badge corresponde cuando la etiqueta comunica un estado, y Tag cuando solo distingue a un miembro de un conjunto
+
+#### Scenario: Tag y Badge se distinguen por forma
+- **WHEN** un Tag y un Badge aparecen juntos, por ejemplo en la misma tabla
+- **THEN** se diferencian por su forma además de por su relleno, de manera que quien no distinga los colores igual puede separar una etiqueta de pertenencia de una de estado
+
+### Requirement: Composición atómica de componentes compuestos
+Todo componente compuesto del catálogo SHALL exponer sus partes estructurales internas como componentes nombrados, importables por separado, además de su componente de nivel superior de uso directo. El componente de nivel superior SHALL seguir funcionando sin cambios para quien ya lo usa, componiéndose internamente a partir de esas mismas partes.
+
+#### Scenario: Recomponer con las partes atómicas
+- **WHEN** un consumidor necesita una disposición que el componente de nivel superior no contempla (un disparador propio, un ítem con contenido distinto al de por defecto)
+- **THEN** puede importar las partes atómicas del componente por separado y recomponerlas, sin forkear el código fuente del componente
+
+#### Scenario: El componente de nivel superior sigue funcionando igual
+- **WHEN** se agregan las partes atómicas de un componente que antes era monolítico
+- **THEN** el uso existente del componente de nivel superior, con las mismas props que ya tenía, se sigue comportando exactamente igual que antes
+
+### Requirement: Partes atómicas del componente Select
+El componente Select SHALL exponer `SelectTrigger` y `SelectItem` como partes atómicas, además de `Select` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: Ítem con contenido propio
+- **WHEN** un consumidor usa `SelectItem` directamente dentro de la estructura de Select
+- **THEN** puede darle contenido propio (por ejemplo, un ícono junto a la etiqueta) más allá de la etiqueta de texto simple que acepta `options` en `Select`
+
+#### Scenario: Select sigue aceptando `options`
+- **WHEN** se usa `Select` con su prop `options` como hasta ahora
+- **THEN** internamente renderiza un `SelectItem` por cada opción, sin cambiar el comportamiento que el consumidor ya observaba
+
+### Requirement: Partes atómicas del componente Combobox
+El componente Combobox SHALL exponer `ComboboxTrigger` y `ComboboxItem` como partes atómicas, además de `Combobox` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: Ítem con contenido propio
+- **WHEN** un consumidor usa `ComboboxItem` directamente
+- **THEN** puede darle contenido propio más allá de la etiqueta de texto simple que acepta `options` en `Combobox`
+
+#### Scenario: Combobox sigue aceptando `options`
+- **WHEN** se usa `Combobox` con su prop `options` como hasta ahora
+- **THEN** internamente renderiza un `ComboboxItem` por cada opción, sin cambiar el comportamiento que el consumidor ya observaba
+
+### Requirement: Partes atómicas del componente Pagination
+El componente Pagination SHALL exponer `PaginationPrevious`, `PaginationNext`, `PaginationItem` y `PaginationEllipsis` como partes atómicas, además de `Pagination` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: Disposición de paginación propia
+- **WHEN** un consumidor necesita una disposición de paginación distinta a la que arma `Pagination` (por ejemplo, sin los controles anterior/siguiente)
+- **THEN** puede componer `PaginationItem`, `PaginationEllipsis`, `PaginationPrevious` y `PaginationNext` directamente, en el orden y agrupación que necesite
+
+#### Scenario: Pagination sigue aceptando `page`, `pageCount` y `onPageChange`
+- **WHEN** se usa `Pagination` con sus props actuales
+- **THEN** se comporta exactamente igual que antes, incluida la colapsación con puntos suspensivos
+
+### Requirement: Partes atómicas del componente Navbar
+El componente Navbar SHALL exponer `NavbarBrand`, `NavbarSearch` y `NavbarUtilities` como partes atómicas correspondientes a sus tres zonas fijas, además de `Navbar` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: Navbar sigue componiendo sus tres zonas en orden fijo
+- **WHEN** se usa `Navbar` con sus props actuales
+- **THEN** internamente sigue componiendo `NavbarBrand`, `NavbarSearch` y `NavbarUtilities` en el mismo orden fijo que ya tenía (marca a la izquierda, búsqueda al centro, utilidades y sesión a la derecha)
+
+#### Scenario: Reutilizar una zona fuera de Navbar
+- **WHEN** un consumidor necesita la misma zona de búsqueda o de marca en un contexto distinto al de la barra completa
+- **THEN** puede importar `NavbarSearch` o `NavbarBrand` por separado
+
+### Requirement: Partes atómicas del componente Sidebar
+El componente Sidebar SHALL exponer `SidebarGroup` y `SidebarItem` como partes atómicas, además de `Sidebar` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: Sidebar sigue aceptando `groups`
+- **WHEN** se usa `Sidebar` con su prop `groups` como hasta ahora
+- **THEN** internamente renderiza un `SidebarGroup` por cada grupo y un `SidebarItem` por cada ítem, sin cambiar el comportamiento que el consumidor ya observaba, incluidas las tres señales del ítem activo
+
+#### Scenario: Componer una navegación con agrupación propia
+- **WHEN** un consumidor necesita una agrupación o un orden de ítems que la prop `groups` no expresa directamente
+- **THEN** puede componer `SidebarGroup` y `SidebarItem` directamente dentro de Sidebar
+
+### Requirement: Partes atómicas del componente DateField
+El componente DateField SHALL exponer `DateFieldCalendar` como parte atómica correspondiente a su calendario desplegable, además de `DateField` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: DateField sigue ofreciendo el calendario como ayuda opcional
+- **WHEN** se usa `DateField` con sus props actuales
+- **THEN** internamente sigue componiendo `DateFieldCalendar` de la misma forma que ya tenía, sin cambiar el comportamiento observable
+
+#### Scenario: Reutilizar el calendario fuera del campo de texto
+- **WHEN** un consumidor necesita el mismo calendario de selección de fecha única en una superficie distinta a la del campo de texto de DateField
+- **THEN** puede importar `DateFieldCalendar` por separado
+
+### Requirement: Partes atómicas del componente DateRangeField
+El componente DateRangeField SHALL exponer `DateRangeFieldCalendar` como parte atómica correspondiente a su calendario desplegable de rango, además de `DateRangeField` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: DateRangeField sigue ofreciendo el calendario como ayuda opcional
+- **WHEN** se usa `DateRangeField` con sus props actuales
+- **THEN** internamente sigue componiendo `DateRangeFieldCalendar` de la misma forma que ya tenía, sin cambiar el comportamiento observable
+
+#### Scenario: Reutilizar el calendario de rango fuera del campo de texto
+- **WHEN** un consumidor necesita el mismo calendario de selección de rango en una superficie distinta a la del campo de texto de DateRangeField
+- **THEN** puede importar `DateRangeFieldCalendar` por separado
+
+### Requirement: Partes atómicas del componente FileUploader
+El componente FileUploader SHALL exponer `FileUploaderRow` como parte atómica correspondiente a la fila de un archivo, además de `FileUploader` como composición de uso directo con las mismas props que ya tenía.
+
+#### Scenario: FileUploader sigue renderizando una fila por archivo
+- **WHEN** se usa `FileUploader` con su prop `files` como hasta ahora
+- **THEN** internamente renderiza un `FileUploaderRow` por cada archivo, sin cambiar el comportamiento que el consumidor ya observaba
+
+#### Scenario: Reutilizar la fila de archivo en una lista propia
+- **WHEN** un consumidor arma una lista de archivos con una disposición distinta a la zona de arrastre de FileUploader
+- **THEN** puede importar `FileUploaderRow` por separado y reutilizarla dentro de su propia lista
+
+### Requirement: Opciones del componente CommandPalette
+El componente CommandPalette SHALL abrirse desde cualquier parte de la pantalla mediante el atajo de teclado `⌘K`/`Ctrl+K` mientras está montado, SHALL presentar una lista de comandos que se filtra a medida que la persona escribe, y SHALL cerrarse con la tecla Escape devolviendo el foco al elemento que tenía el foco antes de abrirse. CommandPalette SHALL admitir además una forma de apertura explícita (por ejemplo, desde `Navbar`) equivalente al atajo de teclado.
+
+#### Scenario: Abrir con el atajo de teclado
+- **WHEN** una persona presiona `⌘K` (o `Ctrl+K`) en cualquier parte de la pantalla mientras CommandPalette está montado
+- **THEN** CommandPalette se abre, sin importar qué elemento tenía el foco
+
+#### Scenario: Filtrar mientras se escribe
+- **WHEN** una persona escribe en el campo de búsqueda de CommandPalette
+- **THEN** la lista de comandos se reduce a los que coinciden con el texto escrito
+
+#### Scenario: Cerrar con Escape
+- **WHEN** una persona presiona Escape con CommandPalette abierto
+- **THEN** CommandPalette se cierra y el foco vuelve al elemento que lo tenía antes de abrirse
+
+#### Scenario: Apertura explícita equivalente al atajo
+- **WHEN** un consumidor abre CommandPalette desde un control propio (por ejemplo, el buscador de Navbar) en vez del atajo de teclado
+- **THEN** CommandPalette se comporta igual que si se hubiera abierto con `⌘K`
+
+#### Scenario: Sin resultados
+- **WHEN** el texto escrito no coincide con ningún comando
+- **THEN** CommandPalette lo indica explícitamente en vez de mostrar una lista vacía sin explicación
+
+### Requirement: Opciones del componente Slider
+El componente Slider SHALL permitir fijar uno o más valores numéricos sobre un rango continuo, presentando un pulgar por valor. Los pulgares no SHALL cruzarse entre sí, de modo que el orden de los valores se conserve siempre. Slider SHALL aceptar una separación mínima entre pulgares contiguos, para que el espacio entre dos no pueda reducirse a cero. Cada pulgar SHALL ser operable por teclado y SHALL exponer a las tecnologías de asistencia su valor actual, los límites dentro de los que puede moverse y un nombre que lo distinga de los demás.
+
+#### Scenario: Fijar un valor arrastrando
+- **WHEN** un usuario arrastra un pulgar a lo largo de la pista
+- **THEN** el valor que ese pulgar representa cambia siguiendo su posición, sin que se alteren los valores de los demás pulgares
+
+#### Scenario: Los pulgares no se cruzan
+- **WHEN** un usuario arrastra un pulgar más allá de uno contiguo
+- **THEN** el pulgar se detiene antes de cruzarlo, de modo que los valores nunca quedan desordenados
+
+#### Scenario: Separación mínima entre pulgares
+- **WHEN** un usuario acerca un pulgar a otro más allá de la separación mínima configurada
+- **THEN** el pulgar se detiene a esa separación, de modo que el espacio entre ambos nunca llega a cero
+
+#### Scenario: Operar por teclado
+- **WHEN** un usuario enfoca un pulgar y usa el teclado para moverlo
+- **THEN** su valor cambia sin necesidad de arrastrar, respetando los mismos límites y la misma separación mínima que el arrastre
+
+#### Scenario: Cada pulgar se anuncia por separado
+- **WHEN** una tecnología de asistencia recorre un Slider de varios pulgares
+- **THEN** encuentra cada pulgar como un control propio, con su valor, sus límites y un nombre que permite saber cuál de todos es
+
+### Requirement: Segmentos del componente Slider
+Slider SHALL aceptar una descripción opcional de los tramos en que sus pulgares dividen la pista, con un rótulo y un color por tramo. Los tramos descritos SHALL corresponder uno a uno con los espacios que quedan entre pulgares, contando también el que va desde el inicio del rango al primer pulgar y el que va del último al final. Sin esa descripción, Slider SHALL presentarse como un control de valor corriente. El rótulo de cada tramo SHALL ser lo que lo identifica, de manera que el color solo lo refuerce y nunca sea la única señal.
+
+#### Scenario: Ver una partición rotulada
+- **WHEN** se describen los tramos de un Slider de varios pulgares
+- **THEN** cada tramo se muestra con su color y su rótulo, y mover un pulgar cambia a la vez el tamaño de los dos tramos que ese pulgar separa
+
+#### Scenario: Slider sin segmentos
+- **WHEN** un Slider se usa sin describir tramos
+- **THEN** se presenta como un control de valor corriente, sin colores ni rótulos por tramo
+
+#### Scenario: El color del tramo no es la única señal
+- **WHEN** un usuario no puede percibir la diferencia de color entre dos tramos
+- **THEN** el rótulo de cada uno sigue identificándolo por completo
+
+### Requirement: Opciones del componente LevelMeter
+El componente LevelMeter SHALL representar una posición dentro de una escala ordinal discreta como una fila de segmentos de igual ancho, donde los segmentos hasta la posición alcanzada aparecen llenos y los restantes vacíos. SHALL aceptar la cantidad de pasos de la escala, con cuatro como valor por defecto, de modo que una escala futura de otra longitud lo reutilice sin bifurcarlo.
+
+Los segmentos SHALL repartir el ancho disponible entre sí con una separación uniforme tomada de los alias de espaciado del sistema, nunca de un valor suelto. Los segmentos llenos SHALL usar el paso de relleno del matiz de acento que el componente recibe; los vacíos SHALL dibujarse sobre la superficie neutra con un aro que los mantenga distinguibles del fondo sobre el que se los coloque.
+
+LevelMeter NO SHALL dibujar fondo ni borde propios alrededor de la fila de segmentos: se apoya en lo que lo contenga, que es lo que le permite ir dentro de otra pieza sin recortarla.
+
+LevelMeter NO SHALL comunicar su valor únicamente por color: SHALL exponer a tecnologías de asistencia la posición alcanzada y el total de pasos de la escala.
+
+El componente SHALL exportarse desde el paquete publicado y SHALL declararse en el manifiesto del catálogo con su estado de madurez, de modo que aparezca en el inventario del sistema junto con los demás componentes.
+
+#### Scenario: Posición dentro de la escala
+- **WHEN** LevelMeter recibe una posición dentro de una escala de cuatro pasos
+- **THEN** muestra llenos los segmentos hasta esa posición y vacíos los restantes, todos del mismo ancho
+
+#### Scenario: Escala de otra longitud
+- **WHEN** LevelMeter recibe una cantidad de pasos distinta de la de por defecto
+- **THEN** dibuja esa cantidad de segmentos, repartiendo entre ellos el mismo ancho disponible
+
+#### Scenario: Los segmentos se distinguen del fondo que los sostiene
+- **WHEN** LevelMeter se coloca sobre cualquiera de las superficies del sistema, en tema claro u oscuro
+- **THEN** tanto el relleno de los segmentos llenos como el aro de los vacíos alcanzan al menos 3:1 contra esa superficie
+
+#### Scenario: El valor llega a tecnologías de asistencia
+- **WHEN** un lector de pantalla recorre un LevelMeter
+- **THEN** anuncia la posición alcanzada y el total de pasos, sin depender de que el usuario perciba el color de los segmentos
+
+#### Scenario: Presente en el inventario del sistema
+- **WHEN** se consulta el manifiesto del catálogo de componentes
+- **THEN** LevelMeter figura con su nombre, su descripción, su estado de madurez y sus dependencias internas
+
+### Requirement: Distinción de uso entre LevelMeter y SegmentedBar
+El sistema SHALL mantener LevelMeter y SegmentedBar como piezas distintas, y la documentación SHALL establecer cuál corresponde a cada caso: LevelMeter cuenta pasos de una escala ordinal cerrada, donde los segmentos son iguales entre sí y lo que varía es cuántos están llenos; SegmentedBar reparte un total entre categorías, donde lo que varía es el ancho de cada segmento. NO SHALL usarse LevelMeter para representar proporciones ni SegmentedBar para representar un nivel dentro de una escala.
+
+#### Scenario: Representar un nivel alcanzado
+- **WHEN** una interfaz necesita mostrar en qué paso de una escala cerrada se encuentra algo
+- **THEN** usa LevelMeter, cuyos segmentos son de ancho igual y se llenan hasta la posición alcanzada
+
+#### Scenario: Representar una distribución
+- **WHEN** una interfaz necesita mostrar cómo se reparte un total entre varias categorías
+- **THEN** usa SegmentedBar, cuyos segmentos toman un ancho proporcional a su valor
+
+### Requirement: Opciones del componente SeniorityCard
+El componente SeniorityCard SHALL mostrar el nivel de seniority de una persona como una etiqueta con el nombre del nivel y, debajo, un medidor de cuatro segmentos que indica la posición del nivel dentro de la escala.
+
+SeniorityCard NO SHALL dibujar fondo, borde ni sombra: es un bloque de contenido que se apoya en la superficie donde se lo coloque, no una superficie propia. En consecuencia NO SHALL componerse sobre la superficie Card, que existe justamente para aportar esos tres.
+
+La escala SHALL ser cerrada de cuatro niveles —Principiante, Competente, Avanzado y Experto— y NO SHALL admitir un quinto nivel ni etiquetas libres. Un valor fuera de la escala SHALL renderizar un estado vacío documentado: ni un tono inventado, ni una etiqueta arbitraria, ni un fallo silencioso que deje la celda en blanco sin explicación.
+
+La etiqueta SHALL usar el color de texto neutro del sistema en todos los niveles, y NO SHALL teñirse con el matiz del nivel. El único elemento que toma el color del nivel SHALL ser el medidor: la correspondencia entre nivel y matiz SHALL avanzar de gris a azul, a turquesa y a morado, de modo que la progresión se lea como avance de dominio y no como escala de riesgo. El rojo de marca NO SHALL participar de la escala.
+
+SeniorityCard SHALL construirse componiendo LevelMeter como medidor, y NO SHALL reimplementar por su cuenta la lógica de los segmentos.
+
+El componente SHALL exportarse desde el paquete publicado y SHALL declararse en el manifiesto del catálogo con su estado de madurez y sus dependencias internas.
+
+#### Scenario: Nivel dentro de la escala
+- **WHEN** SeniorityCard recibe uno de los cuatro niveles de la escala
+- **THEN** muestra su nombre como etiqueta y llena en el medidor la cantidad de segmentos que corresponde a su posición
+
+#### Scenario: Sin superficie propia
+- **WHEN** se renderiza una SeniorityCard sobre cualquier superficie
+- **THEN** no dibuja fondo, borde ni sombra: se ve la superficie que la contiene
+
+#### Scenario: Valor fuera de la escala
+- **WHEN** SeniorityCard recibe un valor que no pertenece a la escala de cuatro niveles
+- **THEN** renderiza el estado vacío documentado, sin inventar un tono ni fallar en silencio
+
+#### Scenario: La etiqueta no se tiñe
+- **WHEN** se comparan las cuatro cards de la escala una junto a otra
+- **THEN** las cuatro etiquetas comparten el mismo color de texto neutro, y lo único que cambia de color entre ellas es el medidor
+
+#### Scenario: Un matiz por nivel en el medidor
+- **WHEN** se comparan los medidores de los cuatro niveles
+- **THEN** cada uno tiñe sus segmentos llenos con un matiz distinto, y los cuatro avanzan de gris a morado en el orden de la escala
+
+#### Scenario: El rojo de marca queda fuera
+- **WHEN** se inspeccionan todos los niveles de SeniorityCard
+- **THEN** ninguno usa el rol de color de marca, que sigue reservado a la acción primaria de la vista
+
+#### Scenario: Composición sobre la pieza existente
+- **WHEN** cambia el aspecto de los segmentos en LevelMeter
+- **THEN** SeniorityCard refleja ese cambio sin que su propio código se modifique
+
+#### Scenario: Presente en el inventario del sistema
+- **WHEN** se consulta el manifiesto del catálogo de componentes
+- **THEN** SeniorityCard figura con su nombre, su descripción, su estado de madurez y sus dependencias internas, entre ellas LevelMeter
+
+### Requirement: Dimensión fija de SeniorityCard
+SeniorityCard SHALL ocupar un ancho fijo, idéntico en los cuatro niveles, y ese ancho NO SHALL variar con el nivel mostrado ni con la longitud de su etiqueta: la etiqueta más larga de la escala SHALL entrar sin recorte, y las cortas SHALL dejar aire en vez de encoger la pieza. El alto SHALL ser fijo también, con un valor para la densidad amplia y otro para la compacta, y ambas medidas SHALL incluir el borde dentro de la caja en vez de sumarlo por fuera.
+
+Ese ancho constante es lo que permite comparar el nivel de una fila con el de otra de un vistazo; un ancho que dependa del texto convertiría la comparación en una ilusión. El alto constante es lo que mantiene parejas las filas de un listado, incluidas las que no tienen dato.
+
+#### Scenario: El ancho no depende del nivel
+- **WHEN** se renderizan las cuatro cards de la escala, una por nivel
+- **THEN** las cuatro miden exactamente el mismo ancho
+
+#### Scenario: La etiqueta más larga entra sin recorte
+- **WHEN** se renderiza la card del nivel cuya etiqueta es la más larga de la escala
+- **THEN** la etiqueta se muestra completa, sin truncamiento ni ajuste a dos líneas, dentro del mismo ancho que las demás
+
+#### Scenario: Alto por densidad
+- **WHEN** se renderiza la misma card en densidad amplia y en densidad compacta
+- **THEN** cada una toma el alto fijo de su densidad, con el borde contenido dentro de esa medida en ambos casos
+
+#### Scenario: Comparación entre filas
+- **WHEN** varias cards de niveles distintos aparecen en filas sucesivas de un listado
+- **THEN** todas se alinean en el mismo ancho, de modo que sus medidores queden comparables entre sí
+
+#### Scenario: El estado vacío conserva la dimensión
+- **WHEN** una fila sin nivel asignado aparece entre filas que sí lo tienen
+- **THEN** su card ocupa exactamente la misma dimensión, sin desalinear la columna
+
+### Requirement: Accesibilidad de SeniorityCard
+SeniorityCard NO SHALL comunicar el nivel únicamente por color. La etiqueta textual con el nombre del nivel SHALL acompañar siempre al medidor; cuando una variante de ancho reducido omita la etiqueta visible, el nombre del nivel SHALL viajar igualmente en el nombre accesible del componente y en su tooltip.
+
+El contraste SHALL verificarse de forma automatizada y no en la revisión manual: la etiqueta SHALL alcanzar al menos 4.5:1 contra las superficies del sistema sobre las que la card puede quedar apoyada, y los segmentos y sus aros SHALL alcanzar al menos 3:1 contra esas mismas superficies.
+
+#### Scenario: La etiqueta acompaña al medidor
+- **WHEN** se renderiza una SeniorityCard en su forma habitual
+- **THEN** el nombre del nivel aparece como texto, y el color del medidor no es el único canal
+
+#### Scenario: Variante sin etiqueta visible
+- **WHEN** se renderiza la variante de ancho reducido, que no muestra la etiqueta
+- **THEN** el nombre del nivel sigue disponible en el nombre accesible del componente y en su tooltip
+
+#### Scenario: Contraste de la etiqueta verificado automáticamente
+- **WHEN** corre la verificación automatizada sobre las superficies donde la card puede apoyarse
+- **THEN** el color de texto de la etiqueta alcanza al menos 4.5:1 contra cada una, y la verificación falla si no llega
+
+#### Scenario: Contraste de los segmentos verificado automáticamente
+- **WHEN** corre la verificación automatizada sobre los cuatro matices y esas mismas superficies
+- **THEN** los segmentos y sus aros alcanzan al menos 3:1, y la verificación falla si alguno no llega
+
+### Requirement: Opciones del componente Link
+El componente Link SHALL presentar texto que navega a otra dirección, renderizando un elemento de ancla real, de modo que el foco por teclado, el menú contextual del navegador y la apertura en otra pestaña funcionen sin que el componente los reimplemente.
+
+Link SHALL ofrecer el tono como opción del componente y NO SHALL fijarlo: el tono de marca SHALL ser el valor por defecto, y SHALL existir además un tono neutro que toma el color de texto de la superficie sobre la que está. Elegir el tono neutro NO SHALL exigir reescribir ni sobrescribir las clases del componente.
+
+El anillo de foco SHALL derivarse del tono elegido, de modo que un enlace neutro no muestre un foco de marca.
+
+En cualquier tono, Link SHALL mostrar un subrayado al pasar el puntero y al recibir el foco por teclado. En el tono de marca ese subrayado SHALL acompañar al color, que ya distingue al enlace en reposo; en el tono neutro SHALL ser la única señal visual que lo distingue del texto que lo rodea, que en reposo NO SHALL tener ninguna.
+
+Link SHALL permitir ceder su etiqueta al elemento que recibe como hijo, de modo que un consumidor pueda aplicar el estilo y el comportamiento del enlace sobre el componente de navegación de su propio router. El componente NO SHALL depender de ningún router ni de ninguna biblioteca de navegación.
+
+#### Scenario: Tono por defecto
+- **WHEN** se usa Link sin indicar tono
+- **THEN** el enlace se presenta con el color del rol `brand` del sistema de diseño, que es el tratamiento que el sistema daba a los enlaces antes de que el tono fuera una opción
+
+#### Scenario: Tono neutro
+- **WHEN** se usa Link indicando el tono neutro
+- **THEN** el enlace se presenta con el color de texto neutro de la superficie, sin ningún color de marca, y sin que el consumidor tenga que pasar clases propias
+
+#### Scenario: El anillo de foco acompaña al tono
+- **WHEN** un enlace de tono neutro recibe el foco por teclado
+- **THEN** el anillo de foco se dibuja en el tono neutro del sistema, no en el de marca
+
+#### Scenario: El subrayado aparece en hover y en foco
+- **WHEN** un usuario pasa el puntero sobre un enlace, o lo alcanza con el teclado, en cualquiera de los dos tonos
+- **THEN** el enlace muestra un subrayado mientras dura esa interacción
+
+#### Scenario: El tono neutro no se distingue en reposo
+- **WHEN** un enlace de tono neutro se muestra junto a texto plano, sin puntero encima y sin foco
+- **THEN** ambos se ven igual, y el enlace se revela como tal recién al pasar el puntero o al alcanzarlo con el teclado
+
+#### Scenario: Abrir en otra pestaña
+- **WHEN** un usuario hace clic con el botón central, o con la tecla modificadora de su sistema, sobre un enlace
+- **THEN** el navegador abre el destino en otra pestaña, como con cualquier ancla
+
+#### Scenario: Enlace sobre el componente de navegación del consumidor
+- **WHEN** un consumidor pide que Link ceda su etiqueta y le pasa como hijo el componente de enlace de su propio router
+- **THEN** se renderiza un único elemento de ancla, con el estilo y el tono de Link y con la navegación del router del consumidor, sin anclas anidadas
+
+### Requirement: Distinción de uso entre Link y Button de tipo enlace
+El sistema SHALL distinguir en su documentación cuándo corresponde Link y cuándo corresponde la variante de tipo enlace de Button: Link es para lo que navega a otra dirección y Button de tipo enlace es para lo que ejecuta una acción sin salir de la página, aunque ambos se parezcan visualmente. La pieza que navega SHALL renderizar un ancla y la que ejecuta una acción SHALL renderizar un botón, de modo que la semántica corresponda a lo que hace y no a lo que parece.
+
+#### Scenario: Elegir entre las dos piezas
+- **WHEN** alguien consulta la documentación para decidir entre Link y Button de tipo enlace
+- **THEN** encuentra el criterio explícito de que Link navega y Button de tipo enlace ejecuta una acción, con un ejemplo de cada caso
+
+#### Scenario: La semántica corresponde a lo que hace
+- **WHEN** una tecnología de asistencia recorre una página que usa ambas piezas
+- **THEN** anuncia como enlace lo que navega y como botón lo que ejecuta una acción

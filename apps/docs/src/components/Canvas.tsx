@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
  */
 export function Canvas({ children, caption }: { children: ReactNode; caption?: string }) {
   return (
-    <figure className="overflow-hidden rounded-control border border-neutral-default">
+    <figure className="overflow-hidden rounded-control">
       <div
         className="flex flex-wrap items-center gap-3.5 px-7 py-9"
         style={{

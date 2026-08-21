@@ -108,10 +108,13 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
           id={fieldId}
           onBlur={handleBlur}
           className={cn(
-            "flex items-center rounded-control border border-neutral-default bg-neutral-default pr-1.5 text-neutral-default",
-            "focus-within:ring-focus focus-within:ring-border-brand-focus",
+            "flex items-center rounded-control border-default bg-neutral-default pr-1.5 text-neutral-default",
+            "focus-within:ring-focus",
             disabled && "bg-neutral-disabled text-neutral-disabled",
-            error && "border-danger-default focus-within:ring-border-danger-default",
+            // Excluyentes, no acumulativas: `cn` sólo concatena, así que dos clases
+            // que fijan el mismo color conviven y gana la que la hoja emita después.
+            !error && "border-neutral-default focus-within:ring-neutral-focus-ring",
+            error && "border-danger-default focus-within:ring-danger-focus-ring",
             className,
           )}
         >
@@ -173,7 +176,7 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
                 className={cn(
                   "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control text-neutral-subtle",
                   "hover:bg-neutral-selected hover:text-neutral-default",
-                  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+                  "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-neutral-focus-ring",
                   "disabled:cursor-not-allowed disabled:text-neutral-disabled",
                 )}
               >
@@ -182,21 +185,16 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
             </Popover.Trigger>
             <Popover.Portal>
               <Popover.Content align="start" sideOffset={4} className={calendarPanelClassName}>
-                <DayPicker
-                  mode="range"
-                  locale={es}
+                <DateRangeFieldCalendar
                   selected={{ from: startDate, to: endDate }}
-                  defaultMonth={startDate ?? minDate}
-                  fromDate={minDate}
-                  toDate={maxDate}
-                  onSelect={(range: DateRange | undefined) => {
+                  minDate={minDate}
+                  maxDate={maxDate}
+                  onSelect={(range) => {
                     const nextStart = range?.from ? toIsoDate(range.from) : "";
                     const nextEnd = range?.to ? toIsoDate(range.to) : "";
                     commit(nextStart, nextEnd);
                     if (range?.from && range?.to) setOpen(false);
                   }}
-                  classNames={calendarClassNames}
-                  components={calendarComponents}
                 />
               </Popover.Content>
             </Popover.Portal>
@@ -213,3 +211,32 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
 );
 
 DateRangeField.displayName = "DateRangeField";
+
+export interface DateRangeFieldCalendarProps {
+  /** Currently selected range. Either end may be `undefined`. */
+  selected: DateRange;
+  /** Called with the (possibly partial) range on every selection step. */
+  onSelect: (range: DateRange | undefined) => void;
+  /** Earliest selectable date. Earlier days stay visible, disabled instead of hidden. */
+  minDate?: Date;
+  /** Latest selectable date. Later days stay visible, disabled instead of hidden. */
+  maxDate?: Date;
+}
+
+export function DateRangeFieldCalendar({ selected, onSelect, minDate, maxDate }: DateRangeFieldCalendarProps) {
+  return (
+    <DayPicker
+      mode="range"
+      locale={es}
+      selected={selected}
+      defaultMonth={selected.from ?? minDate}
+      fromDate={minDate}
+      toDate={maxDate}
+      onSelect={onSelect}
+      classNames={calendarClassNames}
+      components={calendarComponents}
+    />
+  );
+}
+
+DateRangeFieldCalendar.displayName = "DateRangeFieldCalendar";

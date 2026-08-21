@@ -28,6 +28,13 @@ execSync(`pnpm pack --pack-destination "${outDir}"`, {
   cwd: join(root, "packages/components"),
 });
 
+console.log("Packing @tuya-ui/tokens...");
+execSync(`pnpm pack --pack-destination "${outDir}"`, {
+  stdio: "inherit",
+  cwd: join(root, "packages/tokens"),
+});
+
+
 const tgz = readdirSync(outDir).find((file) => file.endsWith(".tgz"));
 if (!tgz) throw new Error("pnpm pack no generó ningún .tgz en " + outDir);
 

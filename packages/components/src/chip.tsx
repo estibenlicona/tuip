@@ -29,7 +29,7 @@ export function Chip({ children, onRemove, removeLabel, className }: ChipProps) 
         }
         className={cn(
           "inline-flex items-center justify-center rounded-control text-neutral-subtle hover:text-neutral-default",
-          "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+          "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
         )}
       >
         <Icon name="close" size={16} />

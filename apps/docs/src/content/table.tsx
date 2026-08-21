@@ -18,14 +18,14 @@ export const tableContent: ComponentContent = {
       "Cuando las columnas necesitan ordenarse, o la tabla necesita verse más compacta para mostrar más filas a la vez.",
     ],
     whenNotToUse: [
-      "Para búsqueda, filtros o paginación de datos: Table no trae esa lógica — se compone con `TableToolbar` y `Pagination`, y el filtrado/orden real de los datos sigue siendo responsabilidad del consumidor.",
+      "Para búsqueda, filtros o paginación de datos: Table no trae esa lógica — se compone con `SearchField`, `FilterButton` y `PaginationBar`, y el filtrado/orden real de los datos sigue siendo responsabilidad del consumidor.",
       "Para agrupar un solo registro con sus atributos: eso es un `Card`, no una tabla de una fila.",
     ],
     pairs: [
       {
-        do: "Alinear el texto a la izquierda y las columnas numéricas a la derecha, con cifras tabulares (`tabular-nums`).",
-        dont: "Centrar todas las columnas por igual.",
-        why: "La alineación consistente es lo que permite comparar números de un vistazo, columna por columna, sin leer cada celda.",
+        do: "Pasar `align=\"right\"` a la cabecera y a cada celda de una columna numérica; el texto se queda con la alineación izquierda por defecto.",
+        dont: "Centrar todas las columnas por igual, o aplicar `text-right`/`tabular-nums` a mano por `className`.",
+        why: "La alineación consistente es lo que permite comparar números de un vistazo, columna por columna, sin leer cada celda. `align=\"right\"` aplica las cifras tabulares junto con la alineación, así que no se puede quedar a medias — alineado a la derecha pero con dígitos de ancho variable, que es justo lo que impide compararlos.",
       },
       {
         do: "Mostrar un dato ausente como “—”.",
@@ -52,25 +52,27 @@ export const tableContent: ComponentContent = {
           <TableRow>
             <TableHead>Capacidad</TableHead>
             <TableHead>Célula</TableHead>
-            <TableHead className="text-right">FTE</TableHead>
+            <TableHead align="right">FTE</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell>Julián Pérez</TableCell>
             <TableCell>Backend Platform</TableCell>
-            <TableCell className="text-right tabular-nums">1.0</TableCell>
+            <TableCell align="right">1.0</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Laura Ruiz</TableCell>
             <TableCell>Canales Digitales</TableCell>
-            <TableCell className="text-right tabular-nums text-neutral-subtle">—</TableCell>
+            <TableCell align="right" className="text-neutral-subtle">
+              —
+            </TableCell>
           </TableRow>
         </TableBody>
         <TableFooter>
           <TableRow>
             <TableCell colSpan={2}>Total</TableCell>
-            <TableCell className="text-right tabular-nums">1.8</TableCell>
+            <TableCell align="right">1.8</TableCell>
           </TableRow>
         </TableFooter>
       </Table>
@@ -82,17 +84,32 @@ export const tableContent: ComponentContent = {
       {
         name: "Padding de celda",
         measure: "px-4 py-3 (cómoda) · px-3 py-1.5 (compacta)",
-        note: "Igual en TableHead y TableCell, para que las columnas queden alineadas verticalmente entre cabecera y filas. Cambia según la `density` que reciba Table.",
+        note: "En TableCell. Cambia según la `density` que reciba Table.",
+      },
+      {
+        name: "Padding de cabecera",
+        measure: "px-4 py-2 (cómoda) · px-3 py-1 (compacta)",
+        note: "Siempre más bajo que el del cuerpo en la misma densidad — una etiqueta de columna necesita menos aire que una celda de datos. También cambia con `density`, desde una base más baja.",
       },
       {
         name: "Divisorias de fila",
         measure: "border-b border-neutral-default",
-        note: "Cada TableRow lleva su propio borde inferior; no depende de un contenedor con `divide-y`.",
+        note: "Cada TableRow lleva su propio borde inferior; no depende de un contenedor con `divide-y`. La última fila del cuerpo no lo dibuja, para no duplicar la línea contra el borde del contenedor — la de la cabecera sí, porque es la que la separa del cuerpo.",
       },
       {
-        name: "Cabecera y pie",
-        measure: "bg-neutral-subtle",
-        note: "Ambos se distinguen del cuerpo con el mismo tono de fondo, sin colores propios de la tabla.",
+        name: "Cabecera",
+        measure: "bg-neutral-subtlest · text-neutral-default · uppercase · font-bold",
+        note: "Fondo casi blanco, apenas diferenciado del cuerpo — no un gris sólido marcado. El texto en mayúsculas y negrita mide al menos 4.5:1 contra ese fondo (verificado en verify-tokens.ts).",
+      },
+      {
+        name: "Pie",
+        measure: "bg-neutral-subtlest",
+        note: "Comparte el mismo fondo casi blanco que la cabecera.",
+      },
+      {
+        name: "Cuerpo",
+        measure: "bg-neutral-default",
+        note: "Fondo blanco explícito en el contenedor de Table, distinguible del casi blanco de cabecera y pie.",
       },
       {
         name: "Ícono de orden",
@@ -102,7 +119,7 @@ export const tableContent: ComponentContent = {
       {
         name: "Contenedor",
         measure: "border-neutral-default + overflow-x-auto",
-        note: "Table envuelve el elemento nativo en un contenedor con scroll horizontal, para que una tabla ancha no rompa el layout de la página.",
+        note: "Table envuelve el elemento nativo en un contenedor con scroll horizontal, para que una tabla ancha no rompa el layout de la página. Con `flush` el contenedor conserva el scroll pero omite borde y esquinas, para cuando la tabla ya está dentro de una Card.",
       },
     ],
     renderState: (state) => {
@@ -112,17 +129,17 @@ export const tableContent: ComponentContent = {
             <TableHeader>
               <TableRow>
                 <TableHead>Capacidad</TableHead>
-                <TableHead className="text-right">FTE</TableHead>
+                <TableHead align="right">FTE</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell>Julián Pérez</TableCell>
-                <TableCell className="text-right tabular-nums">1.0</TableCell>
+                <TableCell align="right">1.0</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Laura Ruiz</TableCell>
-                <TableCell className="text-right tabular-nums text-neutral-subtle">—</TableCell>
+                <TableCell align="right" className="text-neutral-subtle">—</TableCell>
               </TableRow>
             </TableBody>
           </Table>
@@ -136,13 +153,13 @@ export const tableContent: ComponentContent = {
                 <TableHead sortDirection="asc" onSort={() => {}}>
                   Capacidad
                 </TableHead>
-                <TableHead className="text-right">FTE</TableHead>
+                <TableHead align="right">FTE</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell>Julián Pérez</TableCell>
-                <TableCell className="text-right tabular-nums">1.0</TableCell>
+                <TableCell align="right">1.0</TableCell>
               </TableRow>
             </TableBody>
           </Table>
@@ -175,13 +192,13 @@ export const tableContent: ComponentContent = {
           <TableHeader>
             <TableRow>
               <TableHead>Capacidad</TableHead>
-              <TableHead className="text-right">FTE</TableHead>
+              <TableHead align="right">FTE</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             <TableRow>
               <TableCell>Julián Pérez</TableCell>
-              <TableCell className="text-right tabular-nums">1.0</TableCell>
+              <TableCell align="right">1.0</TableCell>
             </TableRow>
           </TableBody>
         </Table>

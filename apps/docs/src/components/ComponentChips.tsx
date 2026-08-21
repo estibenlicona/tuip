@@ -22,7 +22,16 @@ function CommandChip({ command }: { command: string }) {
       <button
         type="button"
         onClick={copy}
-        className="border-l border-white/25 pl-2.5 text-neutral-inverse/70 hover:text-neutral-inverse"
+        // `currentColor` en vez de un token: esta superficie es siempre la
+        // opuesta al tema de la página (`bg-neutral-inverse`), así que un trazo
+        // que siga el tema (como `border-neutral-soft`) queda con la polaridad
+        // invertida. `currentColor` hereda el mismo color que ya usa el texto
+        // del botón, que sí se invierte junto con el fondo y por eso siempre
+        // contrasta. El modificador de opacidad (`/25`) no compila sobre ningún
+        // color de este preset — confirmado en el CSS generado, `.border-current`
+        // no tiene variante `/25` — así que la opacidad va como valor arbitrario
+        // vía `color-mix`, no como modificador.
+        className="border-l border-[color-mix(in_srgb,currentColor_25%,transparent)] pl-2.5 text-neutral-inverse/70 hover:text-neutral-inverse"
       >
         {copied ? "copiado ✓" : "copiar"}
       </button>

@@ -123,13 +123,23 @@ export function Sidebar({
 
   useAutoCollapse(!isControlled, () => setCollapsed(true));
 
-  const itemHeight = density === "compact" ? "h-8" : "h-9";
+  // La franja de colapso mide lo que medía antes: el alto de un ítem más los
+  // 20px que ponía el relleno de su contenedor. Ahora que el botón es la
+  // franja, ese alto va acá, de modo que mudar el relleno hacia adentro no
+  // corra nada de lo que está encima.
+  const collapseHeight = density === "compact" ? "h-[52px]" : "h-14";
 
   return (
     <nav
       aria-label={ariaLabel}
       className={cn(
-        "flex shrink-0 flex-col border-r border-neutral-default bg-neutral-subtlest pt-3.5",
+        // Misma superficie que la barra superior en su variante clara, a
+        // propósito: es lo que hace que el shell se lea como una sola pieza en
+        // vez de dos zonas con criterios distintos. No reemplazar por un blanco
+        // propio — la coincidencia tiene que ser el mismo token, o el próximo
+        // cambio la rompe sin que nadie lo note. El lienzo de la página queda
+        // en `subtlest`, y de esa diferencia sale el segundo plano.
+        "flex shrink-0 flex-col border-r-default border-neutral-default bg-neutral-default pt-3.5",
         // 248px/64px are the mockup's own fixed anatomy — no alias on the
         // spacing scale covers either, so both are arbitrary values rather
         // than a token substitution.
@@ -138,77 +148,47 @@ export function Sidebar({
       )}
     >
       <div className="flex flex-1 flex-col overflow-y-auto">
-        {groups.map((group, groupIndex) => {
-          const groupHeadingId = `sidebar-group-${groupIndex}`;
-          return (
-            <div key={groupIndex} className="mb-5">
-              <div
-                id={groupHeadingId}
-                className={cn("px-3 pb-2 text-label uppercase text-neutral-subtlest", collapsed && "sr-only")}
-              >
-                {group.label}
-              </div>
-              <ul aria-labelledby={groupHeadingId} className="flex flex-col gap-0.5 px-2.5">
-                {group.items.map((item) => {
-                  const active = item.id === activeId;
-                  const hasBadge = item.badge !== undefined && item.badge > 0;
-                  const accessibleLabel = hasBadge ? `${item.label}, ${item.badge} pendientes` : item.label;
-
-                  const link = (
-                    <a
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      aria-label={accessibleLabel}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        onNavigate(item.id, item.href);
-                      }}
-                      className={cn(
-                        "flex items-center gap-3 rounded-control border-l-2 px-2.5 text-body-sm outline-none",
-                        "focus-visible:ring-focus focus-visible:ring-border-brand-focus",
-                        itemHeight,
-                        active
-                          ? "border-l-brand-default bg-neutral-default font-semibold text-neutral-default hover:opacity-80"
-                          : "border-l-transparent text-neutral-subtle hover:bg-neutral-subtle-hover",
-                      )}
-                    >
-                      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center">
-                        {item.icon}
-                      </span>
-                      <span className={cn("truncate", collapsed && "sr-only")}>{item.label}</span>
-                      {hasBadge && (
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "ml-auto shrink-0 rounded-pill bg-brand-bold px-1.5 text-body-sm text-brand-on-bold",
-                            collapsed && "sr-only",
-                          )}
-                        >
-                          {formatBadge(item.badge as number)}
-                        </span>
-                      )}
-                    </a>
-                  );
-
-                  return <li key={item.id}>{collapsed ? <Tooltip content={item.label} side="right">{link}</Tooltip> : link}</li>;
-                })}
-              </ul>
-            </div>
-          );
-        })}
+        {groups.map((group, groupIndex) => (
+          <SidebarGroup
+            key={groupIndex}
+            groupIndex={groupIndex}
+            label={group.label}
+            items={group.items}
+            activeId={activeId}
+            collapsed={collapsed}
+            density={density}
+            onNavigate={onNavigate}
+          />
+        ))}
       </div>
 
-      {footer && <div className="border-t border-neutral-default px-2.5 py-2.5">{footer}</div>}
+      {footer && <div className="border-t-default border-neutral-default px-2.5 py-2.5">{footer}</div>}
 
       {collapsible && (
-        <div className="border-t border-neutral-default p-2.5">
+        // El separador delimita una franja de ancho completo, así que el botón
+        // *es* la franja: `w-full` y el relleno que antes tenía este contenedor
+        // mudado adentro, para que el alto no cambie pero toda la zona
+        // responda. Antes el botón era `flex` sin ancho propio y se encogía a
+        // su contenido, de modo que la mitad derecha de una zona que se ve
+        // como una sola no recibía ni clic ni hover.
+        <div className="border-t-default border-neutral-default">
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
-              "flex items-center gap-3 rounded-control px-2.5 text-body-sm text-neutral-subtle outline-none",
-              "hover:bg-neutral-subtle-hover focus-visible:ring-focus focus-visible:ring-border-brand-focus",
-              itemHeight,
+              // `px-6` (24px) de una sola vez, igual que el rótulo de grupo:
+              // al ocupar la franja entera no hay contenedor que aporte parte
+              // del inset, así que su distancia al borde es un número solo. Los
+              // ítems llegan a esos mismos 24px por composición —el `px-3` del
+              // `ul`, su borde de 2px y su `px-2.5`— porque ellos sí van
+              // embutidos y reservan el indicador de activo.
+              "flex w-full items-center gap-3 px-6 text-body-sm text-neutral-subtle outline-none",
+              collapseHeight,
+              // Sin `rounded-control`, a diferencia de los ítems: ellos flotan
+              // embutidos dentro de la columna, y esta franja llega a los dos
+              // bordes — redondearla la dejaría como un rectángulo mal
+              // encajado dentro del área que el separador delimita.
+              "hover:bg-neutral-subtle-hover focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
             )}
           >
             <Icon name="chevron-right" size={20} className={cn("shrink-0", !collapsed && "rotate-180")} />
@@ -221,3 +201,125 @@ export function Sidebar({
 }
 
 Sidebar.displayName = "Sidebar";
+
+export interface SidebarItemProps extends SidebarNavItem {
+  active?: boolean;
+  collapsed?: boolean;
+  density?: SidebarDensity;
+  onNavigate: (id: string, href: string) => void;
+}
+
+export function SidebarItem({
+  id,
+  label,
+  icon,
+  href,
+  badge,
+  active,
+  collapsed,
+  density = "comfortable",
+  onNavigate,
+}: SidebarItemProps) {
+  const itemHeight = density === "compact" ? "h-8" : "h-9";
+  const hasBadge = badge !== undefined && badge > 0;
+  const accessibleLabel = hasBadge ? `${label}, ${badge} pendientes` : label;
+
+  const link = (
+    <a
+      href={href}
+      aria-current={active ? "page" : undefined}
+      aria-label={accessibleLabel}
+      onClick={(event) => {
+        event.preventDefault();
+        onNavigate(id, href);
+      }}
+      className={cn(
+        "flex items-center gap-3 rounded-control border-l-bold px-2.5 text-body-sm outline-none",
+        "focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
+        itemHeight,
+        // El fondo del activo NO puede ser `default`: ese es el color de la
+        // propia barra, y un fondo que iguala a su superficie deja de ser una
+        // señal. `selected` es el paso que el sistema reserva para selección y
+        // fila activa, y acompaña al riel de marca en vez de competirle.
+        //
+        // Se distingue del hover de un inactivo por tono y no por claridad, que
+        // es lo que mantiene activo, hover y reposo como tres estados: entre
+        // `subtle-hover` y cualquier gris claro la diferencia sería de un paso.
+        active
+          ? "border-l-brand-default bg-neutral-selected font-semibold text-neutral-default hover:opacity-80"
+          : "border-l-transparent text-neutral-subtle hover:bg-neutral-subtle-hover",
+      )}
+    >
+      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center">
+        {icon}
+      </span>
+      <span className={cn("truncate", collapsed && "sr-only")}>{label}</span>
+      {hasBadge && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "ml-auto shrink-0 rounded-pill bg-brand-bold px-1.5 text-body-sm text-brand-on-bold",
+            collapsed && "sr-only",
+          )}
+        >
+          {formatBadge(badge as number)}
+        </span>
+      )}
+    </a>
+  );
+
+  return collapsed ? (
+    <Tooltip content={label} side="right">
+      {link}
+    </Tooltip>
+  ) : (
+    link
+  );
+}
+
+SidebarItem.displayName = "SidebarItem";
+
+export interface SidebarGroupProps extends SidebarNavGroup {
+  activeId: string;
+  collapsed?: boolean;
+  density?: SidebarDensity;
+  onNavigate: (id: string, href: string) => void;
+  /** Stable across the sidebar's own groups array — used for the group heading's `id`. */
+  groupIndex: number;
+}
+
+export function SidebarGroup({ label, items, activeId, collapsed, density, onNavigate, groupIndex }: SidebarGroupProps) {
+  const groupHeadingId = `sidebar-group-${groupIndex}`;
+  return (
+    <div className="mb-5">
+      {/* `px-6` (24px) de una sola vez, contra el `px-3` del `ul` de abajo: el
+          rótulo no es interactivo, así que no tiene rectángulo de hover que
+          embutir ni indicador de activo que reservar. Los ítems llegan a esos
+          mismos 24px sumando el relleno del `ul`, su borde de 2px y el suyo
+          propio; acá esa distancia es un único número. La diferencia entre los
+          dos valores es esa, no un descuido. */}
+      <div
+        id={groupHeadingId}
+        className={cn("px-6 pb-2 text-label uppercase text-neutral-subtlest", collapsed && "sr-only")}
+      >
+        {label}
+      </div>
+      <ul aria-labelledby={groupHeadingId} className="flex flex-col gap-0.5 px-3">
+        {items.map((item) => (
+          <li key={item.id}>
+            <SidebarItem
+              {...item}
+              active={item.id === activeId}
+              collapsed={collapsed}
+              density={density}
+              onNavigate={onNavigate}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+SidebarGroup.displayName = "SidebarGroup";
+

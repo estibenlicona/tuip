@@ -17,31 +17,53 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
 }
 
+/**
+ * Every variant carries a border, but only `secondary` shows one.
+ *
+ * A 1px border adds 2px to the box, so bordering one variant and not the others
+ * would leave `secondary` sitting 2px taller than the `primary` beside it. The
+ * rest take a transparent border instead: the background paints under it
+ * (`background-clip` is `border-box`), so they look untouched while occupying
+ * the same box. Adding a variant without one reintroduces that 2px jump, and it
+ * is hard to trace back.
+ *
+ * `secondary` uses `border-neutral-soft`, the translucent stroke: it hints at
+ * the edge without the weight of an opaque one. It is deliberately below the
+ * 3:1 a boundary needs — see the token, which says so.
+ *
+ *
+ * Each variant takes its focus halo from its own base colour, so a focused
+ * control reads as itself lit up rather than as a foreign ring dropped on top.
+ *
+ * `subtle` and `link` stay unbounded on purpose. Their whole point is not to
+ * read as a box: `subtle` is the low-emphasis action and `link` is meant to
+ * look like linked text. Giving them an outline makes all three the same thing.
+ */
 const variantClasses: Record<ButtonVariant, string> = {
   primary: cn(
-    "bg-brand-bold text-brand-on-bold",
+    "border-default border-transparent bg-brand-bold text-brand-on-bold",
     "hover:bg-brand-bold-hover active:bg-brand-bold-pressed",
-    "focus-visible:ring-border-brand-focus",
+    "focus-visible:ring-brand-focus-ring",
   ),
   secondary: cn(
-    "bg-neutral-subtle text-neutral-default",
+    "border-default border-neutral-soft bg-neutral-subtle text-neutral-default",
     "hover:bg-neutral-subtle-hover active:bg-neutral-subtle-pressed",
-    "focus-visible:ring-border-neutral-focus",
+    "focus-visible:ring-neutral-focus-ring",
   ),
   subtle: cn(
-    "bg-transparent text-neutral-default",
+    "border-default border-transparent bg-transparent text-neutral-default",
     "hover:bg-neutral-subtle-hover active:bg-neutral-subtle-pressed",
-    "focus-visible:ring-border-neutral-focus",
+    "focus-visible:ring-neutral-focus-ring",
   ),
   danger: cn(
-    "bg-danger-bold text-danger-on-bold",
+    "border-default border-transparent bg-danger-bold text-danger-on-bold",
     "hover:bg-danger-bold-hover active:bg-danger-bold-pressed",
-    "focus-visible:ring-border-danger-default",
+    "focus-visible:ring-danger-focus-ring",
   ),
   link: cn(
-    "bg-transparent text-brand-default underline underline-offset-2",
+    "border-default border-transparent bg-transparent text-brand-default underline underline-offset-2",
     "hover:bg-neutral-subtle-hover",
-    "focus-visible:ring-border-brand-focus",
+    "focus-visible:ring-brand-focus-ring",
   ),
 };
 
@@ -55,7 +77,7 @@ function Spinner() {
   return (
     <span
       aria-hidden="true"
-      className="h-3.5 w-3.5 shrink-0 animate-spin rounded-pill border-2 border-current border-r-transparent"
+      className="h-3.5 w-3.5 shrink-0 animate-spin rounded-pill border-bold border-current border-r-transparent"
     />
   );
 }

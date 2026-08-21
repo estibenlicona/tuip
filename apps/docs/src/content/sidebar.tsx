@@ -60,9 +60,19 @@ export const sidebarContent: ComponentContent = {
         note: "Medidas fijas del propio mockup — no hay alias de espaciado que las cubra, así que van como valores arbitrarios documentados en el componente.",
       },
       {
+        name: "Superficie de la barra",
+        measure: "bg-neutral-default",
+        note: "El mismo token que la barra superior en su variante clara, para que el shell se lea como una sola pieza. El lienzo de la página queda en `subtlest`, un paso por debajo, y de esa diferencia sale la separación entre navegación y contenido.",
+      },
+      {
         name: "Riel del ítem activo",
         measure: "border-l-2 border-l-brand-default",
         note: "Reservado en todos los ítems (transparente cuando inactivo) para que activarse no desplace el contenido — el mismo hex que pide el mockup, Red 500.",
+      },
+      {
+        name: "Fondo del ítem activo",
+        measure: "bg-neutral-selected",
+        note: "El paso que el sistema reserva para selección y fila activa. No puede ser el color de la barra: un fondo que iguala a su superficie deja de ser señal, y el ítem activo necesita tres. Se separa del hover de un inactivo por tono, no por claridad.",
       },
       {
         name: "Contador",
@@ -73,6 +83,16 @@ export const sidebarContent: ComponentContent = {
         name: "Ícono",
         measure: "caja de 20×20px",
         note: "Sidebar no impone qué ícono usar — cada consumidor pasa el suyo propio como ReactNode.",
+      },
+      {
+        name: "Inset del contenido",
+        measure: "24px, igual que la marca de Navbar",
+        note: "Una sola vertical para los ítems, los rótulos de grupo y el control de colapso. Los ítems llegan ahí por composición (relleno del `ul` + riel de 2px + relleno propio) porque van embutidos; los otros dos ocupan el ancho completo, así que su inset es un único valor.",
+      },
+      {
+        name: "Franja de colapso",
+        measure: "ancho completo, sin redondeo",
+        note: "El botón es la franja que delimita su separador, así que el clic y el hover responden de borde a borde. No se redondea, a diferencia de los ítems: ellos flotan embutidos en la columna y esta llega a los dos bordes.",
       },
     ],
     renderState: (state) => (

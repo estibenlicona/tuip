@@ -58,10 +58,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute inset-0 rounded-control border border-neutral-bold bg-neutral-default",
+              "pointer-events-none absolute inset-0 rounded-control border-default border-neutral-bold bg-neutral-default",
               "peer-checked:border-brand-default peer-checked:bg-brand-bold",
               "peer-indeterminate:border-brand-default peer-indeterminate:bg-brand-bold",
-              "peer-focus-visible:ring-focus peer-focus-visible:ring-brand-focus",
+              "peer-focus-visible:ring-focus peer-focus-visible:ring-neutral-focus-ring",
               "peer-disabled:border-neutral-disabled peer-disabled:bg-neutral-disabled",
               className,
             )}

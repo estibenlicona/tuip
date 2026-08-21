@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { forwardRef, useMemo, useState, type ButtonHTMLAttributes } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "cmdk";
 import { cn } from "@/lib/cn";
@@ -129,8 +129,6 @@ export function Combobox(props: ComboboxProps) {
     commit(values.filter((value) => value !== optionValue));
   }
 
-  const showPlaceholder = selectedOptions.length === 0;
-
   return (
     <div className="flex flex-col gap-1">
       {label && (
@@ -140,62 +138,25 @@ export function Combobox(props: ComboboxProps) {
       )}
       <Popover.Root open={open} onOpenChange={setOpen}>
         <Popover.Trigger asChild disabled={disabled}>
-          <button
-            type="button"
+          <ComboboxTrigger
             id={fieldId}
-            aria-invalid={Boolean(error)}
+            disabled={disabled}
+            error={error}
             aria-describedby={errorId}
-            className={cn(
-              "flex w-full flex-wrap items-center gap-1.5 rounded-control border border-neutral-default bg-neutral-default text-left text-neutral-default",
-              SIZE_TRIGGER[size],
-              "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
-              "disabled:cursor-not-allowed disabled:bg-neutral-disabled disabled:text-neutral-disabled",
-              error && "border-danger-default focus-visible:ring-border-danger-default",
-              className,
-            )}
-          >
-            {props.multiple && selectedOptions.length > 0 ? (
-              selectedOptions.map((option) => (
-                <span
-                  key={option.value}
-                  className="inline-flex items-center gap-1 rounded-control bg-neutral-selected px-1.5 py-0.5 text-body-sm text-neutral-default"
-                >
-                  {option.label}
-                  <span
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Quitar ${option.label}`}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      removeChip(option.value);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        removeChip(option.value);
-                      }
-                    }}
-                    className="cursor-pointer text-neutral-subtle hover:text-neutral-default"
-                  >
-                    <Icon name="close" size={16} />
-                  </span>
-                </span>
-              ))
-            ) : (
-              <span className={cn("truncate", showPlaceholder && "text-neutral-subtle")}>
-                {showPlaceholder ? placeholder : selectedOptions[0]?.label}
-              </span>
-            )}
-            <Icon name="chevron-down" size={16} className="ml-auto shrink-0 text-neutral-subtle" />
-          </button>
+            size={size}
+            className={className}
+            multiple={props.multiple}
+            selectedOptions={selectedOptions}
+            placeholder={placeholder}
+            onRemove={removeChip}
+          />
         </Popover.Trigger>
 
         <Popover.Portal>
           <Popover.Content
             align="start"
             sideOffset={4}
-            className="z-menu w-[--radix-popover-trigger-width] overflow-hidden rounded-control border border-neutral-default bg-neutral-default shadow-md"
+            className="z-menu w-[--radix-popover-trigger-width] overflow-hidden rounded-control border-default border-neutral-default bg-neutral-default shadow-md"
           >
             <Command shouldFilter={!loading} className="flex flex-col">
               <CommandInput
@@ -210,7 +171,7 @@ export function Combobox(props: ComboboxProps) {
                     removeChip(values[values.length - 1]);
                   }
                 }}
-                className="border-b border-neutral-default px-3 py-2 text-body-sm text-neutral-default outline-none placeholder:text-neutral-subtle"
+                className="border-b-default border-neutral-default px-3 py-2 text-body-sm text-neutral-default outline-none placeholder:text-neutral-subtle"
               />
               <CommandList className="max-h-64 overflow-y-auto p-1">
                 {loading ? (
@@ -225,20 +186,13 @@ export function Combobox(props: ComboboxProps) {
                     </CommandEmpty>
                     <CommandGroup>
                       {options.map((option) => (
-                        <CommandItem
+                        <ComboboxItem
                           key={option.value}
-                          value={option.label}
+                          label={option.label}
                           disabled={option.disabled}
+                          selected={values.includes(option.value)}
                           onSelect={() => selectOption(option.value)}
-                          className={cn(
-                            "flex cursor-pointer items-center justify-between rounded-control px-3 py-2 text-body-sm text-neutral-default",
-                            "data-[selected=true]:bg-neutral-selected",
-                            "data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-neutral-disabled",
-                          )}
-                        >
-                          {option.label}
-                          {values.includes(option.value) && <Icon name="check" size={16} />}
-                        </CommandItem>
+                        />
                       ))}
                     </CommandGroup>
                   </>
@@ -256,3 +210,119 @@ export function Combobox(props: ComboboxProps) {
     </div>
   );
 }
+
+Combobox.displayName = "Combobox";
+
+export interface ComboboxTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  error?: string;
+  size?: ComboboxSize;
+  multiple?: boolean;
+  selectedOptions: ComboboxOption[];
+  placeholder: string;
+  onRemove: (value: string) => void;
+}
+
+export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>(
+  (
+    {
+      error,
+      "aria-describedby": ariaDescribedBy,
+      size = "medium",
+      className,
+      multiple,
+      selectedOptions,
+      placeholder,
+      onRemove,
+      type: _type,
+      ...rest
+    },
+    ref,
+  ) => {
+    const showPlaceholder = selectedOptions.length === 0;
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-invalid={Boolean(error)}
+        aria-describedby={ariaDescribedBy}
+        className={cn(
+          "flex w-full flex-wrap items-center gap-1.5 rounded-control border-default bg-neutral-default text-left text-neutral-default",
+          SIZE_TRIGGER[size],
+          "focus-visible:outline-none focus-visible:ring-focus",
+          "disabled:cursor-not-allowed disabled:bg-neutral-disabled disabled:text-neutral-disabled",
+          // Excluyentes, no acumulativas: `cn` sólo concatena, así que dos clases
+          // que fijan el mismo color conviven y gana la que la hoja emita después.
+          !error && "border-neutral-default focus-visible:ring-neutral-focus-ring",
+          error && "border-danger-default focus-visible:ring-danger-focus-ring",
+          className,
+        )}
+        {...rest}
+      >
+        {multiple && selectedOptions.length > 0 ? (
+          selectedOptions.map((option) => (
+            <span
+              key={option.value}
+              className="inline-flex items-center gap-1 rounded-control bg-neutral-selected px-1.5 py-0.5 text-body-sm text-neutral-default"
+            >
+              {option.label}
+              <span
+                role="button"
+                tabIndex={0}
+                aria-label={`Quitar ${option.label}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onRemove(option.value);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    onRemove(option.value);
+                  }
+                }}
+                className="cursor-pointer text-neutral-subtle hover:text-neutral-default"
+              >
+                <Icon name="close" size={16} />
+              </span>
+            </span>
+          ))
+        ) : (
+          <span className={cn("truncate", showPlaceholder && "text-neutral-subtle")}>
+            {showPlaceholder ? placeholder : selectedOptions[0]?.label}
+          </span>
+        )}
+        <Icon name="chevron-down" size={16} className="ml-auto shrink-0 text-neutral-subtle" />
+      </button>
+    );
+  },
+);
+
+ComboboxTrigger.displayName = "ComboboxTrigger";
+
+export interface ComboboxItemProps {
+  label: string;
+  disabled?: boolean;
+  selected?: boolean;
+  onSelect: () => void;
+}
+
+export function ComboboxItem({ label, disabled, selected, onSelect }: ComboboxItemProps) {
+  return (
+    <CommandItem
+      value={label}
+      disabled={disabled}
+      onSelect={onSelect}
+      className={cn(
+        "flex cursor-pointer items-center justify-between rounded-control px-3 py-2 text-body-sm text-neutral-default",
+        "data-[selected=true]:bg-neutral-selected",
+        "data-[disabled=true]:cursor-not-allowed data-[disabled=true]:text-neutral-disabled",
+      )}
+    >
+      {label}
+      {selected && <Icon name="check" size={16} />}
+    </CommandItem>
+  );
+}
+
+ComboboxItem.displayName = "ComboboxItem";

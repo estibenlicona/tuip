@@ -15,6 +15,23 @@ import { primitives } from "./primitives";
 
 const p = primitives;
 
+/**
+ * A primitive at partial opacity, so a translucent token stays a lookup into
+ * the palette instead of becoming a standalone hex.
+ *
+ * Translucency earns its place where a value has to work over more than one
+ * surface: it composites onto whatever sits behind it, so one value covers both
+ * themes rather than two that have to be kept in step. An opaque grey picked
+ * for a light canvas disappears on a dark one.
+ */
+function alpha(hex: string, amount: number): string {
+  const channel = Math.round(amount * 255)
+    .toString(16)
+    .padStart(2, "0")
+    .toUpperCase();
+  return `${hex}${channel}`;
+}
+
 export interface NeutralBackground {
   default: string;
   subtlest: string;
@@ -29,6 +46,12 @@ export interface NeutralBackground {
   disabled: string;
   inverse: string;
   selected: string;
+  /**
+   * The page canvas and the breadcrumb bar specifically — a dedicated tone
+   * one notch cooler than `subtlest`, not a general-purpose surface. Reach
+   * for `subtlest` for everything else that wants "the almost-white step."
+   */
+  canvas: string;
 }
 
 export interface BrandBackground {
@@ -73,18 +96,36 @@ export interface StatusText {
 
 export interface NeutralBorder {
   default: string;
+  /**
+   * The softest stroke in the set: translucent, for hinting at the edge of a
+   * control or a container rather than declaring it.
+   *
+   * NOT suitable as an accessible component boundary — it composites to roughly
+   * 1.2:1, well under the 3:1 a boundary needs. Reach for `bold` when the edge
+   * has to be perceivable, and for this one when it only has to be present.
+   */
+  soft: string;
   bold: string;
   disabled: string;
   focus: string;
+  /** Translucent halo for a focused control whose base colour is neutral. */
+  focusRing: string;
 }
 
 export interface BrandBorder {
   default: string;
   focus: string;
+  /** Translucent halo for a focused control whose base colour is the brand. */
+  focusRing: string;
 }
 
 export interface StatusBorder {
   default: string;
+}
+
+/** Status role that also backs interactive controls, so it carries a focus halo. */
+export interface InteractiveStatusBorder extends StatusBorder {
+  focusRing: string;
 }
 
 export interface NeutralIcon {
@@ -126,7 +167,7 @@ export interface SemanticColorPalette {
   border: {
     neutral: NeutralBorder;
     brand: BrandBorder;
-    danger: StatusBorder;
+    danger: InteractiveStatusBorder;
     warning: StatusBorder;
     success: StatusBorder;
     info: StatusBorder;
@@ -161,7 +202,10 @@ function statusLight(role: StatusRole) {
   return {
     background: { subtle: p[role][100], bold: p[role][600] } satisfies StatusBackground,
     text: { default: p[role][800], bold: p[role][800], onBold: onBold(role) } satisfies StatusText,
-    border: { default: p[role][600] } satisfies StatusBorder,
+    border: {
+      default: p[role][600],
+      ...(role === "danger" ? { focusRing: alpha(p[role][600], 0.3) } : {}),
+    } as StatusBorder,
     icon: { default: p[role][600] } satisfies StatusIcon,
   };
 }
@@ -177,7 +221,10 @@ function statusDark(role: StatusRole) {
   return {
     background: { subtle: p[role][900], bold: p[role][600] } satisfies StatusBackground,
     text: { default: p[role][400], bold: p[role][400], onBold: onBold(role) } satisfies StatusText,
-    border: { default: p[role][400] } satisfies StatusBorder,
+    border: {
+      default: p[role][400],
+      ...(role === "danger" ? { focusRing: alpha(p[role][400], 0.35) } : {}),
+    } as StatusBorder,
     icon: { default: p[role][400] } satisfies StatusIcon,
   };
 }
@@ -225,7 +272,7 @@ function assemble(
     border: {
       neutral: rest.border.neutral,
       brand: rest.border.brand,
-      danger: danger.border,
+      danger: danger.border as InteractiveStatusBorder,
       warning: warning.border,
       success: success.border,
       info: info.border,
@@ -246,7 +293,8 @@ function assemble(
 export const semanticColorsLight: SemanticColorPalette = assemble(statusLight, {
   background: {
     neutral: {
-      // The card surface. The page canvas is `subtlest`, one step down.
+      // The card surface. The page canvas is `subtlest`, one step down —
+      // except the page body and breadcrumb bar, which want `canvas` instead.
       default: p.neutral[0],
       subtlest: p.neutral[25],
       subtle: p.neutral[50],
@@ -260,6 +308,7 @@ export const semanticColorsLight: SemanticColorPalette = assemble(statusLight, {
       inverse: p.neutral[900],
       // Selection and active row come from the lightest brand steps.
       selected: p.brand[50],
+      canvas: p.neutralCanvas,
     },
     brand: {
       default: p.brand[50],
@@ -298,13 +347,18 @@ export const semanticColorsLight: SemanticColorPalette = assemble(statusLight, {
   border: {
     neutral: {
       default: p.neutral[200],
+      // El trazo que pidió el diseño: gris de paleta al 18%. Compuesto sobre
+      // blanco da #E6E6E8 — a 1.02:1 del #8080802E propuesto, o sea el mismo
+      // a ojo, pero derivado de la paleta y con su matiz frío.
+      soft: alpha(p.neutral[500], 0.18),
       // A bold border is a UI boundary, so it has to clear 3:1 against the
       // surface behind it — which the lighter steps do not.
       bold: p.neutral[500],
       disabled: p.neutral[100],
       focus: p.brand[500],
+      focusRing: alpha(p.neutral[500], 0.3),
     },
-    brand: { default: p.brand[500], focus: p.brand[500] },
+    brand: { default: p.brand[500], focus: p.brand[500], focusRing: alpha(p.brand[500], 0.3) },
   },
   icon: {
     neutral: {
@@ -335,6 +389,9 @@ export const semanticColorsDark: SemanticColorPalette = assemble(statusDark, {
       disabled: p.neutral[800],
       inverse: p.neutral[0],
       selected: p.brand[900],
+      // No dark-theme spec exists yet for this tone — falls back to the same
+      // step `subtlest` already uses in dark, so dark mode is unchanged.
+      canvas: p.neutral[1000],
     },
     brand: {
       default: p.brand[900],
@@ -361,12 +418,17 @@ export const semanticColorsDark: SemanticColorPalette = assemble(statusDark, {
   border: {
     neutral: {
       default: p.neutral[700],
+      // Mismo valor conceptual que en claro: al ser translúcido se compone
+      // sobre la superficie que tenga debajo, así que un solo tono sirve para
+      // los dos modos. En oscuro se aclara para que siga presente.
+      soft: alpha(p.neutral[0], 0.14),
       // Same 3:1 floor as in light, reached from the other direction.
       bold: p.neutral[400],
       disabled: p.neutral[800],
       focus: p.brand[400],
+      focusRing: alpha(p.neutral[400], 0.35),
     },
-    brand: { default: p.brand[400], focus: p.brand[400] },
+    brand: { default: p.brand[400], focus: p.brand[400], focusRing: alpha(p.brand[400], 0.35) },
   },
   icon: {
     neutral: {

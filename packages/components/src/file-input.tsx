@@ -105,8 +105,8 @@ export function FileInput({
         onDragLeave={() => setDragActive(false)}
         onDrop={handleDrop}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-control border border-dashed px-4 py-6 text-center",
-          "peer-focus-visible:outline-none peer-focus-visible:ring-focus peer-focus-visible:ring-border-brand-focus",
+          "flex cursor-pointer flex-col items-center gap-2 rounded-control border-default border-dashed px-4 py-6 text-center",
+          "peer-focus-visible:outline-none peer-focus-visible:ring-focus peer-focus-visible:ring-neutral-focus-ring",
           // Border color classes are mutually exclusive, never layered: two
           // classes setting the same CSS property at equal specificity race
           // on Tailwind's generated rule order, not on which was applied

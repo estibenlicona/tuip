@@ -1,5 +1,8 @@
 import {
+  accentColor,
+  accentColorNames,
   borderWidth,
+  contrastRatio,
   breakpointBehaviour,
   color,
   controlHeight,
@@ -98,6 +101,7 @@ const TEXT_STYLE_USE: Record<string, string> = {
   body: "Párrafos, celdas de tabla y valores de formulario",
   bodySm: "Texto de ayuda, metadatos, contenido de tablas compactas",
   label: "Etiqueta de columna y rótulos en versalitas",
+  metric: "La cifra que encabeza un indicador: el valor de una tarjeta de resumen",
 };
 
 /** What relationship each alias expresses. Keyed by the alias's own name. */
@@ -144,7 +148,7 @@ export const tipografiaPage: DocPage = {
       blocks: [
         {
           kind: "prose",
-          text: "Siete estilos, ni uno más. Cada uno trae su tamaño, su interlineado y su peso juntos, de modo que no se puedan combinar en una pareja que la escala nunca definió. Si hace falta un octavo, casi siempre es un problema de jerarquía en la pantalla y no una carencia de la escala.",
+          text: "Siete estilos, ni uno más. Cada uno trae su tamaño, su interlineado y su peso juntos, de modo que no se puedan combinar en una pareja que la escala nunca definió. Si hace falta un octavo, casi siempre es un problema de jerarquía en la pantalla y no una carencia de la escala. Los estilos se nombran por su rol, no por su tamaño: seis cubren la jerarquía de título a etiqueta, y `metric` queda aparte porque una cifra que encabeza un indicador no compite con esa jerarquía sino que vive en otro eje.",
         },
         {
           kind: "custom",
@@ -229,7 +233,7 @@ export const tipografiaPage: DocPage = {
       blocks: [
         {
           kind: "prose",
-          text: "Tres pesos, sin intermedios. El peso distingue jerarquía dentro de un mismo tamaño; cuando hace falta más distinción que eso, lo que corresponde es cambiar de paso en la escala, no engordar el texto.",
+          text: "Cuatro pesos, sin intermedios, y cada uno con su rol: cuerpo, énfasis de interfaz, títulos y la cifra que encabeza un indicador. El peso distingue jerarquía dentro de un mismo tamaño; cuando hace falta más distinción que eso, lo que corresponde es cambiar de paso en la escala, no engordar el texto. `bold` es el único que pertenece a un solo estilo —`metric`—, y ahí está su límite: un peso sin rol asignado es lo que abre la puerta a parejas que la escala nunca definió.",
         },
         {
           kind: "custom",
@@ -301,7 +305,7 @@ export const colorPage: DocPage = {
 
 propiedad   bg · text · border · icon
 rol         neutral · brand · danger · warning · success · info · discovery
-énfasis     subtle · default · bold
+énfasis     subtle · soft · default · bold
 estado      hover · pressed · disabled · selected`,
         },
       ],
@@ -395,6 +399,10 @@ estado      hover · pressed · disabled · selected`,
       id: "borde",
       label: "Borde",
       blocks: [
+        {
+          kind: "prose",
+          text: "Los trazos neutros no son intensidades a elegir por gusto: cada uno responde a una pregunta distinta. `soft` es translúcido y sólo insinúa un límite — se compone sobre la superficie que tenga debajo, así que sirve igual en claro y en oscuro, pero NO alcanza el mínimo de contraste para delimitar un componente de forma accesible: no lo elijas para eso. `default` divide por dentro de una superficie ya delimitada. `bold` es el trazo que sí clara ese mínimo, para cuando el límite tiene que percibirse y no sólo estar.",
+        },
         { kind: "custom", render: () => <SwatchGrid property="border" colors={color.light.border} /> },
       ],
     },
@@ -403,6 +411,75 @@ estado      hover · pressed · disabled · selected`,
       label: "Ícono",
       blocks: [
         { kind: "custom", render: () => <SwatchGrid property="icon" colors={color.light.icon} /> },
+      ],
+    },
+    {
+      id: "acento",
+      label: "Paleta de acento",
+      blocks: [
+        {
+          kind: "callout",
+          tone: "warning",
+          title: "La paleta de acento no comunica estado",
+          text: "No reemplaza a success, warning, danger ni info, y un matiz de acento no dice que algo esté sano, en riesgo o roto. Sirve para otra cosa: distinguir los pasos de una escala ordinal —el nivel de dominio de alguien, la criticidad de un sistema— donde lo que hay que leer es cuánto, no qué. Donde el color sí signifique estado, lo que corresponde son los roles semánticos de arriba.",
+        },
+        {
+          kind: "prose",
+          text: "Vive bajo su propio prefijo —--color-accent-<matiz>-fill— justamente para que no se la pueda confundir con una familia semántica. Los cuatro matices se eligieron como una sola progresión, no como cuatro familias sueltas: comparten tratamiento para que la distancia entre el primero y el segundo se lea igual que la del tercero al cuarto. Por eso slate no es un alias de neutral ni blue uno de info, aunque se les parezcan — prestarlos ataría la paridad de esta escala a decisiones que se toman por otros motivos.",
+        },
+        {
+          kind: "prose",
+          text: "Un solo paso por matiz, y sólo tiñe elementos gráficos. La definición documenta tres —tinta para texto, relleno para gráficos, superficie para fondos— y acá entra uno, porque uno es el que algo usa: la pieza que consume esta escala no tiene fondo teñido ni texto teñido. Un token entra cuando algo lo ejercita, no para completar una tabla. Donde el color va sobre texto, lo que corresponde es la capa semántica.",
+        },
+        {
+          kind: "custom",
+          render: () => (
+            <div className="flex flex-col gap-3">
+              {accentColorNames.map((name) => (
+                <div key={name} className="flex items-center gap-3">
+                  <span
+                    className="inline-block h-8 w-8 shrink-0 rounded-control border-default border-neutral-default"
+                    style={{ backgroundColor: accentColor[name].fill }}
+                  />
+                  <code className="font-mono text-label text-neutral-subtle">
+                    accent.{name}.fill · {accentColor[name].fill}
+                  </code>
+                </div>
+              ))}
+            </div>
+          ),
+        },
+        {
+          kind: "prose",
+          text: "Un matiz de acento no trae superficie propia: tiñe segmentos que se apoyan en lo que sea que haya debajo. Por eso no se lo mide contra una superficie elegida como representativa, sino contra todas las que el sistema puede poner debajo — un matiz que sólo pasara sobre el fondo más favorable no estaría verificado. El piso es 3:1, el de un componente de interfaz. La tabla se calcula desde los propios tokens, y la verificación automática falla el build si alguno cae por debajo.",
+        },
+        {
+          kind: "table",
+          columns: [
+            { key: "token", header: "Matiz", mono: true, width: 1.1 },
+            { key: "value", header: "Valor", mono: true, width: 0.8 },
+            { key: "row", header: "Fila", mono: true, width: 0.7 },
+            { key: "canvas", header: "Lienzo", mono: true, width: 0.7 },
+            { key: "selected", header: "Fila sel.", mono: true, width: 0.7 },
+            { key: "dark", header: "Fila oscura", mono: true, width: 0.8 },
+          ],
+          rows: accentColorNames.map((name) => {
+            const { fill } = accentColor[name];
+            const ratio = (bg: string) => `${contrastRatio(fill, bg).toFixed(2)}:1`;
+            return {
+              token: `accent.${name}`,
+              value: fill,
+              row: ratio(color.light.background.neutral.default),
+              canvas: ratio(color.light.background.neutral.subtlest),
+              selected: ratio(color.light.background.neutral.selected),
+              dark: ratio(color.dark.background.neutral.default),
+            };
+          }),
+        },
+        {
+          kind: "prose",
+          text: "Los mismos valores sirven en los dos temas. No hay una asignación por tema como en la capa semántica ni una derivación como en identidad: hay un valor por matiz, y alcanza porque supera el mínimo contra las cuatro superficies. El más ajustado es slate sobre la fila seleccionada, con 0.08 de margen — esa combinación se mide explícitamente, así que un cambio futuro falla el build en vez de degradarse en silencio.",
+        },
       ],
     },
     {

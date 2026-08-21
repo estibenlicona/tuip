@@ -4,7 +4,7 @@ import type { ComponentContent } from "./types";
 export const chipContent: ComponentContent = {
   usage: {
     whenToUse: [
-      "Para representar un filtro activo que el usuario puede quitar de uno en uno, típicamente en un TableToolbar.",
+      "Para representar un filtro activo que el usuario puede quitar de uno en uno, típicamente en la barra de controles sobre una Table.",
       "Cuando el valor mostrado es una elección reversible del usuario, no un estado del sistema.",
     ],
     whenNotToUse: [

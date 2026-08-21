@@ -51,9 +51,14 @@ export const cardContent: ComponentContent = {
         note: "Idéntico en header, body y footer, lo que alinea su contenido en una misma columna.",
       },
       {
+        name: "Contorno",
+        measure: "border-neutral-default",
+        note: "El trazo neutro estándar, el mismo que usan los demás contenedores con borde del catálogo. Delimita la tarjeta; elevarla es trabajo de la sombra, y son cosas distintas.",
+      },
+      {
         name: "Divisorias",
-        measure: "border-b · border-t",
-        note: "El header las lleva abajo y el footer arriba; el cuerpo no lleva ninguna.",
+        measure: "border-b · border-t, en border-neutral-default",
+        note: "El header las lleva abajo y el footer arriba; el cuerpo no lleva ninguna. El mismo trazo que el contorno, para que la tarjeta se lea como una sola pieza y no como una grilla de líneas de distinto peso.",
       },
       {
         name: "Radio",
@@ -62,8 +67,8 @@ export const cardContent: ComponentContent = {
       },
       {
         name: "Superficie",
-        measure: "bg-neutral-subtle + shadow-sm",
-        note: "Se levanta apenas del fondo de la página; la sombra delimita, no decora.",
+        measure: "bg-neutral-default + shadow-sm",
+        note: "Un paso más clara que el lienzo, que es `subtlest`. La sombra se proyecta desde arriba —más presente abajo que a los costados— así que eleva; delimitar lo hace el contorno.",
       },
     ],
     renderState: (state) => (

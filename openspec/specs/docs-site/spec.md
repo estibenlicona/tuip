@@ -3,7 +3,6 @@
 Provee un sitio web navegable (React + Vite) donde el equipo de Tuya CA puede explorar cada componente de Tuya UI —sus ejemplos, su API, sus guías de uso y su comportamiento de accesibilidad—, ver y copiar su código fuente, y consultar los design tokens de marca disponibles.
 
 ## Requirements
-
 ### Requirement: Búsqueda de componentes
 El sitio SHALL ofrecer una búsqueda presentada como un campo siempre visible en el header, que indica su atajo de teclado, y que también se abre mediante ese atajo. La búsqueda SHALL filtrar componentes y secciones del sitio por nombre y descripción, y permitir navegar directamente al resultado elegido.
 
@@ -230,6 +229,8 @@ La página de espaciado y layout SHALL documentar además la estructura de pági
 
 La página de color SHALL distinguir la paleta de marca de las paletas semánticas, y SHALL documentar el modo oscuro como conjunto propio de valores.
 
+La página de color SHALL documentar además los vocabularios de color que no son semánticos, presentándolos como categoría aparte y no como una familia más de la escala semántica. Para la paleta de acento, SHALL mostrar sus cuatro matices con el nombre del token de cada uno y su contraste medido contra las superficies del sistema sobre las que puede quedar apoyado, expresado como razón concreta. La página SHALL afirmar de forma explícita que un matiz de acento no comunica estado y no reemplaza a los roles `success`, `warning`, `danger` ni `info`, en vez de dejar esa distinción implícita en la separación visual de las tablas.
+
 #### Scenario: Consultar la escala tipográfica
 - **WHEN** un usuario abre la página de tipografía
 - **THEN** ve las familias tipográficas del sistema y la escala completa, con el tamaño, el interlineado, el peso y el uso previsto de cada paso
@@ -257,6 +258,14 @@ La página de color SHALL distinguir la paleta de marca de las paletas semántic
 #### Scenario: Consultar el modo oscuro
 - **WHEN** un usuario abre la página de color y tokens
 - **THEN** ve los valores del modo oscuro y la explicación de por qué no son la inversión de los del modo claro
+
+#### Scenario: Consultar la paleta de acento
+- **WHEN** un usuario abre la página de color y tokens
+- **THEN** ve los cuatro matices de acento con el nombre de su token y el contraste medido de cada uno contra las superficies donde puede usarse
+
+#### Scenario: El acento se presenta aparte de lo semántico
+- **WHEN** un usuario recorre la página de color y tokens
+- **THEN** encuentra la paleta de acento en una sección propia, con una advertencia explícita de que no comunica estado y no reemplaza a los roles semánticos
 
 ### Requirement: Página de iconografía
 El sitio SHALL incluir una página de iconografía que presente la librería completa agrupada por familia, con el nombre de cada icono junto a su dibujo, las reglas de construcción y de tamaño, el comportamiento de color y accesibilidad, y el método para incorporar un icono nuevo.

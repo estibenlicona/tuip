@@ -6,11 +6,15 @@
 
 import { primitives } from "./primitives";
 import { semanticColorsDark, semanticColorsLight } from "./semantic-colors";
+import { identityColorsDark, identityColorsLight } from "./identity-colors";
+import { accentColors } from "./accent-colors";
+import { componentSize } from "./component-tokens";
 import { fontFamily, fontWeight, numeric, textStyle } from "./typography";
 import { shadow } from "./shadow";
 import { elevationDark, elevationLight } from "./elevation";
 import { motion } from "./motion";
 import { borderWidth, focusRing } from "./border";
+import { gradient } from "./gradient";
 import {
   breakpoint,
   breakpointBehaviour,
@@ -25,6 +29,11 @@ import {
 export { primitives } from "./primitives";
 export { semanticColorsLight, semanticColorsDark } from "./semantic-colors";
 export type { SemanticColorPalette } from "./semantic-colors";
+export { identityColorsLight, identityColorsDark, identityColorNames } from "./identity-colors";
+export type { IdentityColorPalette, IdentityColorName } from "./identity-colors";
+export { accentColors, accentColorNames } from "./accent-colors";
+export type { AccentColorPalette, AccentColorName, AccentStops } from "./accent-colors";
+export { componentSize, seniorityCard } from "./component-tokens";
 export type { PrimitivePalette } from "./primitives";
 export { textStyle, numeric } from "./typography";
 export type { TextStyle } from "./typography";
@@ -32,6 +41,7 @@ export { elevationLight, elevationDark } from "./elevation";
 export type { ElevationPalette } from "./elevation";
 export { motion } from "./motion";
 export { borderWidth, focusRing } from "./border";
+export { gradient } from "./gradient";
 export {
   breakpoint,
   breakpointBehaviour,
@@ -43,12 +53,35 @@ export {
   touchTarget,
 } from "./layout";
 export { shadow } from "./shadow";
+// La razón de contraste se publica junto a los tokens porque la documentación
+// tiene que poder medir un par y mostrar el número, en vez de transcribirlo a
+// mano y que quede viejo en el próximo cambio de paleta.
+export { contrastRatio } from "./wcag-contrast";
 
 /** Semantic color tokens, keyed by mode. This is what components consume. */
 export const color = {
   light: semanticColorsLight,
   dark: semanticColorsDark,
 } as const;
+
+/**
+ * Colores de identidad, keyed by mode. Vocabulario aparte del semántico: no
+ * describen estado ni acción, sólo distinguen personas. Ver identity-colors.ts.
+ */
+export const identityColor = {
+  light: identityColorsLight,
+  dark: identityColorsDark,
+} as const;
+
+/**
+ * Colores de acento. Tercer vocabulario, aparte del semántico y del de
+ * identidad: no describen estado ni persona, sólo distinguen los pasos de una
+ * escala ordinal.
+ *
+ * A diferencia de `color` y de `identityColor`, no está agrupado por modo: un
+ * mismo valor por matiz sirve en claro y en oscuro. Ver accent-colors.ts.
+ */
+export const accentColor = accentColors;
 
 // The primitive palette is theme-independent and re-exported above; the dark
 // theme is a different assignment of it, made in the semantic layer.
@@ -107,15 +140,15 @@ export const spaceAlias = {
 } as const;
 
 /**
- * Contained corners: heavy rounding reads as consumer software rather than as a
- * tool. The difference in radius already hints at what is clickable.
+ * The difference in radius hints at what is clickable — control stays under
+ * surface — but both were scaled up together for a more pronounced rounding.
  */
 export const radius = {
   none: "0px",
   /** Controls and fields. */
-  control: "3px",
+  control: "8px",
   /** Cards, modals and menus. */
-  surface: "6px",
+  surface: "12px",
   /** Chips and avatars only — never a control. */
   pill: "9999px",
 } as const;
@@ -127,8 +160,12 @@ export const elevation = {
 
 export const tokens = {
   color,
+  identityColor,
+  accentColor,
+  componentSize,
   primitives,
   typography,
+  gradient,
   spacing,
   spaceAlias,
   radius,

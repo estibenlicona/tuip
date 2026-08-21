@@ -106,8 +106,8 @@ export function FileUploader({
         onDragLeave={() => setDragActive(false)}
         onDrop={handleDrop}
         className={cn(
-          "flex cursor-pointer flex-col items-center gap-2 rounded-control border border-dashed px-4 py-6 text-center",
-          "peer-focus-visible:outline-none peer-focus-visible:ring-focus peer-focus-visible:ring-border-brand-focus",
+          "flex cursor-pointer flex-col items-center gap-2 rounded-control border-default border-dashed px-4 py-6 text-center",
+          "peer-focus-visible:outline-none peer-focus-visible:ring-focus peer-focus-visible:ring-neutral-focus-ring",
           // Mutually exclusive border-color classes — see file-input.tsx for why.
           dragActive ? "border-brand-default bg-brand-subtle" : error ? "border-danger-default" : "border-neutral-default",
           disabled && "cursor-not-allowed bg-neutral-disabled",
@@ -135,7 +135,12 @@ export function FileUploader({
 
 FileUploader.displayName = "FileUploader";
 
-function FileUploaderRow({ item, onRemove }: { item: FileUploaderItem; onRemove?: () => void }) {
+export interface FileUploaderRowProps {
+  item: FileUploaderItem;
+  onRemove?: () => void;
+}
+
+export function FileUploaderRow({ item, onRemove }: FileUploaderRowProps) {
   const { file, status, progress, errorMessage } = item;
 
   let statusContent: ReactNode = null;
@@ -148,7 +153,7 @@ function FileUploaderRow({ item, onRemove }: { item: FileUploaderItem; onRemove?
   }
 
   return (
-    <li className="flex items-start gap-2 rounded-control border border-neutral-default px-3 py-2">
+    <li className="flex items-start gap-2 rounded-control border-default border-neutral-default px-3 py-2">
       <Icon name="attach-doc" size={20} className="mt-0.5 shrink-0 text-neutral-subtle" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">

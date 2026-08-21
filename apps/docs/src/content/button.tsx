@@ -73,9 +73,14 @@ export const buttonContent: ComponentContent = {
         note: "El mismo radio en los tres tamaños; no escala con el control.",
       },
       {
+        name: "Borde",
+        measure: "border (1px), en las cinco variantes",
+        note: "Sólo `secondary` lo muestra, en el trazo translúcido del sistema: insinúa su zona activa sin el peso de un trazo opaco. Las otras cuatro lo llevan transparente, para ocupar la misma caja y no quedar 2px más bajas al lado de ella.",
+      },
+      {
         name: "Anillo de foco",
-        measure: "ring-2 + ring-offset-2",
-        note: "Se dibuja por fuera del borde, separado por el offset para que no se confunda con el relleno.",
+        measure: "ring-3, sin offset",
+        note: "Se apoya en el borde, sin franja intermedia, y toma un tono translúcido del color base de su variante: el foco se lee como el propio control encendido.",
       },
     ],
     renderState: (state) => (
@@ -89,7 +94,7 @@ export const buttonContent: ComponentContent = {
       { name: "Activo", className: "bg-brand-bold-pressed" },
       {
         name: "Foco",
-        className: "ring-2 ring-offset-2 ring-border-brand-focus",
+        className: "ring-focus ring-brand-focus-ring",
         note: "Forzado; en uso real aparece solo con foco por teclado (focus-visible).",
       },
       { name: "Deshabilitado", disabled: true },
@@ -113,7 +118,7 @@ export const buttonContent: ComponentContent = {
     },
     {
       aspect: "Foco",
-      value: "ring-2 ring-offset-2",
+      value: "ring-3, sin offset",
       explanation:
         "Se aplica con `focus-visible`, de modo que aparece al navegar con teclado y no al hacer clic. Nunca se suprime con outline:none sin reemplazo.",
     },

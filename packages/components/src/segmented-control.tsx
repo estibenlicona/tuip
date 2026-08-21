@@ -20,6 +20,13 @@ export interface SegmentedControlProps {
   onValueChange: (value: string) => void;
   /** Accessible label for the group, since a visible legend is optional. */
   label?: string;
+  /**
+   * Visual shape only — both variants stay one `<fieldset>` sharing one `name`,
+   * so grouping and keyboard behavior are identical.
+   * - `joined` (default): one continuous pill, segments divided by inner borders.
+   * - `separated`: each segment its own rounded box, with a gap between them.
+   */
+  variant?: "joined" | "separated";
   /** Additional classes merged onto the fieldset. */
   className?: string;
 }
@@ -36,15 +43,27 @@ export function SegmentedControl({
   value,
   onValueChange,
   label,
+  variant = "joined",
   className,
 }: SegmentedControlProps) {
   const generatedName = useId();
   const groupName = name ?? generatedName;
+  const separated = variant === "separated";
 
   return (
     <fieldset className={cn("m-0 inline-flex border-0 p-0", className)}>
       {label && <legend className="sr-only">{label}</legend>}
-      <div className="inline-flex overflow-hidden rounded-control border border-neutral-default">
+      <div
+        className={cn(
+          "inline-flex",
+          // `joined` draws one box around the whole group and lets each segment
+          // divide it from the inside; `separated` moves the box down to the
+          // segment, so the container only has to space them out.
+          separated
+            ? "gap-1.5"
+            : "overflow-hidden rounded-control border-default border-neutral-default",
+        )}
+      >
         {options.map((option, index) => {
           const optionId = `${groupName}-${option.value}`;
           return (
@@ -54,9 +73,10 @@ export function SegmentedControl({
               className={cn(
                 "relative flex cursor-pointer items-center justify-center px-3 py-1.5 text-body-sm font-medium text-neutral-default",
                 "has-[:checked]:bg-neutral-bold has-[:checked]:text-neutral-inverse",
-                "has-[:focus-visible]:ring-focus has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-border-brand-focus",
+                "has-[:focus-visible]:ring-focus has-[:focus-visible]:ring-inset has-[:focus-visible]:ring-neutral-focus-ring",
                 "has-[:disabled]:cursor-not-allowed has-[:disabled]:text-neutral-disabled",
-                index > 0 && "border-l border-neutral-default",
+                separated && "rounded-control border-default border-neutral-default",
+                !separated && index > 0 && "border-l-default border-neutral-default",
               )}
             >
               <input

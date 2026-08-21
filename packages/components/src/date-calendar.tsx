@@ -34,7 +34,7 @@ export const calendarClassNames = {
   nav_button: cn(
     "inline-flex h-6 w-6 items-center justify-center rounded-control text-neutral-subtle",
     "hover:bg-neutral-selected hover:text-neutral-default",
-    "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+    "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
     "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent",
   ),
   table: "w-full border-collapse",
@@ -45,7 +45,7 @@ export const calendarClassNames = {
   day: cn(
     "flex h-9 w-9 items-center justify-center rounded-control text-neutral-default",
     "hover:bg-neutral-selected",
-    "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+    "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
   ),
   day_today: "font-semibold text-brand-default",
   day_selected: "bg-brand-bold text-brand-on-bold hover:bg-brand-bold",
@@ -69,4 +69,4 @@ export const calendarComponents = { IconLeft: CalendarIconLeft, IconRight: Calen
 
 /** Classes for the popover surface that hosts the calendar, shared so both fields open an identical panel. */
 export const calendarPanelClassName =
-  "z-menu rounded-control border border-neutral-default bg-neutral-default p-3 shadow-md";
+  "z-menu rounded-control border-default border-neutral-default bg-neutral-default p-3 shadow-md";

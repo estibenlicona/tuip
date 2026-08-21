@@ -4,8 +4,15 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": [
+        "src/*"
+      ]
     }
   },
-  "include": ["src", "registry"]
+  "include": [
+    "src",
+    "registry",
+    "vitest.config.ts",
+    "vitest.setup.ts"
+  ]
 }

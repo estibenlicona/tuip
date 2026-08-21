@@ -25,7 +25,7 @@ export function AccordionItem({
 }: Omit<ComponentPropsWithoutRef<typeof RadixAccordion.Item>, "asChild">) {
   return (
     <RadixAccordion.Item
-      className={cn("border-b border-neutral-default last:border-b-0", className)}
+      className={cn("border-b-default border-neutral-default last:border-b-0", className)}
       {...props}
     />
   );
@@ -42,7 +42,7 @@ export function AccordionTrigger({
         className={cn(
           "flex w-full items-center justify-between gap-2 py-3.5 text-left text-body-sm font-medium text-neutral-default",
           "hover:text-neutral-subtle",
-          "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-border-brand-focus",
+          "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-brand-focus-ring",
           "disabled:cursor-not-allowed disabled:text-neutral-disabled",
           "group",
           className,
